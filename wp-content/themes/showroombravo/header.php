@@ -144,49 +144,24 @@
 
 
 </div>
-<!--Header Navigation-->
 
+<!--Header Navigation-->
 <div class="header-nav-container">
     <div class="container">
         <header class=" top-nav-container  justify-content-md-between">
 
-            <a href="index.html" class="top-nav-logo   mb-md-0 ">
+            <a href="<?php echo home_url()?>" class="top-nav-logo   mb-md-0 ">
                 <img src="img/logo.png" alt="">
             </a>
 
-            <ul class="nav nav-pills">
-                <li class="nav-item"><a href="#" class="nav-link active" aria-current="page">Главная</a></li>
-                <li class="nav-item nav-item-catalog" id="nav-item-catalog">
-                    <a href="#" class="nav-link nav-link-catalog">Каталог</a>
-                    <div id="nav-catalog-container" class="nav-catalog-container">
-                        <div class="container  d-flex mt-5 ">
-                            <div class="col-4 nav-catalog-left-container">
-                                <h5 class="nav-catalog-title">Каталог</h5>
-                                <ul class="nav-catalog-links">
 
-                                    <li class="nav-catalog-link" ><a href="#"id="item1">Столы для руководителей</a></li>
-                                    <li class="nav-catalog-link" id="item2"><a href="#">Столы для менеджеров</a></li>
-                                    <li class="nav-catalog-link" id="item3"><a href="#">Столы для сотрудников</a></li>
-                                    <li class="nav-catalog-link" id="item4"><a href="#">Столы для переговоров</a></li>
-                                    <li class="nav-catalog-link" id="item5"><a href="#">Мебель для учебных центров</a></li>
-                                    <li class="nav-catalog-link"><a href="#">Шкафы</a></li>
-                                    <li class="nav-catalog-link"><a href="#">Мягкая мебель</a></li>
-                                    <li class="nav-catalog-link"><a href="#">Кресла</a></li>
-                                    <li class="nav-catalog-link"><a href="#">Предметы интерьера</a></li>
-                                    <li class="nav-catalog-link"><a href="#">Прочая мебель</a></li>
-                                </ul>
-                            </div>
-                            <div class="col-6 nav-catalog-right-container">
-                                <img src="img/productcard.jpg"  id="my-image" alt="">
-                            </div>
-                        </div>
-                    </div>
-                </li>
-                <li class="nav-item"><a href="#" class="nav-link">О нас</a></li>
-                <li class="nav-item"><a href="#" class="nav-link">Проекты</a></li>
-                <li class="nav-item"><a href="newbravo/index.html" class="nav-link">Производство</a></li>
-                <li class="nav-item"><a href="#" class="nav-link">Контакты</a></li>
-            </ul>
+            <?php wp_nav_menu(array(
+                    'theme_location' => 'top',
+                    'container' => null,
+                    'menu_class' => 'nav nav-pills',
+                    'menu_id' => null
+            ));
+            ?>
 
 
             <div class=" nav-interactive">
@@ -238,6 +213,32 @@
                     </svg>
                 </button>
             </div>
+
+
+            <div id="nav-catalog-container" class="nav-catalog-container">
+                <div class="container  d-flex mt-5 ">
+                    <div class="col-4 nav-catalog-left-container">
+                        <h5 class="nav-catalog-title">Каталог</h5>
+                        <ul class="nav-catalog-links">
+
+                            <li class="nav-catalog-link" ><a href="#"id="item1">Столы для руководителей</a></li>
+                            <li class="nav-catalog-link" id="item2"><a href="#">Столы для менеджеров</a></li>
+                            <li class="nav-catalog-link" id="item3"><a href="#">Столы для сотрудников</a></li>
+                            <li class="nav-catalog-link" id="item4"><a href="#">Столы для переговоров</a></li>
+                            <li class="nav-catalog-link" id="item5"><a href="#">Мебель для учебных центров</a></li>
+                            <li class="nav-catalog-link"><a href="#">Шкафы</a></li>
+                            <li class="nav-catalog-link"><a href="#">Мягкая мебель</a></li>
+                            <li class="nav-catalog-link"><a href="#">Кресла</a></li>
+                            <li class="nav-catalog-link"><a href="#">Предметы интерьера</a></li>
+                            <li class="nav-catalog-link"><a href="#">Прочая мебель</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-6 nav-catalog-right-container">
+                        <img src="img/productcard.jpg"  id="my-image" alt="">
+                    </div>
+                </div>
+            </div>
+
 
 
         </header>

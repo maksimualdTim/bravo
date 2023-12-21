@@ -34,17 +34,19 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
 //##### NAV CATALOG HOVER
-var timeoutId;
+document.addEventListener('DOMContentLoaded', function() {
+    var timeoutId;
 
-document.getElementById('nav-item-catalog').addEventListener('mouseover', function() {
-    clearTimeout(timeoutId);
-    document.getElementById('nav-catalog-container').style.height = '510px';
-});
+    document.getElementById('menu-item-26').addEventListener('mouseover', function() {
+        clearTimeout(timeoutId);
+        document.getElementById('nav-catalog-container').style.height = '510px';
+    });
 
-document.getElementById('nav-item-catalog').addEventListener('mouseout', function() {
-    timeoutId = setTimeout(function() {
-        document.getElementById('nav-catalog-container').style.height = '0px';
-    }, 1000);
+    document.getElementById('menu-item-26').addEventListener('mouseout', function() {
+        timeoutId = setTimeout(function() {
+            document.getElementById('nav-catalog-container').style.height = '0px';
+        }, 1000);
+    });
 });
 
 //##### NAV CATALOG LEFT SIDE HOVER

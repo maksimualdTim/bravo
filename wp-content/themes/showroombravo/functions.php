@@ -9,6 +9,28 @@
 
 add_action('wp_enqueue_scripts', 'showroom_enqueue_style');
 add_action('wp_footer', 'showroom_enqueue_script');
+add_action('after_setup_theme', 'theme_register_nav_menu');
+
+
+//Register nav menu
+function theme_register_nav_menu() {
+    register_nav_menu('top','Верхнее меню');
+    register_nav_menu('bottom','Нижнее меню');
+}
+
+
+//Adding specific class to li tag on nav menu with location top
+function custom_nav_menu_classes($classes, $item, $args, $depth) {
+    // Check if the menu location matches the target location
+    if ($args->theme_location === 'top') {
+        // Add your custom classes for this specific menu
+        $classes[] = 'nav-item'; // Replace with your desired class name
+        $item->classes[] = 'nav-link'; // Class for <a> element
+    }
+
+    return $classes;
+}
+add_filter('nav_menu_css_class', 'custom_nav_menu_classes', 10, 4);
 
 
 //Adding styles
@@ -36,4 +58,15 @@ function showroom_enqueue_script()
     wp_enqueue_script('bootstrap', get_template_directory_uri() . '/assets/js/bootstrap.min.js');
 }
 
-
+//Add allery
+function property_gallery_add_metabox(){
+    add_meta_box(
+        'post_custom_gallery',
+        'Галлерея',
+        'property_gallery_metabox_callback',
+        'flat', // Change post type name
+        'normal',
+        'core'
+    );
+}
+add_action( 'admin_init', 'property_gallery_add_metabox' );

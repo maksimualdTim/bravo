@@ -21,23 +21,16 @@
                     Страницы
                 </h6>
 
-                <a href="#!" class="">Главная</a>
 
+                <?php wp_nav_menu(array(
+                    'theme_location' => 'top',
+                    'container' => null,
+                    'menu_class' => '',
+                    'menu_id' => null
+                ));
+                ?>
 
-                <a href="#!" class="">Каталог</a>
-
-
-                <a href="#!" class="">О нас</a>
-
-
-                <a href="#!" class="">Проекты</a>
-
-
-                <a href="newbravo/index.html" class="">Производство</a>
-
-
-                <a href="#!" class="">Контакты</a>
-
+             
             </div>
 
             <div class="col-md-5 col-lg-5 col-xl-6  mb-4 footer-catalog-container">

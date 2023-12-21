@@ -133,13 +133,15 @@ a[tabindex]:focus {
 	background-position: right center;
 	padding-right: 0.7em;
 }
-.nav-link{
+
+.nav-item  > a{
 	color: #454545 !important;
 	font-size: 16px;
 	padding: 0;
 	padding-top: 8px;
 }
-.active{
+
+.nav-item > a .active{
 	background-color: transparent !important; ;
 	color: rgba(211,40,12,85%) !important;
 	font-weight: bold;
