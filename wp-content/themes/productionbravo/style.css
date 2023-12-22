@@ -23,8 +23,22 @@ p {
     text-decoration: none;
 }
 
+/*@media screen and (-webkit-min-device-pixel-ratio:0) {*/
+/*    body {*/
+/*        overflow-x: hidden;*/
+/*        !* Add any other necessary styles for Safari *!*/
+/*    }*/
+/*}*/
+
+body {
+    /*!* For modern browsers *!*/
+    /*overflow-x: hidden;*/
+    /*!* For Safari *!*/
+    /*-webkit-overflow-x: hidden;*/
+}
+
 .production-header {
-    margin-top: 47px;
+    margin-top: 20px;
 }
 
 .right-block ul {
@@ -101,6 +115,19 @@ p {
     padding: 12px 18px;
 }
 
+.nav-catalog-container {
+    position: absolute;
+    top: 109px;
+    left: 0;
+    z-index: 1000;
+    background: #F6F6F6;
+    width: 100%;
+    height: 0px;
+    overflow: hidden;
+    transition: height 0.5s ease-in-out;
+}
+
+
 .header-left-container-buttons .request .commercial-link{
     color: rgba(211, 40, 12, 0.85);;
 }
@@ -114,12 +141,17 @@ p {
     margin-left: 14px;
 }
 
+.why-is-this-container-exists {
+    overflow-x: hidden; /* Standard */
+    -webkit-overflow-x: hidden; /* For Safari */
+}
 .header-right-container {
     display: flex;
     align-items: start;
     justify-content: start;
-    height: 600px;
-
+    height: 643px;
+    /*overflow-x: hidden; !* Standard *!*/
+    /*-webkit-overflow-x: hidden; !* For Safari *!*/
 }
 
 .header-right-container-inner {
@@ -146,12 +178,14 @@ header-right-container-inner{
 
 .header-right-container-img img {
     position: absolute;
+    border-radius: 30px;
 }
 
 .header-right-container-buttons {
     display: flex;
     margin-top: auto; /* Push the element to the bottom */
     margin-left: auto;
+    margin-bottom: 53px;
 }
 
 
@@ -254,18 +288,27 @@ header-right-container-inner{
 }
 
 .right-side-content ul {
-    width: 50%;
-}
-.right-side-content ul li {
-    height: 35px;
-    color: rgba(69, 69, 69, 0.60);
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 600;
-    line-height: 35px; /* 218.75% */
-    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
 }
 
+.right-side-content ul li {
+
+    flex-basis: 50%;
+    margin-bottom: 18px;
+}
+.right-side-content-link {
+    color: rgba(69, 69, 69, 0.60);
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 24px;
+}
+
+.right-side-content-link:hover {
+    color: rgba(69, 69, 69, 0.60);
+}
 .services-right-content hr {
     background: #E16551;
     height: 10px;
@@ -443,7 +486,9 @@ header-right-container-inner{
 
 .our-services-cards {
     display: flex;
-    margin-top: 59px;
+    margin-top: 21px;
+    flex-wrap: wrap;
+    gap: 34px;
 }
 
 .mobile-services-cards {
@@ -453,10 +498,11 @@ header-right-container-inner{
 .our-services-card {
     border-radius: 15px;
     background: #F4F4F4;
-    width: 33% !important;
+    width: 31% !important;
     flex-shrink: 0;
-    margin-left: 30px;
 }
+
+
 .our-services-card:nth-child(1) {
 
     margin-left: 0px;
@@ -479,6 +525,9 @@ header-right-container-inner{
 .our-services-card-call-back {
     background: #DD4D4D;
     padding: 34px 28px;
+    border-radius: 15px;
+    width: 31% !important;
+    flex-shrink: 0;
 }
 .our-services-card-call-back-tittle {
     display: flex;
@@ -491,12 +540,12 @@ header-right-container-inner{
     font-style: normal;
     font-weight: 600;
     line-height: 35px;
-}.our-services-card-call-back-tittle svg {
-    background: white;
-    padding: 17px;
-    box-sizing: content-box;
-    border-radius: 50%;
 }
+/*.our-services-card-call-back-tittle div {*/
+/*    background: white;*/
+/*    box-sizing: content-box;*/
+/*    border-radius: 50%;*/
+/*}*/
 
 
 .our-services-card-call-back-buttons {
@@ -536,6 +585,11 @@ header-right-container-inner{
     margin-left: 0;
     margin-top: 15px;
 
+}
+
+
+.header-left-container-buttons .call a:hover {
+    color: #fff;
 }
 .header-left-container-buttons .call-top {
     background: #fff;
@@ -670,6 +724,24 @@ header-right-container-inner{
 
 @media (max-width: 1199px) {
 
+    .header-left-container-buttons .request, .header-left-container-buttons .call {
+        padding: 7px 12px;
+        margin-top: 10px;
+    }
+    .header-left-container-buttons .request a, .header-left-container-buttons .call  a{
+        font-size: 12px;
+    }
+
+
+    .our-services-card-call-back-tittle svg {
+        width: 47px;
+        height: 47px;
+    }
+
+    .our-services-cards {
+        gap: 30px;
+    }
+
    .our-projects-paragraph-container {
        flex-direction: column;
    }
@@ -739,6 +811,20 @@ header-right-container-inner{
 
 
 @media (max-width: 991px) {
+
+    .mobile-navigation {
+        display: block;
+    }
+
+
+    .our-services-card-call-back-tittle p {
+        font-size: 25px;
+        line-height: 33px;
+    }
+
+    .our-services-card, .our-services-card-call-back{
+        width: 46% !important;
+    }
 
     .request-top .commercial-link {
         font-size: 12px;
@@ -815,11 +901,7 @@ header-right-container-inner{
         line-height: 24px;
     }
 
-    .our-services-card-call-back-tittle svg {
-        width: 15px;
-        height: 15px;
-        padding: 10px;
-    }
+
 
     .header-left-container-buttons .request {
         font-size: 13px;
@@ -840,7 +922,16 @@ header-right-container-inner{
 
 @media (max-width: 769px) {
 
-    .our-services-card-call-back-buttons .commercial-link {
+    .our-services-card-call-back-buttons {
+        justify-content: start;
+        margin-top: 36px;
+    }
+
+    .our-services-card-call-back-buttons .request a {
+        font-size: 10px;
+    }
+
+    .header-left-container-buttons .call a {
         font-size: 10px;
     }
 
@@ -884,9 +975,25 @@ header-right-container-inner{
         display: block;
     }
     .our-services-cards {
-        display: none;
         margin-top: 29px;
+        justify-content: center;
     }
+
+
+    .our-services-cards .our-services-card {
+        display: none; /* Hide all items by default */
+    }
+
+    /* Display the first three items */
+    .our-services-cards .our-services-card:nth-child(-n+3) {
+        display: block; /* Show the first three items */
+        width: 47% ;
+    }
+    .our-services-card-call-back {
+        display: block;
+        width: 47% ;
+    }
+
     .stages-title-container {
         margin-bottom: 29px;
     }
@@ -941,11 +1048,6 @@ header-right-container-inner{
         line-height: 19px;
     }
 
-    .our-services-card-call-back-tittle svg {
-        width: 15px;
-        height: 15px;
-        padding: 10px;
-    }
 
     .header-left-container-buttons .request {
         font-size: 10px;
@@ -977,13 +1079,15 @@ header-right-container-inner{
 }
 
 @media (max-width: 575px) {
+    .our-services-card, .our-services-card-call-back {
+        width: 90% !important;
+    }
+
 
     .our-services-card-call-back-buttons .commercial-link {
         font-size: 14px;
     }
-    .mobile-services-cards {
-        display: none !important;
-    }
+
 
     .stages-title-container {
         margin-bottom: 16px;
@@ -1029,10 +1133,10 @@ header-right-container-inner{
         font-size: 13px;
     }
 
-    .our-services-card {
-        margin-left: 0px;
-        margin-top: 20px;
-    }
+    /*.our-services-card {*/
+    /*    margin-left: 0px;*/
+    /*    margin-top: 20px;*/
+    /*}*/
 
     .our-services-cards {
         margin-top: 29px;
@@ -1044,10 +1148,7 @@ header-right-container-inner{
         display: none;
     }
 
-    .our-services-card {
-        width: 94% !important;
 
-    }
 
     .our-services-under-title {
         display: none;
@@ -1092,26 +1193,30 @@ header-right-container-inner{
     }
 
     .our-services-card .card-body h5 {
-        font-size: 15px;
+        font-size: 18px;
     }
 
     .our-services-card .card-body p {
-        font-size: 10px;
+        font-size: 14px;
     }
     .our-services-card-call-back {
         padding: 23px 25px;
     }
     .our-services-card-call-back-tittle p {
-        font-size: 23px;
-        line-height: 30px;
+        font-size: 29px;
+        line-height: 39px;
     }
     .our-services-card-call-back-tittle svg {
-        width: 20px;
-        height: 20px;
+        width: 47px;
+        height: 47px;
     }
     .header-left-container-buttons .request,.header-left-container-buttons .call {
-        padding: 7px 15px;
-        font-size: 14px;
+        padding: 12px 23px;
+
+    }
+
+    .header-left-container-buttons .request a,.header-left-container-buttons .call a {
+        font-size: 15px;
     }
 
     .projects-card-container {

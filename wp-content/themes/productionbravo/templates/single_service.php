@@ -25,6 +25,7 @@ get_header();
             <h1 class="service-header-title"><?=$service->name?></h1>
             <div class="service-header-carousel">
                 <div class="carousel-container col-12">
+
                     <div class="slides">
                     <?php
                         $slides = get_field('gallery', $service);
@@ -36,8 +37,9 @@ get_header();
                     <?php endforeach;?>
                         <!-- Add more slides as needed -->
                     </div>
-                    <div class="indicators">
-                        <span class="current-slide">1</span> <span>/</span> <span class="total-slides"><?=count($slides)?></span>
+
+                    <div class="numeric-indicators">
+                        <span class="current-slide">1</span> <span>/</span> <span class="total-slides">3</span>
                     </div>
                     <div class="carousel-btn">
                         <button class="prev-slide">
@@ -58,6 +60,7 @@ get_header();
                             </svg>
                         </button>
                     </div>
+                    <div class="indicators"></div>
 
                 </div>
             </div>

@@ -131,20 +131,19 @@
 
                                 <div id="content-1" class="services-right-content">
                                     <hr style="height: 2px">
+
                                     <div class="right-side-content">
                                         <ul class="list-unstyled">
-                                            <li>Меблировка</li>
-                                            <li>Световые решения</li>
-                                            <li>Занавески, шторы, гардины</li>
-                                            <li>Обшивка стен</li>
-                                            <li>Обои</li>
-                                        </ul>
-                                        <ul class="list-unstyled">
-                                            <li>Ковры, ковровые плитки</li>
-                                            <li>Предметы интерьера</li>
-                                            <li>Огнеупорные и звукоизоляционные двери </li>
-                                            <li>Потолочные решения</li>
-                                            <li>Сантехника</li>
+                                            <li><a class="right-side-content-link" href="">Меблировка</a></li>
+                                            <li><a class="right-side-content-link" href="">Световые решения</a></li>
+                                            <li><a class="right-side-content-link" href="">Занавески, шторы, гардины</a></li>
+                                            <li><a class="right-side-content-link" href="">Обшивка стен</a></li>
+                                            <li><a class="right-side-content-link" href="">Обои</a></li>
+                                            <li><a class="right-side-content-link" href="">Ковры, ковровые плитки</a></li>
+                                            <li><a class="right-side-content-link" href="">Предметы интерьера</a></li>
+                                            <li><a class="right-side-content-link" href="">Огнеупорные и звукоизоляционные двери</a></li>
+                                            <li><a class="right-side-content-link" href="">Потолочные решения</a></li>
+                                            <li><a class="right-side-content-link" href="">Сантехника</a></li>
                                         </ul>
                                     </div>
 

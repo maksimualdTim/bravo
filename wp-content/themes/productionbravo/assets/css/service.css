@@ -39,14 +39,14 @@
     max-height: 100%;
     object-fit: cover;
 }
-.indicators {
+.numeric-indicators {
     position: absolute;
     top: 114px;
     left: 53px;
     color: white;
 }
 
-.indicators span{
+.numeric-indicators span{
     color: rgba(255, 255, 255, 0.70);
     text-align: center;
     font-size: 20px;
@@ -66,6 +66,28 @@
 .carousel-btn button{
     background: none;
     border: none;
+}
+
+
+
+
+.indicators {
+    display: none;
+    justify-content: center;
+    margin-top: 17px;
+}
+
+.indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin: 0 5px;
+    background: rgba(217, 217, 217, 1);
+    cursor: pointer;
+}
+
+.indicator.active {
+    background: rgba(211, 40, 12, 0.85) !important;
 }
 
 
@@ -236,3 +258,15 @@
     border-radius: 15px;
 
 }
+
+
+
+@media (max-width: 769px) {
+    .indicators {
+        display: flex;
+    }
+    .numeric-indicators, .carousel-btn {
+        display: none;
+    }
+}
+

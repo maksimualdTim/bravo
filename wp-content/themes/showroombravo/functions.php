@@ -101,58 +101,58 @@ function showroom_enqueue_script()
 function custom_theme_customize_register( $wp_customize ) {
     // Add a section for contact information
     $wp_customize->add_section( 'contact_section', array(
-        'title'    => __( 'Contact Information', 'text-domain' ),
+        'title'    => __( 'Контактная информация', 'text-domain' ),
         'priority' => 30,
     ) );
-
+    
     // Add a setting for phone number
     $wp_customize->add_setting( 'phone_number', array(
         'default'           => '',
         'sanitize_callback' => 'sanitize_text_field',
     ) );
-
+    
     // Add a control for the phone number setting
     $wp_customize->add_control( 'phone_number', array(
-        'label'    => __( 'Phone Number', 'text-domain' ),
+        'label'    => __( 'Номер телефона', 'text-domain' ),
         'section'  => 'contact_section',
         'type'     => 'text',
     ) );
-
+    
     // Add a setting for email
     $wp_customize->add_setting( 'email_address', array(
         'default'           => '',
         'sanitize_callback' => 'sanitize_email',
     ) );
-
+    
     // Add a control for the email setting
     $wp_customize->add_control( 'email_address', array(
-        'label'    => __( 'Email Address', 'text-domain' ),
+        'label'    => __( 'Email', 'text-domain' ),
         'section'  => 'contact_section',
         'type'     => 'email',
     ) );
-
+    
     // Add a setting for home address
     $wp_customize->add_setting( 'address', array(
         'default'           => '',
         'sanitize_callback' => 'sanitize_textarea_field',
     ) );
-
+    
     // Add a control for the home address setting
     $wp_customize->add_control( 'address', array(
-        'label'    => __( 'Address', 'text-domain' ),
+        'label'    => __( 'Адрес', 'text-domain' ),
         'section'  => 'contact_section',
         'type'     => 'textarea',
     ) );
-
+    
     // Add a setting for Telegram link
     $wp_customize->add_setting( 'telegram_link', array(
         'default'           => '',
         'sanitize_callback' => 'esc_url_raw',
     ) );
-
+    
     // Add a control for the Telegram link setting
     $wp_customize->add_control( 'telegram_link', array(
-        'label'    => __( 'Telegram Link (Redirect)', 'text-domain' ),
+        'label'    => __( 'Ссылка телеграм', 'text-domain' ),
         'section'  => 'contact_section',
         'type'     => 'text',
     ) );

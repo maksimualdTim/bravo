@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", function() {
     });
 
     closeSearchForm.addEventListener('click', function() {
-        searchContainer.style.left = '-920px';
+        searchContainer.style.left = '-1012px';
     });
 });
 
