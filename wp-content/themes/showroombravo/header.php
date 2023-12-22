@@ -50,7 +50,17 @@
 <!--Mobile Navigation-->
 <div class="mobile-navigation" id="mobileNavModal">
     <div class="mobile-navigation-logo">
-        <img src="img/logo.png" alt="mobile logo">
+
+        <?php if (has_custom_logo()) : ?>
+            <div class="mobile-nav-logo">
+                <?php the_custom_logo(); ?>
+            </div>
+        <?php else : ?>
+            <div class="mobile-nav-site-title">
+                <a href="<?php echo esc_url(home_url('/')); ?>"><?php bloginfo('name'); ?></a>
+            </div>
+        <?php endif; ?>
+
         <button class="close-mobile-nav">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                 <g clip-path="url(#clip0_208_1676)">
@@ -65,43 +75,55 @@
         </button>
     </div>
     <nav class="mobile-navigation-nav">
-        <ul class="mobile-navigation-nav-list">
-            <li class="mobile-navigation-nav-list-item"><a href="#" class="mobile-navigation-nav-list-link">Главная</a></li>
+
+<!--        --><?php //wp_nav_menu(array(
+//            'theme_location' => 'mobile',
+//            'container' => false, // Disable the container
+//            'items_wrap' => '<ul id="%1$s" class="%2$s mobile-navigation-nav-list">%3$s</ul>',
+//        )); ?>
 
 
+        <?php
+        wp_nav_menu(array(
+            'theme_location' => 'mobile',
+            'container' => false, // Disable the container
+            'items_wrap' => '<ul id="%1$s" class="%2$s mobile-navigation-nav-list">%3$s</ul>',
+            'walker' => new Custom_Walker_Nav_Menu(), // Use the custom walker
+        ));
+        ?>
 
 
-            <li class="mobile-navigation-nav-list-item mobile-nav-nested-parent">
-                <a href="#" class="mobile-navigation-nav-list-link" onclick="rotateAndToggleNavMobile(2)">
-                    Каталог
-                    <svg class="mobile-nav-svg" id="mobile-nav-svg" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                        <path d="M4.1665 7.5L15.8332 7.5L10.589 12.7442C10.4327 12.9004 10.2208 12.9882 9.99984 12.9882C9.77887 12.9882 9.56695 12.9004 9.41067 12.7442L4.1665 7.5Z" fill="white" fill-opacity="0.8"/>
-                    </svg>
-                </a>
-                <div class="accordion-content" id="content2">
-                    <ul class="mobile-nav-nested-child" >
-                        <li>Столы для руководителей</li>
-                        <li>Столы для менеджеров</li>
-                        <li>Столы для сотрудников</li>
-                        <li>Столы для переговоров</li>
-                        <li>Мебель для учебных центров</li>
-                        <li>Шкафы</li>
-                        <li>Мягкая мебель</li>
-                        <li>Кресла</li>
-                        <li>Предметы интерьера</li>
-                        <li>Прочая мебель</li>
-                    </ul>
-                </div>
+<!--        <ul class="mobile-navigation-nav-list">-->
+<!--            <li class="mobile-navigation-nav-list-item"><a href="#" class="mobile-navigation-nav-list-link">Главная</a></li>-->
+<!--            <li class="mobile-navigation-nav-list-item mobile-nav-nested-parent">-->
+<!--                <a href="#" class="mobile-navigation-nav-list-link" onclick="rotateAndToggleNavMobile(2)">-->
+<!--                    Каталог-->
+<!--                    <svg class="mobile-nav-svg" id="mobile-nav-svg" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">-->
+<!--                        <path d="M4.1665 7.5L15.8332 7.5L10.589 12.7442C10.4327 12.9004 10.2208 12.9882 9.99984 12.9882C9.77887 12.9882 9.56695 12.9004 9.41067 12.7442L4.1665 7.5Z" fill="white" fill-opacity="0.8"/>-->
+<!--                    </svg>-->
+<!--                </a>-->
+<!--                <div class="accordion-content" id="content2">-->
+<!--                    <ul class="mobile-nav-nested-child" >-->
+<!--                        <li>Столы для руководителей</li>-->
+<!--                        <li>Столы для менеджеров</li>-->
+<!--                        <li>Столы для сотрудников</li>-->
+<!--                        <li>Столы для переговоров</li>-->
+<!--                        <li>Мебель для учебных центров</li>-->
+<!--                        <li>Шкафы</li>-->
+<!--                        <li>Мягкая мебель</li>-->
+<!--                        <li>Кресла</li>-->
+<!--                        <li>Предметы интерьера</li>-->
+<!--                        <li>Прочая мебель</li>-->
+<!--                    </ul>-->
+<!--                </div>-->
+<!---->
+<!--            </li>-->
+<!--            <li class="mobile-navigation-nav-list-item"><a href="#" class="mobile-navigation-nav-list-link">О нас</a></li>-->
+<!--            <li class="mobile-navigation-nav-list-item"><a href="#" class="mobile-navigation-nav-list-link">Проекты</a></li>-->
+<!--            <li class="mobile-navigation-nav-list-item"><a href="newbravo/index.html" class="mobile-navigation-nav-list-link">Производство</a></li>-->
+<!--            <li class="mobile-navigation-nav-list-item"><a href="#" class="mobile-navigation-nav-list-link">Контакты</a></li>-->
+<!--        </ul>-->
 
-            </li>
-
-
-
-            <li class="mobile-navigation-nav-list-item"><a href="#" class="mobile-navigation-nav-list-link">О нас</a></li>
-            <li class="mobile-navigation-nav-list-item"><a href="#" class="mobile-navigation-nav-list-link">Проекты</a></li>
-            <li class="mobile-navigation-nav-list-item"><a href="newbravo/index.html" class="mobile-navigation-nav-list-link">Производство</a></li>
-            <li class="mobile-navigation-nav-list-item"><a href="#" class="mobile-navigation-nav-list-link">Контакты</a></li>
-        </ul>
     </nav>
     <div class="mobile-navigation-contacts">
         <p class="mobile-navigation-contacts-phone">+998 (71) 244-00-01</p>
@@ -150,9 +172,17 @@
     <div class="container">
         <header class=" top-nav-container  justify-content-md-between">
 
-            <a href="<?php echo home_url()?>" class="top-nav-logo   mb-md-0 ">
-                <img src="img/logo.png" alt="">
-            </a>
+<!--            <a href="--><?php //echo home_url()?><!--" class="top-nav-logo   mb-md-0 ">-->
+
+            <?php if (has_custom_logo()) : ?>
+                <div class="site-logo top-nav-logo ">
+                    <?php the_custom_logo(); ?>
+                </div>
+            <?php else : ?>
+                <div class="site-title">
+                    <a href="<?php echo esc_url(home_url('/')); ?>"><?php bloginfo('name'); ?></a>
+                </div>
+            <?php endif; ?>
 
 
             <?php wp_nav_menu(array(

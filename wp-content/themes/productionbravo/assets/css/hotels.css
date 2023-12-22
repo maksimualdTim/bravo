@@ -1,0 +1,64 @@
+.hotels-top-bj {
+    height: 215px;
+}
+
+.hotel-title {
+    color: #454545;
+    font-size: 45px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 50px; /* 111.111% */
+}
+
+.hotel-paragraph {
+    color: rgba(69, 69, 69, 0.70);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 25px; /* 156.25% */
+}
+
+.hotel-title-container {
+    margin-top: 41px;
+
+}
+.hotel-paragraph-container {
+    margin-top: 41px;
+}
+
+.hotel-paragraph-container .second {
+    margin-top: 25px;
+    margin-bottom: 68px;
+}
+
+.top-nav-container {
+    margin-bottom: 0px !important;
+}
+@media (max-width: 991px) {
+    .hotel-title {
+        font-size: 44px;
+    }
+}
+
+
+@media (max-width: 769px) {
+    .top-nav-container {
+        padding-bottom: 0px !important;
+    }
+}
+
+@media (max-width: 575px) {
+    .hotel-title {
+        font-size: 40px;
+    }
+
+    .hotel-paragraph-container .second {
+        margin-top: 25px;
+        margin-bottom: 68px;
+    }
+
+
+}
+
+@media (max-width: 394px) {
+}

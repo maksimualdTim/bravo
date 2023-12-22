@@ -23,14 +23,14 @@
 
 
                 <?php wp_nav_menu(array(
-                    'theme_location' => 'top',
+                    'theme_location' => 'footer-pages',
                     'container' => null,
-                    'menu_class' => '',
+                    'menu_class' => 'footer-nav-container-ul',
                     'menu_id' => null
                 ));
                 ?>
 
-             
+
             </div>
 
             <div class="col-md-5 col-lg-5 col-xl-6  mb-4 footer-catalog-container">
@@ -38,40 +38,13 @@
                     Каталог
                 </h6>
                 <div class="footer-catalog">
-                    <div>
-                        <p>
-                            <a href="#!" class="">Столы для руководителей</a>
-                        </p>
-                        <p>
-                            <a href="#!" class="">Столы для менеджеров</a>
-                        </p>
-                        <p>
-                            <a href="#!" class="">Столы для сотрудников</a>
-                        </p>
-                        <p>
-                            <a href="#" class="">Столы для переговоров</a>
-                        </p>
-                        <p>
-                            <a href="#!" class="">Мебель для учебных центров</a>
-                        </p>
-                    </div>
-                    <div>
-                        <p>
-                            <a href="#!" class="">Шкафы</a>
-                        </p>
-                        <p>
-                            <a href="#!" class="">Мягкая мебель</a>
-                        </p>
-                        <p>
-                            <a href="#!" class="">Кресла</a>
-                        </p>
-                        <p>
-                            <a href="#!" class="">Предметы интерьера</a>
-                        </p>
-                        <p>
-                            <a href="#!" class="">Прочая мебель</a>
-                        </p>
-                    </div>
+                    <?php wp_nav_menu(array(
+                        'theme_location' => 'footer-catalog',
+                        'container' => null,
+                        'menu_class' => 'footer-nav-container-ul',
+                        'menu_id' => null
+                    ));
+                    ?>
                 </div>
             </div>
 
@@ -79,8 +52,13 @@
             <div class="col-md-4 col-lg-3 col-xl-3  mb-md-0 mb-4 footer-links-container">
                 <div>
                     <h6 class=" footer-header">Контакты</h6>
-                    <p> +998 (71) 244-00-01</p>
-                    <p>info@bravo.uz</p>
+                    
+                        <?php
+                        $phone_number = get_theme_mod('phone_number');
+                        $email = get_theme_mod('email_address');
+                        ?>
+                    <a class="phone-number" href="tel:<?=str_replace(['-', ' ', '(', ')'], '', $phone_number)?>"><?=$phone_number?></a>
+                    <a class="email-address" href="mailto:<?=$email?>"><?php echo $email;?></a>
                     <div class="footer-icons-container  ">
                         <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" fill="none">
                             <g clip-path="url(#clip0_158_239)">
@@ -115,7 +93,10 @@
                             </defs>
                         </svg>
                     </div>
-                    <img  class="footer-logo" src="img/footer-logo.png" alt="">
+
+                    <div class="footer-logo">
+                        <?php the_custom_logo();?>
+                    </div>
 
                 </div>
             </div>

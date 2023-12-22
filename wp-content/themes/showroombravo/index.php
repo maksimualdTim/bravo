@@ -576,7 +576,10 @@ get_header();
                                 </clipPath>
                             </defs>
                         </svg>
-                        <p>+998 (71) 244-00-01</p>
+                        <?php
+                        $phone_number = get_theme_mod('phone_number');
+                        ?>
+                        <p><a class="phone-number" href="tel:<?=str_replace(['-', ' ', '(', ')'], '', $phone_number)?>"><?=$phone_number?></a></p>
                     </div>
                     <div class="contacts-section-mail d-flex">
                         <svg xmlns="http://www.w3.org/2000/svg" width="31" height="31" viewBox="0 0 31 31" fill="none">
@@ -589,10 +592,18 @@ get_header();
                                 </clipPath>
                             </defs>
                         </svg>
-                        <p>info@bravo.uz</p>
+
+                        <?php
+                        $email = get_theme_mod('email_address');
+                        ?>
+                        <p><a class="email-address" href="mailto:<?=$email?>"><?php echo $email;?></a></p>
                     </div>
+
+                    <?php
+                    $address = get_theme_mod('address');
+                    ?>
                     <p class="contacts-section-address">
-                        Адреc: Узбекистан, г. Ташкент, ул. Фурката 25
+                        <a class="email-address" href="mailto:<?=$email?>"><?php echo $address;?></a>
                     </p>
                     <div class="contacts-section-social-links d-flex">
                         <a href="#">
@@ -629,6 +640,18 @@ get_header();
                     </div>
                     <div class="contacts-section-telegram-link-btn">
                         <button>
+
+
+                            <div class="footer-contact-info">
+                                <?php
+                                $telegram_link = get_theme_mod('telegram_link');
+
+                                if ($telegram_link) {
+                                    echo '<p>Telegram: <a href="' . esc_url($telegram_link) . '">' . esc_html($telegram_link) . '</a></p>';
+                                }
+                                ?>
+                            </div>
+
                             Получить локацию в телеграм
                             <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
                                 <g clip-path="url(#clip0_358_38)">
