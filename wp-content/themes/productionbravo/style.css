@@ -11,6 +11,7 @@ Version: 1
 */
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap');
 
+
 .custom-logo {
 	max-width: 152px;
 	max-height: 46px;
@@ -117,7 +118,7 @@ body {
 
 .nav-catalog-container {
     position: absolute;
-    top: 109px;
+    top: 85px;
     left: 0;
     z-index: 1000;
     background: #F6F6F6;
@@ -291,6 +292,7 @@ header-right-container-inner{
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
+    width: 100%;
 }
 
 .right-side-content ul li {
@@ -304,6 +306,7 @@ header-right-container-inner{
     font-style: normal;
     font-weight: 600;
     line-height: 24px;
+    display: inline-block;
 }
 
 .right-side-content-link:hover {
@@ -323,6 +326,7 @@ header-right-container-inner{
     font-weight: 600;
     line-height: 40px;
     transition: color 0.3s ease-in-out; /* Adding transition for text color change */
+    display: inline-block;
 }
 
 .nav-catalog-link a:hover {
@@ -697,7 +701,19 @@ header-right-container-inner{
     width: 22% !important;
     border-radius: 15px;
 }
-
+.project-card > a {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+.project-card > a > img {
+	width: 80%;
+	margin: auto;
+	display: block;
+	position: relative;
+	top: 50%;
+	transform: translateY(-50%);
+}
 .project-card:nth-child(1) {
     margin-left: 0;
 }

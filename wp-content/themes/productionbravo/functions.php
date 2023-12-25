@@ -11,8 +11,11 @@ function load_bravo_production_scripts() {
     wp_enqueue_style('stylem', get_template_directory_uri() . '/assets/css/stylem.css');
     wp_enqueue_style('service', get_template_directory_uri() . '/assets/css/service.css');
     wp_enqueue_style('allservice', get_template_directory_uri() . '/assets/css/allservice.css');
+    wp_enqueue_style('allprojects', get_template_directory_uri() . '/assets/css/allprojects.css');
     wp_enqueue_style('projects', get_template_directory_uri() . '/assets/css/projects.css');
     wp_enqueue_style('hotels', get_template_directory_uri() . '/assets/css/hotels.css');
+    wp_enqueue_style('popup', get_template_directory_uri() . '/assets/css/popup.css');
+    wp_enqueue_style('commercialoffer', get_template_directory_uri() . '/assets/css/commercialoffer.css');
     wp_enqueue_style( 'style', get_stylesheet_uri());
     
     wp_deregister_script('jquery');
@@ -20,8 +23,10 @@ function load_bravo_production_scripts() {
     wp_enqueue_script('bootstrap', get_template_directory_uri() . '/assets/js/libs/bootstrap.js');
     wp_enqueue_script('popper', get_template_directory_uri() . '/assets/js/libs/popper.js');
     wp_enqueue_script('inputmask', get_template_directory_uri() . '/assets/js/libs/inputmask.js');
+    wp_enqueue_script('slick', get_template_directory_uri() . '/assets/js/libs/slick.min.js');
     
     wp_enqueue_script('services', get_template_directory_uri() . '/assets/js/services.js');
+    wp_enqueue_script('popup', get_template_directory_uri() . '/assets/js/popup.js');
     wp_enqueue_script('languagedwopdown', get_template_directory_uri() . '/assets/js/languagedwopdown.js');
     wp_enqueue_script('numbercount', get_template_directory_uri() . '/assets/js/numbercount.js');
     wp_enqueue_script('mobilenav', get_template_directory_uri() . '/assets/js/mobilenav.js');
@@ -29,6 +34,7 @@ function load_bravo_production_scripts() {
     wp_enqueue_script('catalogimageswap', get_template_directory_uri() . '/assets/js/catalogimageswap.js');
     wp_enqueue_script('popularfornitureslider', get_template_directory_uri() . '/assets/js/popularfornitureslider.js');
     wp_enqueue_script('infinity', get_template_directory_uri() . '/assets/js/infinity.js');
+    wp_enqueue_script('slickmain', get_template_directory_uri() . '/assets/js/slickmain.js');
 }
 
 
@@ -160,5 +166,29 @@ function custom_theme_customize_register( $wp_customize ) {
         'section'  => 'contact_section',
         'type'     => 'text',
     ) );
+    
+    // Add a setting for Telegram link
+    $wp_customize->add_setting( 'telegram_link_location', array(
+        'default'           => '',
+        'sanitize_callback' => 'esc_url_raw',
+    ) );
+    
+    // Add a control for the Telegram link setting
+    $wp_customize->add_control( 'telegram_link_location', array(
+        'label'    => __( 'Ссылка получить локацию телеграм', 'text-domain' ),
+        'section'  => 'contact_section',
+        'type'     => 'text',
+    ) );
 }
 add_action( 'customize_register', 'custom_theme_customize_register' );
+
+
+function getTermPreview(WP_Term $term, string $field_name = 'card_pic'):string {
+    $result = get_field($field_name, $term);
+    if(empty($result))
+        return wc_placeholder_img('thumbnail');
+    
+    
+    return "<img src='$result' class='card-img-top'>";
+}
+

@@ -61,7 +61,7 @@
     flex-wrap: wrap;
     gap: 11px;
 }
-.provided-services p {
+.provided-services a {
     color: #585858;
     text-align: center;
     font-size: 16px;

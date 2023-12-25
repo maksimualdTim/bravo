@@ -1,3 +1,76 @@
+<?php
+    $phone_number = get_theme_mod('phone_number');
+    $email = get_theme_mod('email_address');
+    $address = get_theme_mod('address');
+    $telegram_link = get_theme_mod('telegram_link');
+    $telegram_link_location = get_theme_mod('telegram_link_location');
+?>
+<!-- Edem's Popup -->
+<div id="overlay" style="display: none;"></div>
+<!--Success popup application-->
+<div class="pop-up" id="popup_success">
+    <form method="post">
+        <div class="pop-up__close">
+            <svg xmlns="http://www.w3.org/2000/svg" width="41" height="41" viewBox="0 0 41 41" fill="none">
+                <g clip-path="url(#clip0_290_4019)">
+                    <path d="M30.5603 28.8626L22.0713 20.3736L30.5603 11.8846C30.7855 11.6595 30.912 11.3541 30.912 11.0357C30.912 10.7173 30.7855 10.412 30.5603 10.1868C30.3352 9.96167 30.0298 9.83519 29.7114 9.83519C29.393 9.83519 29.0877 9.96167 28.8625 10.1868L20.3735 18.6758L11.8845 10.1868C11.6594 9.96167 11.354 9.83519 11.0356 9.83519C10.7172 9.83519 10.4119 9.96167 10.1867 10.1868C9.96158 10.412 9.83509 10.7173 9.83509 11.0357C9.83509 11.3541 9.96158 11.6595 10.1867 11.8846L18.6757 20.3736L10.1867 28.8626C9.96158 29.0878 9.83509 29.3931 9.83509 29.7115C9.83509 30.0299 9.96158 30.3353 10.1867 30.5604C10.4119 30.7856 10.7172 30.9121 11.0356 30.9121C11.354 30.9121 11.6594 30.7856 11.8845 30.5604L20.3735 22.0714L28.8625 30.5604C29.0877 30.7856 29.393 30.9121 29.7114 30.9121C30.0298 30.9121 30.3352 30.7856 30.5603 30.5604C30.7855 30.3353 30.912 30.0299 30.912 29.7115C30.912 29.3931 30.7855 29.0878 30.5603 28.8626Z"
+                          fill="#DD4D4D"/>
+                </g>
+                <defs>
+                    <clipPath id="clip0_290_4019">
+                        <rect width="28.8127" height="28.8127" fill="white"
+                              transform="translate(20.3735) rotate(45)"/>
+                    </clipPath>
+                </defs>
+            </svg>
+        </div>
+        <div class="pop-up__content">
+            <div>
+                <p class="pop-up_content__title"><?=pll__('Ваша заявка успешно отправлена')?></p>
+            </div>
+            <img src="<?=get_template_directory_uri()?>/assets/img/бульп.png" alt="success">
+            <p class="pop-up_content__subtitle pop-up_content__subhead"><?=pll__('Скоро мы с вами свяжемся!')?></p>
+        </div>
+    </form>
+</div>
+<div class="pop-up" id="popup2">
+    <form method="post" class="comment-form">
+        <div class="pop-up__close">
+            <svg xmlns="http://www.w3.org/2000/svg" width="41" height="41" viewBox="0 0 41 41" fill="none">
+                <g clip-path="url(#clip0_290_4019)">
+                    <path d="M30.5603 28.8626L22.0713 20.3736L30.5603 11.8846C30.7855 11.6595 30.912 11.3541 30.912 11.0357C30.912 10.7173 30.7855 10.412 30.5603 10.1868C30.3352 9.96167 30.0298 9.83519 29.7114 9.83519C29.393 9.83519 29.0877 9.96167 28.8625 10.1868L20.3735 18.6758L11.8845 10.1868C11.6594 9.96167 11.354 9.83519 11.0356 9.83519C10.7172 9.83519 10.4119 9.96167 10.1867 10.1868C9.96158 10.412 9.83509 10.7173 9.83509 11.0357C9.83509 11.3541 9.96158 11.6595 10.1867 11.8846L18.6757 20.3736L10.1867 28.8626C9.96158 29.0878 9.83509 29.3931 9.83509 29.7115C9.83509 30.0299 9.96158 30.3353 10.1867 30.5604C10.4119 30.7856 10.7172 30.9121 11.0356 30.9121C11.354 30.9121 11.6594 30.7856 11.8845 30.5604L20.3735 22.0714L28.8625 30.5604C29.0877 30.7856 29.393 30.9121 29.7114 30.9121C30.0298 30.9121 30.3352 30.7856 30.5603 30.5604C30.7855 30.3353 30.912 30.0299 30.912 29.7115C30.912 29.3931 30.7855 29.0878 30.5603 28.8626Z"
+                          fill="#DD4D4D"/>
+                </g>
+                <defs>
+                    <clipPath id="clip0_290_4019">
+                        <rect width="28.8127" height="28.8127" fill="white"
+                              transform="translate(20.3735) rotate(45)"/>
+                    </clipPath>
+                </defs>
+            </svg>
+        </div>
+        <div class="pop-up__content" style="display: block !important;">
+            <p class="pop-up_content__title"><?=pll__('Оставить заявку на заказ')?></p>
+            <!--<p class="pop-up_content__subtitle"><?=pll__('Chevrolet, Рекламный пилон')?></p>-->
+            <input placeholder="<?=pll__('Ваше имя')?>" type="text" id="comment_name" name="name" required><br><br>
+            <input placeholder="<?=pll__('Ваш email')?>" type="email" id="comment_email" name="email" required><br><br>
+            <style>
+                #comment_standart {
+                    background: url("data:image/svg+xml,<svg height='10px' width='10px' viewBox='0 0 16 16' fill='%23000000' xmlns='http://www.w3.org/2000/svg'><path d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/></svg>") no-repeat;
+                    background-position: calc(100% - 1rem) center !important;
+                    -moz-appearance:none !important;
+                    -webkit-appearance: none !important;
+                    appearance: none !important;
+                    padding-right: 2rem !important;
+                }
+            </style>
+            <textarea class="pop-up__comment" placeholder="<?=pll__('Отзыв')?>" type="tel" id="comment" name="comment"
+                      required></textarea>
+
+            <button type="submit" class="form__btn submit_review"><?=pll__('Отправить заявку')?></button>
+        </div>
+    </form>
+</div>
 <!--Contacts section-->
 <section class="contacts-section">
     <div class="container">
@@ -23,7 +96,7 @@
                             </clipPath>
                         </defs>
                     </svg>
-                    <p>+998 (71) 244-00-01</p>
+                    <a class="phone-number" href="tel:<?=str_replace(['-', ' ', '(', ')'], '', $phone_number)?>"><?=$phone_number?></a>
                 </div>
                 <div class="contacts-section-mail d-flex">
                     <svg xmlns="http://www.w3.org/2000/svg" width="31" height="31" viewBox="0 0 31 31" fill="none">
@@ -36,10 +109,10 @@
                             </clipPath>
                         </defs>
                     </svg>
-                    <p>info@bravo.uz</p>
+                    <a class="email-address" href="mailto:<?=$email?>"><?php echo $email;?></a>
                 </div>
                 <p class="contacts-section-address">
-                    Адреc: Узбекистан, г. Ташкент, ул. Фурката 25
+                    Адреc: <?=$address?>
                 </p>
                 <div class="contacts-section-social-links d-flex">
                     <a href="#">
@@ -76,7 +149,9 @@
                 </div>
                 <div class="contacts-section-telegram-link-btn">
                     <button>
-                        Получить локацию в телеграм
+                    	<a href="<?=$telegram_link_location?>">
+                    		Получить локацию в телеграм
+                    	</a>
                         <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
                             <g clip-path="url(#clip0_358_38)">
                                 <path d="M9.45734 14.7613L9.31334 14.724L20.1333 11.8667L17.3147 22.6667L15.0227 16.972L9.45734 14.7613ZM32 16C32 19.1645 31.0616 22.2579 29.3035 24.8891C27.5454 27.5203 25.0466 29.5711 22.1229 30.7821C19.1993 31.9931 15.9823 32.3099 12.8786 31.6926C9.77487 31.0752 6.92394 29.5514 4.6863 27.3137C2.44866 25.0761 0.924806 22.2251 0.307443 19.1214C-0.309921 16.0177 0.00693258 12.8007 1.21793 9.87707C2.42894 6.95345 4.4797 4.45459 7.11088 2.69649C9.74207 0.938384 12.8355 0 16 0C20.2421 0.00458811 24.3091 1.69177 27.3087 4.69136C30.3082 7.69095 31.9954 11.7579 32 16ZM23.8667 8.13333L8.61467 12.1507C8.05396 12.3034 7.55924 12.6368 7.20709 13.0991C6.85494 13.5614 6.665 14.1269 6.66667 14.708C6.65318 15.2687 6.82183 15.8187 7.14732 16.2754C7.47282 16.7322 7.93761 17.0711 8.47201 17.2413L12.9773 19.0307L14.776 23.484C14.9457 24.0233 15.2839 24.4939 15.7408 24.8267C16.1977 25.1596 16.7494 25.3372 17.3147 25.3333H17.3333C17.918 25.3333 18.4862 25.14 18.9497 24.7836C19.4131 24.4272 19.7458 23.9277 19.896 23.3627L23.8667 8.13333Z" fill="#E16551"/>
@@ -91,7 +166,9 @@
                 </div>
                 <div class="contacts-section-telegram-link-btn-mobile">
                     <button>
-                        Получить локацию в телеграм
+                    	<a href="<?=$telegram_link_location?>">
+                    		Получить локацию в телеграм
+                    	</a>
                         <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
                             <path d="M9.45734 14.7613L9.31334 14.724L20.1333 11.8667L17.3147 22.6667L15.0227 16.972L9.45734 14.7613ZM32 16C32 19.1645 31.0616 22.2579 29.3035 24.8891C27.5454 27.5203 25.0466 29.5711 22.1229 30.7821C19.1993 31.9931 15.9823 32.3099 12.8786 31.6926C9.77487 31.0752 6.92394 29.5514 4.6863 27.3137C2.44866 25.0761 0.924806 22.2251 0.307443 19.1214C-0.309921 16.0177 0.00693258 12.8007 1.21793 9.87707C2.42894 6.95345 4.4797 4.45459 7.11088 2.69649C9.74207 0.938384 12.8355 0 16 0C20.2421 0.00458811 24.3091 1.69177 27.3087 4.69136C30.3082 7.69095 31.9954 11.7579 32 16ZM23.8667 8.13333L8.61467 12.1507C8.05396 12.3034 7.55924 12.6368 7.20709 13.0991C6.85494 13.5614 6.665 14.1269 6.66667 14.708C6.65318 15.2687 6.82183 15.8187 7.14732 16.2754C7.47282 16.7322 7.93761 17.0711 8.47201 17.2413L12.9773 19.0307L14.776 23.484C14.9457 24.0233 15.2839 24.4939 15.7408 24.8267C16.1977 25.1596 16.7494 25.3372 17.3147 25.3333H17.3333C17.918 25.3333 18.4862 25.14 18.9497 24.7836C19.4131 24.4272 19.7458 23.9277 19.896 23.3627L23.8667 8.13333Z" fill="white"/>
                         </svg>
@@ -112,12 +189,12 @@
                 <form class="form-horizontal" action="/action_page.php">
                     <div class="form-group">
                         <div class="col-sm-10">
-                            <input type="email" class="form-control contacts-section-form-name" id="email" placeholder="Ваше имя" name="email">
+                            <input required type="email" class="form-control contacts-section-form-name" id="email" placeholder="Ваше имя" name="email">
                         </div>
                     </div>
                     <div class="form-group">
                         <div class="col-sm-10">
-                            <input type="password" class="form-control contacts-section-form-phone" id="phone" placeholder="Номер телефона" name="pwd">
+                            <input required type="text" class="form-control contacts-section-form-phone tel" id="phone" placeholder="Номер телефона" name="pwd">
                         </div>
                     </div>
                     <div class="form-group">
@@ -218,8 +295,8 @@
             <div class="col-md-4 col-lg-3 col-xl-3  mb-md-0 mb-4 footer-links-container">
                 <div>
                     <h6 class=" footer-header">Контакты</h6>
-                    <p> +998 (71) 244-00-01</p>
-                    <p>info@bravo.uz</p>
+                    <a class="phone-number" href="tel:<?=str_replace(['-', ' ', '(', ')'], '', $phone_number)?>"><?=$phone_number?></a>
+                    <a class="email-address" href="mailto:<?=$email?>"><?php echo $email;?></a>
                     <div class="footer-icons-container  ">
                         <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" fill="none">
                             <g clip-path="url(#clip0_158_239)">
@@ -254,11 +331,13 @@
                             </defs>
                         </svg>
                     </div>
-                    <img  class="footer-logo" src="img/footer-logo.png" alt="">
-
+					<div class="footer-logo">
+                    <?php if (has_custom_logo()) : ?>
+                    	<?php the_custom_logo(); ?>
+                    <?php endif; ?>
+					</div>
                 </div>
             </div>
-
         </div>
     </div>
 </footer>

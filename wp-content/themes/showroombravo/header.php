@@ -185,13 +185,16 @@
             <?php endif; ?>
 
 
-            <?php wp_nav_menu(array(
-                    'theme_location' => 'top',
-                    'container' => null,
-                    'menu_class' => 'nav nav-pills',
-                    'menu_id' => null
+            <?php
+            wp_nav_menu(array(
+                'theme_location' => 'top',
+                'container' => null,
+                'menu_class' => 'nav nav-pills',
+                'menu_id' => null,
+                'walker' => new Custom_Catalog_Nav_Walker()
             ));
             ?>
+
 
 
             <div class=" nav-interactive">
@@ -247,26 +250,38 @@
 
             <div id="nav-catalog-container" class="nav-catalog-container">
                 <div class="container  d-flex mt-5 ">
-                    <div class="col-4 nav-catalog-left-container">
+
+
+
+                    <div class="col-4 left-section">
                         <h5 class="nav-catalog-title">Каталог</h5>
                         <ul class="nav-catalog-links">
-
-                            <li class="nav-catalog-link" ><a href="#"id="item1">Столы для руководителей</a></li>
-                            <li class="nav-catalog-link" id="item2"><a href="#">Столы для менеджеров</a></li>
-                            <li class="nav-catalog-link" id="item3"><a href="#">Столы для сотрудников</a></li>
-                            <li class="nav-catalog-link" id="item4"><a href="#">Столы для переговоров</a></li>
-                            <li class="nav-catalog-link" id="item5"><a href="#">Мебель для учебных центров</a></li>
-                            <li class="nav-catalog-link"><a href="#">Шкафы</a></li>
-                            <li class="nav-catalog-link"><a href="#">Мягкая мебель</a></li>
-                            <li class="nav-catalog-link"><a href="#">Кресла</a></li>
-                            <li class="nav-catalog-link"><a href="#">Предметы интерьера</a></li>
-                            <li class="nav-catalog-link"><a href="#">Прочая мебель</a></li>
+                            <li class="nav-catalog-link" data-content="content-1" ><a href="#">Столы для руководителей</a></li>
+                            <li class="nav-catalog-link" data-content="content-2"><a href="#">Столы для менеджеров</a></li>
+                            <li class="nav-catalog-link" data-content="content-3"><a href="#">Столы для сотрудников</a></li>
+                            <li class="nav-catalog-link" data-content="content-4"><a href="#">Столы для переговоров</a></li>
+                            <li class="nav-catalog-link" data-content="content-5"><a href="#">Мебель для учебных центров</a></li>
+                            <li class="nav-catalog-link" data-content="content-6"><a href="#">Шкафы</a></li>
+                            <li class="nav-catalog-link" data-content="content-7"><a href="#">Мягкая мебель</a></li>
+                            <li class="nav-catalog-link" data-content="content-8"><a href="#">Кресла</a></li>
+                            <li class="nav-catalog-link" data-content="content-9"><a href="#">Предметы интерьера</a></li>
+                            <li class="nav-catalog-link" data-content="content-10"><a href="#">Прочая мебель</a></li>
                         </ul>
                     </div>
-                    <div class="col-6 nav-catalog-right-container">
-                        <img src="img/productcard.jpg"  id="my-image" alt="">
+
+
+
+                    <div class="right-section col-6">
+                        <div id="content-1" class="services-right-content">Content 1</div>
+                        <div id="content-2" class="services-right-content">Content 2</div>
+                        <div id="content-3" class="services-right-content">Content 3</div>
+                        <div id="content-4" class="services-right-content">Content 4</div>
+                        <div id="content-5" class="services-right-content">Content 5</div>
                     </div>
+
+
                 </div>
+
             </div>
 
 

@@ -33,41 +33,68 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
 
+
+
+
+
+
+
+
+
+
+
+// //services drop down
+// $(document).ready(function() {
+//     $('.left-section li').hover(
+//         function() {
+//             var contentId = $(this).data('content');
+//             $('.content').removeClass('active');
+//             $('#' + contentId).addClass('active');
+//         }
+//     );
+// });
+
 //##### NAV CATALOG HOVER
-document.addEventListener('DOMContentLoaded', function() {
+
+$(document).ready(function() {
     var timeoutId;
 
-    document.getElementById('menu-item-26').addEventListener('mouseover', function() {
+    document.getElementById('nav-item-catalog').addEventListener('mouseover', function() {
         clearTimeout(timeoutId);
-        document.getElementById('nav-catalog-container').style.height = '510px';
+        var leftSectionHeight = document.querySelector('.left-section').offsetHeight;
+        var rightSectionHeight = document.querySelector('.right-section').offsetHeight;
+        var maxHeight = Math.max(leftSectionHeight, rightSectionHeight);
+
+        // Check if the maxHeight is greater than the static height
+        var newHeight = maxHeight > 220 ? maxHeight : 220;
+
+        var container = document.getElementById('nav-catalog-container');
+        // container.style.paddingBottom = '77px'; // Add padding bottom
+        container.style.height = newHeight + 150 + 'px';
+
     });
 
-    document.getElementById('menu-item-26').addEventListener('mouseout', function() {
+    document.getElementById('nav-item-catalog').addEventListener('mouseout', function() {
+        var container = document.getElementById('nav-catalog-container');
         timeoutId = setTimeout(function() {
-            document.getElementById('nav-catalog-container').style.height = '0px';
+            container.style.height = '0'; // Set height to 0 for smooth transition
+            // container.style.paddingBottom = '0'; // Remove padding bottom
         }, 1000);
     });
-});
+})
+
 
 //##### NAV CATALOG LEFT SIDE HOVER
-const item1 = document.getElementById("item1");
-const item2 = document.getElementById("item2");
-const item3 = document.getElementById("item3");
-const image = document.getElementById("my-image");
-item1.addEventListener("mouseover", function() {
-    image.src = "/img/product-page.jpg";
-    image.classList.add("fade-in");
 
-});
-item2.addEventListener("mouseover", function() {
-    image.src = "img/apartmentsfour.png";
-    image.classList.add("fade-in");
-
-});
-item3.addEventListener("mouseover", function() {
-    image.src = "img/catalogbj.jpg";
-    image.classList.add("fade-in");
-
+//services drop down
+$(document).ready(function() {
+    $('.left-section li').hover(
+        function() {
+            var contentId = $(this).data('content');
+            $('.content').removeClass('active');
+            $('#' + contentId).addClass('active');
+        }
+    );
 });
 
 //###### ROTATE MOBILE NAV
@@ -101,17 +128,8 @@ jQuery(document).ready(function($) {
     // Add class to submenu items
     $('.mobile-nav-nested-parent .sub-menu').addClass('mobile-nav-nested-child');
 
-
-    // // Add additional elements to submenu items
-    // $('.your-menu .sub-menu').each(function() {
-    //     $(this).wrap('<div class="custom-submenu-wrapper"></div>');
-    // });
-
     // Wrap submenu items in a div
     $('.mobile-nav-nested-parent .sub-menu').wrap('<div  class="accordion-content" id="content2"></div>');
-
-    // $('.mobile-nav-nested-child li').not('.mobile-nav-nested-parent').addClass('your-custom-class');
-
 });
 
 //##### ROTATE AND COLLAPSE MOBILE NAV UL

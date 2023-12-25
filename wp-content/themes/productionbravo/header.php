@@ -13,7 +13,14 @@
 
 </head>
 <body>
-
+<?php
+    $hide_empty = false;
+    $services = get_terms([
+        'parent' => 0,
+        'taxonomy' => 'services',
+        'hide_empty' => $hide_empty
+    ]);
+?>
 <!--Mobile Navigation-->
 <div class="mobile-navigation" id="mobileNavModal">
     <div class="mobile-navigation-logo">
@@ -43,11 +50,9 @@
                 </a>
                 <div class="accordion-content" id="content2">
                     <ul class="mobile-nav-nested-child" >
-                        <li>Оснащение отелей под ключ</li>
-                        <li>Оснащение офисов</li>
-                        <li>Оснащение автосалонов</li>
-                        <li>Оснащение мед. центров</li>
-                        <li>Оснащение учебных учреждений</li>
+                    	<?php foreach($services as $service):?>
+                    		<li><a href="<?=get_term_link($service->term_id, 'services');?>"><?=$service->name?></a></li>
+                    	<?php endforeach;?>
                     </ul>
                 </div>
 
@@ -119,36 +124,33 @@
                             <div class="left-section col-4 ">
                                 <h5 class="nav-catalog-title">Услуги</h5>
                                 <ul class="nav-catalog-links">
-                                    <li class="nav-catalog-link" data-content="content-1"><a href="#">Оснащение отелей под ключ</a></li>
-                                    <li class="nav-catalog-link" data-content="content-2"><a href="#">Оснащение офисов</a></li>
-                                    <li class="nav-catalog-link" data-content="content-2"><a href="#">Оснащение автосалонов</a></li>
-                                    <li class="nav-catalog-link" data-content="content-2"><a href="#">Оснащение мед. центров</a></li>
-                                    <li class="nav-catalog-link" data-content="content-2"><a href="#">Оснащение учебных учреждений</a></li>
+                                	<?php foreach ($services as $n => $service):?>
+                                		<li class="nav-catalog-link" data-content="content-<?=$n?>"><a href="<?=get_term_link($service->term_id, 'services')?>"><?=$service->name?></a></li>
+                                	<?php endforeach;?>
                                 </ul>
                             </div>
 
                             <div class="right-section col-6 ">
-
-                                <div id="content-1" class="services-right-content">
+								<?php foreach ($services as $n => $service):?>
+                                <div id="content-<?=$n?>" class="services-right-content">
                                     <hr style="height: 2px">
 
                                     <div class="right-side-content">
                                         <ul class="list-unstyled">
-                                            <li><a class="right-side-content-link" href="">Меблировка</a></li>
-                                            <li><a class="right-side-content-link" href="">Световые решения</a></li>
-                                            <li><a class="right-side-content-link" href="">Занавески, шторы, гардины</a></li>
-                                            <li><a class="right-side-content-link" href="">Обшивка стен</a></li>
-                                            <li><a class="right-side-content-link" href="">Обои</a></li>
-                                            <li><a class="right-side-content-link" href="">Ковры, ковровые плитки</a></li>
-                                            <li><a class="right-side-content-link" href="">Предметы интерьера</a></li>
-                                            <li><a class="right-side-content-link" href="">Огнеупорные и звукоизоляционные двери</a></li>
-                                            <li><a class="right-side-content-link" href="">Потолочные решения</a></li>
-                                            <li><a class="right-side-content-link" href="">Сантехника</a></li>
+    										<?php
+    										$child_terms = get_terms([
+    										    'parent' => $service->term_id,
+    										    'taxonomy' => 'services',
+    										    'hide_empty' => $hide_empty
+    										]);
+    										foreach ($child_terms as $child_term):
+    										?>
+    											<li><a class="right-side-content-link" href="<?=get_term_link($child_term->term_id, 'services')?>"><?=$child_term->name?></a></li>
+    										<?php endforeach;?>
                                         </ul>
                                     </div>
-
                                 </div>
-                                <div id="content-2" class="services-right-content">Content 2</div>
+                                <?php endforeach;?>
                             </div>
                         </div>
                     </div>

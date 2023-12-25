@@ -8,7 +8,7 @@
  */
 
 add_action('wp_enqueue_scripts', 'showroom_enqueue_style');
-add_action('wp_footer', 'showroom_enqueue_script');
+add_action('wp_enqueue_scripts', 'showroom_enqueue_script');
 add_action('after_setup_theme', 'theme_register_nav_menu');
 
 
@@ -38,6 +38,7 @@ function custom_nav_menu_classes($classes, $item, $args, $depth) {
     return $classes;
 }
 add_filter('nav_menu_css_class', 'custom_nav_menu_classes', 10, 4);
+
 
 //Adding specific class to li tag on mobile nav menu with location mobile
 class Custom_Walker_Nav_Menu extends Walker_Nav_Menu {
@@ -70,6 +71,25 @@ class Custom_Walker_Nav_Menu extends Walker_Nav_Menu {
 
 
 
+class Custom_Catalog_Nav_Walker extends Walker_Nav_Menu {
+    private $counter = 0;
+
+    function start_el(&$output, $item, $depth = 0, $args = NULL, $id = 0) {
+        $this->counter++;
+
+        if ($this->counter === 2) {
+            $output .= sprintf('<li id="nav-item-catalog" class="nav-item-catalog nav-item menu-item-%s">', esc_attr($item->ID));
+            $output .= '<a href="' . $item->url . '" class="nav-link nav-link-catalog">' . $item->title  . '</a>';
+        } else {
+            $output .= sprintf('<li class="nav-item-catalog nav-item menu-item-%s">', esc_attr($item->ID));
+            $output .= '<a href="' . $item->url . '" class="nav-link nav-link-catalog">' . $item->title  . '</a>';
+        }
+
+        // Rest of your start_el function logic...
+    }
+}
+
+
 
 //Adding styles
 function showroom_enqueue_style()
@@ -84,13 +104,13 @@ function showroom_enqueue_style()
 function showroom_enqueue_script()
 {
 
-
-    wp_enqueue_script('showroom', get_template_directory_uri() . '/assets/js/showroom.js');
+    wp_deregister_script('jquery');
+    wp_enqueue_script('jquery', get_template_directory_uri() . '/assets/js/jquery-3.6.1.min.js');
     wp_enqueue_script('slick.min', get_template_directory_uri() . '/assets/js/slick.min.js');
     wp_enqueue_script('slick', get_template_directory_uri() . '/assets/js/slickmain.js');
     wp_enqueue_script('popper', get_template_directory_uri() . '/assets/js/popper.min.js');
-    wp_enqueue_script('jquery', get_template_directory_uri() . '/assets/js/jquery-3.6.1.min.js');
     wp_enqueue_script('bootstrap', get_template_directory_uri() . '/assets/js/bootstrap.min.js');
+    wp_enqueue_script('showroom', get_template_directory_uri() . '/assets/js/showroom.js', ['jquery']);
 }
 
 
@@ -101,58 +121,58 @@ function showroom_enqueue_script()
 function custom_theme_customize_register( $wp_customize ) {
     // Add a section for contact information
     $wp_customize->add_section( 'contact_section', array(
-        'title'    => __( 'Контактная информация', 'text-domain' ),
+        'title'    => __( 'Contact Information', 'text-domain' ),
         'priority' => 30,
     ) );
-    
+
     // Add a setting for phone number
     $wp_customize->add_setting( 'phone_number', array(
         'default'           => '',
         'sanitize_callback' => 'sanitize_text_field',
     ) );
-    
+
     // Add a control for the phone number setting
     $wp_customize->add_control( 'phone_number', array(
-        'label'    => __( 'Номер телефона', 'text-domain' ),
+        'label'    => __( 'Phone Number', 'text-domain' ),
         'section'  => 'contact_section',
         'type'     => 'text',
     ) );
-    
+
     // Add a setting for email
     $wp_customize->add_setting( 'email_address', array(
         'default'           => '',
         'sanitize_callback' => 'sanitize_email',
     ) );
-    
+
     // Add a control for the email setting
     $wp_customize->add_control( 'email_address', array(
-        'label'    => __( 'Email', 'text-domain' ),
+        'label'    => __( 'Email Address', 'text-domain' ),
         'section'  => 'contact_section',
         'type'     => 'email',
     ) );
-    
+
     // Add a setting for home address
     $wp_customize->add_setting( 'address', array(
         'default'           => '',
         'sanitize_callback' => 'sanitize_textarea_field',
     ) );
-    
+
     // Add a control for the home address setting
     $wp_customize->add_control( 'address', array(
-        'label'    => __( 'Адрес', 'text-domain' ),
+        'label'    => __( 'Address', 'text-domain' ),
         'section'  => 'contact_section',
         'type'     => 'textarea',
     ) );
-    
+
     // Add a setting for Telegram link
     $wp_customize->add_setting( 'telegram_link', array(
         'default'           => '',
         'sanitize_callback' => 'esc_url_raw',
     ) );
-    
+
     // Add a control for the Telegram link setting
     $wp_customize->add_control( 'telegram_link', array(
-        'label'    => __( 'Ссылка телеграм', 'text-domain' ),
+        'label'    => __( 'Telegram Link (Redirect)', 'text-domain' ),
         'section'  => 'contact_section',
         'type'     => 'text',
     ) );

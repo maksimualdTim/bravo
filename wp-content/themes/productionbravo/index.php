@@ -1,5 +1,8 @@
 <?php
 get_header();
+$all_services_page_url = get_permalink(2);
+$all_projects_page_url = get_permalink(37);
+$cp_offer = get_permalink(39);
 ?>
 
 <div class="why-is-this-container-exists">
@@ -15,8 +18,8 @@ get_header();
                         Производство <span class="red">Bravo</span> оснащено передовым оборудованием, что позволяет нам гарантировать надёжность и высокое качество нашей продукции, соответствующее <span class="dark">мировым стандартам.</span>
                     </p>
                     <div class="header-left-container-buttons">
-                        <button class="request request-top"><a class="commercial-link" href="commercialoffer.html" style="color: #fff;">Запросить КП</a></button>
-                        <button class="call call-top">Связаться с проект менеджером</button>
+                        <button class="request request-top"><a class="commercial-link" href="<?=$cp_offer?>" style="color: #fff;">Запросить КП</a></button>
+                        <button class="call call-top"><a href="<?=get_theme_mod('telegram_link');?>">Связаться с проект менеджером</a></button>
                     </div>
                 </div>
             </div>
@@ -147,13 +150,15 @@ get_header();
                 $services = get_terms([
                     'taxonomy' => 'services',
                     'hide_empty' => false,
-                    'parent' => 0
+                    'parent' => 0,
+                    'meta_key' => 'show_on_index',
+                    'meta_value' => true
                 ]);
                 foreach ($services as $service):
                     ?>
                     <div class="our-services-card card" style="width: 18rem;">
                         <a href="<?=get_term_link($service->term_id, 'services');?>">
-                            <img src="<?=get_field('card_pic', $service)?>" class="card-img-top" alt="...">
+                            <?=getTermPreview($service)?>
                             <div class="card-body">
                                 <h5 class="card-title"><?=$service->name?></h5>
                                 <p class="card-text"><?=$service->description?></p>
@@ -176,14 +181,14 @@ get_header();
                         </svg>
                     </div>
                     <div class="our-services-card-call-back-buttons header-left-container-buttons">
-                        <button class="request"><a class="commercial-link" href="commercialoffer.html">Запросить КП</a></button>
-                        <button class="call"><a href="#">Связаться с проект менеджером</a></button>
+                        <button class="request"><a class="commercial-link" href="<?=$cp_offer?>">Запросить КП</a></button>
+                        <button class="call"><a href="<?=get_theme_mod('telegram_link');?>">Связаться с проект менеджером</a></button>
                     </div>
                 </div>
             </div>
 
             <div class="infinity-carousel-link">
-                <a href="allservice.html">Все услуги →</a>
+                <a href="<?=$all_services_page_url?>">Все услуги →</a>
             </div>
         </div>
 
@@ -222,37 +227,25 @@ get_header();
                 </div>
             </div>
             <div class="row projects-card-container">
-                <div class="col-3 project-card">
-                    <img src="img/chevrolet.png" alt="">
-                </div>
-                <div class="col-3 project-card">
-                    <img src="img/chevrolet.png" alt="">
-                </div>
-                <div class="col-3 project-card">
-                    <img src="img/chevrolet.png" alt="">
-                </div>
-                <div class="col-3 project-card">
-                    <img src="img/chevrolet.png" alt="">
-                </div>
-                <div class="col-3 project-card">
-                    <img src="img/chevrolet.png" alt="">
-                </div>
-                <div class="col-3 project-card">
-                    <img src="img/chevrolet.png" alt="">
-                </div>
-                <div class="col-3 project-card">
-                    <img src="img/chevrolet.png" alt="">
-                </div>
-                <div class="col-3 project-card">
-                    <img src="img/chevrolet.png" alt="">
-                </div>
-            </div>
-            <div class="row projects-card-container">
-
+            	<?php
+            	   $projects = get_posts([
+            	       'post_type' => 'projects',
+            	       'meta_key' => 'show_on_main',
+            	       'meta_value' => true,
+            	   ]);
+            	   
+            	   foreach ($projects as $project):
+        	       ?>
+                    <div class="col-3 project-card">
+                    	<a href="<?=get_permalink($project)?>">
+                    		<img src="<?=get_the_post_thumbnail_url($project)?>" alt="">
+                    	</a>
+                    </div>
+        	       <?php endforeach;?>
             </div>
 
             <div class="infinity-carousel-link">
-                <a href="#">Все проекты →</a>
+                <a href="<?=$all_projects_page_url?>">Все проекты →</a>
             </div>
         </div>
     </section>

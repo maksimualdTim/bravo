@@ -204,7 +204,7 @@ select {
 }
 .nav-catalog-container {
 	position: absolute;
-	top: 81px;
+	top: 107px;
 	left: 0;
 	z-index: 1000;
 	background: #F6F6F6;
@@ -244,16 +244,40 @@ select {
 }
 
 
-.nav-catalog-right-container img {
-	width: 686px;
-	height: 407px;
-	border-radius: 30px;
-	opacity: 0;
-	transition: opacity 0.5s ease-in-out;
+
+
+.left-section {
+	flex: 0.5;
 }
 
-.fade-in {
-	opacity: 1 !important;
+.right-section {
+	flex: 1;
+}
+
+.services-right-content {
+	display: none;
+	transition: opacity 0.3s ease-in-out; /* Adding transition for opacity change */
+	opacity: 0; /* Initially set to transparent */
+	width: 686px;
+	height: 407px;
+	border-radius: 15px;
+	flex-shrink: 0;
+}
+
+.services-right-content.active {
+	display: block;
+	opacity: 1; /* Make content visible */
+}
+
+.right-side-content {
+	display: flex;
+
+}
+
+
+.right-section #content-1{
+	background: url("../img/carousel-elem.png") center center no-repeat;
+	background-size: cover;
 }
 
 

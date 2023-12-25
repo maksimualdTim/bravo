@@ -7,14 +7,28 @@ var timeoutId;
 
 document.getElementById('nav-item-catalog').addEventListener('mouseover', function() {
     clearTimeout(timeoutId);
-    document.getElementById('nav-catalog-container').style.height = '382px';
+    var leftSectionHeight = document.querySelector('.left-section').offsetHeight;
+    var rightSectionHeight = document.querySelector('.right-section').offsetHeight;
+    var maxHeight = Math.max(leftSectionHeight, rightSectionHeight);
+
+    // Check if the maxHeight is greater than the static height
+    var newHeight = maxHeight > 220 ? maxHeight : 220;
+
+    var container = document.getElementById('nav-catalog-container');
+    // container.style.paddingBottom = '77px'; // Add padding bottom
+    container.style.height = newHeight + 150 + 'px';
+
 });
 
 document.getElementById('nav-item-catalog').addEventListener('mouseout', function() {
+    var container = document.getElementById('nav-catalog-container');
     timeoutId = setTimeout(function() {
-        document.getElementById('nav-catalog-container').style.height = '0px';
+        container.style.height = '0'; // Set height to 0 for smooth transition
+        // container.style.paddingBottom = '0'; // Remove padding bottom
     }, 1000);
 });
+
+
 
 
 

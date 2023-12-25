@@ -26,7 +26,7 @@ get_header();
             ?>
                 <div class="our-services-card card" style="width: 18rem;">
 					<a href="<?=get_term_link($child->term_id,'services')?>">
-                        <img src="<?=get_field('card_pic', $child)?>" class="card-img-top" alt="...">
+                        <?=getTermPreview($child)?>
                         <div class="card-body">
                             <h5 class="card-title"><?=$child->name?></h5>
                             <p class="card-text"><?=$child->description?></p>
