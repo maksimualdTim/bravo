@@ -267,21 +267,20 @@ select {
     margin-bottom: 30px;
 }
 
-.mobile-navigation-contacts-phone {
+.mobile-navigation-contacts-phone, .mobile-navigation-contacts-mail{
     color: rgba(255, 255, 255, 0.70);
     font-size: 23px;
     font-style: normal;
     font-weight: 600;
     line-height: 40px; /* 173.913% */
+    display: block;
 }
 
-.mobile-navigation-contacts-mail {
-    color: rgba(255, 255, 255, 0.70);
-    font-size: 23px;
-    font-style: normal;
-    font-weight: 600;
-    line-height: 40px; /* 173.913% */
+.mobile-navigation-contacts-mail{
+    margin-bottom: 20px;
 }
+
+
 .mobile-navigation-contacts-socials svg{
     margin-right: 19px;
 }
@@ -1073,9 +1072,11 @@ carousel-control-next{
     font-size: 15.5px;
     font-weight: 300;
     margin-bottom: 32px;
+    margin-top: 32px;
+
 }
 .contacts-section-social-links{
-    margin-bottom: 8px;
+    margin-bottom: 30px;
 }
 .contacts-section-social-links a{
     margin-right: 14px;
@@ -1085,7 +1086,7 @@ carousel-control-next{
     margin-bottom: 29px;
 }
 
-.contacts-section-telegram-link-btn button{
+.contacts-section-telegram-link-btn a{
     background-color: #fff;
     border: none;
     border-radius: 30px;
@@ -1110,7 +1111,7 @@ carousel-control-next{
     line-height: 25px;
     display: none;
 }
-.contacts-section-telegram-link-btn svg{
+.contacts-section-telegram-link-btn a svg{
     margin-left: 38px;
 }
 
@@ -1552,13 +1553,12 @@ a {
     }
     .contacts-section-address{
         font-size: 13px;
-        margin-top: 32px;
     }
-    .contacts-section-telegram-link-btn button {
+    .contacts-section-telegram-link-btn a {
         padding: 14px 10px 14px 19px;
         font-size: 15px;
     }
-    .contacts-section-telegram-link-btn svg {
+    .contacts-section-telegram-link-btn a svg {
         margin-left: 9px;
     }
     .contacts-section-phone-number ,.contacts-section-mail  {

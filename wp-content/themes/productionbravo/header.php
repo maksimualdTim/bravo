@@ -13,6 +13,13 @@
 
 </head>
 <body>
+
+
+<?php
+    $phone_number = get_theme_mod('phone_number');
+    $email = get_theme_mod('email_address');
+    $address = get_theme_mod('address');
+?>
 <?php
     $hide_empty = false;
     $services = get_terms([
@@ -24,7 +31,9 @@
 <!--Mobile Navigation-->
 <div class="mobile-navigation" id="mobileNavModal">
     <div class="mobile-navigation-logo">
-        <img src="img/logo.png" alt="mobile logo">
+        <?php if (has_custom_logo()) : ?>
+            <?php the_custom_logo(); ?>
+        <?php endif; ?>
         <button class="close-mobile-nav">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                 <g clip-path="url(#clip0_208_1676)">
@@ -39,32 +48,19 @@
         </button>
     </div>
     <nav class="mobile-navigation-nav">
-        <ul class="mobile-navigation-nav-list">
-            <li class="mobile-navigation-nav-list-item"><a href="<?=home_url()?>" class="mobile-navigation-nav-list-link">Главная</a></li>
-            <li class="mobile-navigation-nav-list-item mobile-nav-nested-parent">
-                <a href="#" class="mobile-navigation-nav-list-link" onclick="rotateAndToggleNavMobile(2)">
-                    Услуги
-                    <svg class="mobile-nav-svg" id="mobile-nav-svg" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                        <path d="M4.1665 7.5L15.8332 7.5L10.589 12.7442C10.4327 12.9004 10.2208 12.9882 9.99984 12.9882C9.77887 12.9882 9.56695 12.9004 9.41067 12.7442L4.1665 7.5Z" fill="white" fill-opacity="0.8"/>
-                    </svg>
-                </a>
-                <div class="accordion-content" id="content2">
-                    <ul class="mobile-nav-nested-child" >
-                    	<?php foreach($services as $service):?>
-                    		<li><a href="<?=get_term_link($service->term_id, 'services');?>"><?=$service->name?></a></li>
-                    	<?php endforeach;?>
-                    </ul>
-                </div>
-
-            </li>
-            <li class="mobile-navigation-nav-list-item"><a href="allprojects.html" class="mobile-navigation-nav-list-link">Проекты</a></li>
-            <li class="mobile-navigation-nav-list-item"><a href="newbravo/index.html" class="mobile-navigation-nav-list-link">Статьи</a></li>
-            <li class="mobile-navigation-nav-list-item"><a href="#" class="mobile-navigation-nav-list-link">Свзаться с нами</a></li>
-        </ul>
+        <?php
+        wp_nav_menu(array(
+            'theme_location' => 'mobile',
+            'container' => null,
+            'menu_class' => 'mobile-navigation-nav-list',
+            'menu_id' => null,
+            'walker' => new Custom_Walker_Nav_Menu(), // Use the custom walker
+        ));
+        ?>
     </nav>
     <div class="mobile-navigation-contacts">
-        <p class="mobile-navigation-contacts-phone">+998 (71) 244-00-01</p>
-        <p class="mobile-navigation-contacts-mail">info@bravo.uz</p>
+        <a class="mobile-navigation-contacts-phone" href="tel:<?=str_replace(['-', ' ', '(', ')'], '', $phone_number)?>"><?=$phone_number?></a>
+        <a class="mobile-navigation-contacts-mail" href="mailto:<?=$email?>"><?php echo $email;?></a>
         <div class="mobile-navigation-contacts-socials">
             <svg xmlns="http://www.w3.org/2000/svg" width="29" height="30" viewBox="0 0 29 30" fill="none">
                 <g clip-path="url(#clip0_208_1772)">
@@ -100,8 +96,6 @@
             </svg>
         </div>
     </div>
-
-
 </div>
 <!--Header Navigation-->
 <div class="header-nav-container">
@@ -114,52 +108,15 @@
                 <?php endif; ?>
 			</div>
 
-            <ul class="nav nav-pills">
-                <li class="nav-item"><a href="<?=home_url()?>" class="nav-link active" aria-current="page">Главная</a></li>
-                <li class="nav-item nav-item-catalog" id="nav-item-catalog">
-                    <a href="#" class="nav-link nav-link-catalog">Услуги</a>
-                    <div id="nav-catalog-container" class="nav-catalog-container">
-                        <div class="container  d-flex mt-5 ">
-
-                            <div class="left-section col-4 ">
-                                <h5 class="nav-catalog-title">Услуги</h5>
-                                <ul class="nav-catalog-links">
-                                	<?php foreach ($services as $n => $service):?>
-                                		<li class="nav-catalog-link" data-content="content-<?=$n?>"><a href="<?=get_term_link($service->term_id, 'services')?>"><?=$service->name?></a></li>
-                                	<?php endforeach;?>
-                                </ul>
-                            </div>
-
-                            <div class="right-section col-6 ">
-								<?php foreach ($services as $n => $service):?>
-                                <div id="content-<?=$n?>" class="services-right-content">
-                                    <hr style="height: 2px">
-
-                                    <div class="right-side-content">
-                                        <ul class="list-unstyled">
-    										<?php
-    										$child_terms = get_terms([
-    										    'parent' => $service->term_id,
-    										    'taxonomy' => 'services',
-    										    'hide_empty' => $hide_empty
-    										]);
-    										foreach ($child_terms as $child_term):
-    										?>
-    											<li><a class="right-side-content-link" href="<?=get_term_link($child_term->term_id, 'services')?>"><?=$child_term->name?></a></li>
-    										<?php endforeach;?>
-                                        </ul>
-                                    </div>
-                                </div>
-                                <?php endforeach;?>
-                            </div>
-                        </div>
-                    </div>
-                </li>
-                <li class="nav-item"><a href="allprojects.html" class="nav-link">Проекты</a></li>
-                <li class="nav-item"><a href="newbravo/index.html" class="nav-link">Статьи</a></li>
-                <li class="nav-item"><a href="#" class="nav-link">Связаться с нами</a></li>
-            </ul>
-
+            <?php
+            wp_nav_menu(array(
+                'theme_location' => 'top',
+                'container' => null,
+                'menu_class' => 'nav nav-pills',
+                'menu_id' => null,
+                'walker' => new Custom_Catalog_Nav_Walker()
+            ));
+            ?>
 
             <div class=" nav-interactive">
                 <div class="dropdown text-end">
@@ -186,7 +143,6 @@
                     </svg>
                 </button>
             </div>
-
 
         </header>
     </div>

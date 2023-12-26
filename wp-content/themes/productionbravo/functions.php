@@ -2,6 +2,8 @@
 add_action( 'wp_enqueue_scripts', 'load_bravo_production_scripts' );
 add_action( 'init', 'bravo_production_custom_post_type' );
 add_action('init', 'bravo_production_custom_taxonomy_services');
+add_action('after_setup_theme', 'theme_register_nav_menu');
+
 
 add_theme_support('custom-logo');
 
@@ -36,6 +38,137 @@ function load_bravo_production_scripts() {
     wp_enqueue_script('infinity', get_template_directory_uri() . '/assets/js/infinity.js');
     wp_enqueue_script('slickmain', get_template_directory_uri() . '/assets/js/slickmain.js');
 }
+
+
+
+
+//Register nav menu
+function theme_register_nav_menu() {
+    register_nav_menu('top','Верхнее меню');
+    register_nav_menu('footer-pages','Страницы в Footer');
+    register_nav_menu('footer-catalog','Услуги в Footer');
+    register_nav_menu('mobile','Мобильное меню');
+}
+
+
+
+//Adding specific class to li tag on nav menu with location top
+class Custom_Catalog_Nav_Walker extends Walker_Nav_Menu {
+    private $counter = 0;
+
+    function start_el(&$output, $item, $depth = 0, $args = NULL, $id = 0) {
+        $this->counter++;
+
+        if ($this->counter === 2) {
+            $services = get_terms([
+                'parent' => 0,
+                'taxonomy' => 'services',
+                'hide_empty' => false
+            ]);
+            ob_start();
+            ?>
+            <div id="nav-catalog-container" class="nav-catalog-container">
+                <div class="container d-flex mt-5 ">
+                    <div class="left-section col-4 ">
+                        <h5 class="nav-catalog-title">Услуги</h5>
+                        <ul class="nav-catalog-links">
+                            <?php foreach ($services as $n => $service):?>
+                                <li class="nav-catalog-link" data-content="content-<?=$n?>"><a href="<?=get_term_link($service->term_id, 'services')?>"><?=$service->name?></a></li>
+                            <?php endforeach;?>
+                        </ul>
+                    </div>
+                    <div class="right-section col-6 ">
+                        <?php foreach ($services as $n => $service):?>
+                            <div id="content-<?=$n?>" class="services-right-content">
+                                <hr style="height: 2px">
+
+                                <div class="right-side-content">
+                                    <ul class="list-unstyled">
+                                        <?php
+                                        $child_terms = get_terms([
+                                            'parent' => $service->term_id,
+                                            'taxonomy' => 'services',
+                                            'hide_empty' => false
+                                        ]);
+                                        foreach ($child_terms as $child_term):
+                                            ?>
+                                            <li><a class="right-side-content-link" href="<?=get_term_link($child_term->term_id, 'services')?>"><?=$child_term->name?></a></li>
+                                        <?php endforeach;?>
+                                    </ul>
+                                </div>
+                            </div>
+                        <?php endforeach;?>
+                    </div>
+                </div>
+            </div>
+            <?php
+            $accordionContent = ob_get_clean();
+            $output .= sprintf('<li id="nav-item-catalog" class="nav-item-catalog nav-item menu-item-%s">', esc_attr($item->ID));
+            $output .= '<a href="' . $item->url . '" class="nav-link nav-link-catalog">' . $item->title  . '</a>';
+            $output .= $accordionContent;
+        } else {
+            $output .= sprintf('<li class="nav-item-catalog nav-item menu-item-%s">', esc_attr($item->ID));
+            $output .= '<a href="' . $item->url . '" class="nav-link nav-link-catalog">' . $item->title  . '</a>';
+        }
+
+        // Rest of your start_el function logic...
+    }
+}
+
+
+
+
+
+//Adding specific class to li tag on mobile nav menu with location mobile
+class Custom_Walker_Nav_Menu extends Walker_Nav_Menu {
+    private $current_item = 0;
+
+    function start_el(&$output, $item, $depth = 0, $args = null, $id = 0) {
+        if ($depth === 0) {
+            $this->current_item++;
+
+            if ($this->current_item === 2) {
+
+                $services = get_terms([
+                    'parent' => 0,
+                    'taxonomy' => 'services',
+                    'hide_empty' => false
+                ]);
+                ob_start();
+                ?>
+                <div class="accordion-content" id="content2">
+                    <ul class="mobile-nav-nested-child" >
+                        <?php foreach($services as $service):?>
+                            <li><a href="<?=get_term_link($service->term_id, 'services');?>"><?=$service->name?></a></li>
+                        <?php endforeach;?>
+                    </ul>
+                </div>
+                <?php
+                $accordionContent = ob_get_clean();
+                $output .= '<li class="mobile-navigation-nav-list-item mobile-nav-nested-parent">';
+                $output .= '<a href="' . $item->url . '" class="mobile-navigation-nav-list-link" onclick="rotateAndToggleNavMobile(2)">' . $item->title . '<svg class="mobile-nav-svg" id="mobile-nav-svg" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M4.1665 7.5L15.8332 7.5L10.589 12.7442C10.4327 12.9004 10.2208 12.9882 9.99984 12.9882C9.77887 12.9882 9.56695 12.9004 9.41067 12.7442L4.1665 7.5Z" fill="white" fill-opacity="0.8"/>
+                            </svg>' . '</a>';
+                $output .= $accordionContent;
+            } else {
+                $output .= '<li class="mobile-navigation-nav-list-item">';
+                $output .= '<a href="' . $item->url . '" class="mobile-navigation-nav-list-link">' . $item->title . '</a>';
+            }
+        } else {
+            // Submenu items
+            $output .= '<li>';
+            $output .= '<a href="' . $item->url . '" class="mobile-navigation-nav-list-link">' . $item->title . '</a>';
+        }
+    }
+
+    function end_el(&$output, $item, $depth = 0, $args = null) {
+        $output .= '</li>';
+    }
+}
+
+
+
+
 
 
 // Add this code to your theme's functions.php file or in a custom plugin

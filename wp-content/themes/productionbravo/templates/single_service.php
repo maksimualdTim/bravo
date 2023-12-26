@@ -77,8 +77,8 @@ get_header();
                 </div>
             </div>
             <div class="service-header-buttons">
-                <button class="service-header-button first"><a href="">Запросить КП</a></button>
-                <button class="service-header-button second"><a href="">Связаться с проект менеджером</a></button>
+                <a class="service-header-button first" href="">Запросить КП</a>
+                <a class="service-header-button second" href="">Связаться с проект менеджером</a>
             </div>
         </div>
 </section>

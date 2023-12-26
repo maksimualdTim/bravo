@@ -18,8 +18,8 @@ $cp_offer = get_permalink(39);
                         Производство <span class="red">Bravo</span> оснащено передовым оборудованием, что позволяет нам гарантировать надёжность и высокое качество нашей продукции, соответствующее <span class="dark">мировым стандартам.</span>
                     </p>
                     <div class="header-left-container-buttons">
-                        <button class="request request-top"><a class="commercial-link" href="<?=$cp_offer?>" style="color: #fff;">Запросить КП</a></button>
-                        <button class="call call-top"><a href="<?=get_theme_mod('telegram_link');?>">Связаться с проект менеджером</a></button>
+                        <a class="request request-top commercial-link" href="<?=$cp_offer?>" style="color: #fff;">Запросить КП</a>
+                        <a class="call call-top" href="<?=get_theme_mod('telegram_link');?>">Связаться с проект менеджером</a>
                     </div>
                 </div>
             </div>
@@ -34,7 +34,7 @@ $cp_offer = get_permalink(39);
                         <p class="first-paragraph">17+  |</p>
                         <p class="second-paragraph">Лет </br>на рынке</p>
                     </button>
-                    <button class="showroom">
+                    <a class="showroom" href="#">
                         <p class="go-to-showroom">Перейти <br> в шоурум</p>
                         <div class="showroom-svg">
                             <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
@@ -44,7 +44,7 @@ $cp_offer = get_permalink(39);
                                 <path d="M21.3244 9.38398C21.7525 9.80656 21.9945 10.3905 22 11.0001C21.9982 11.6032 21.7635 12.1881 21.3391 12.6189L17.7476 16.3598C17.6578 16.4533 17.5377 16.5001 17.4167 16.5001C17.3021 16.5001 17.1875 16.4579 17.0995 16.3717C16.9171 16.1976 16.9107 15.9061 17.0858 15.7236L20.6818 11.9781C20.8313 11.8269 20.9412 11.65 21.0072 11.4584H0.458333C0.205333 11.4584 0 11.2531 0 11.0001C0 10.7471 0.205333 10.5417 0.458333 10.5417H21.0017C20.933 10.3511 20.8221 10.1769 20.6736 10.0302L17.0482 6.31773C16.8713 6.13714 16.8749 5.84656 17.0564 5.66964C17.2379 5.49364 17.5276 5.49639 17.7045 5.67789L21.3235 9.38398H21.3244Z" fill="white"/>
                             </svg>
                         </div>
-                    </button>
+                    </a>
                 </div>
             </div>
         </div>
@@ -61,7 +61,7 @@ $cp_offer = get_permalink(39);
                             <p class="first-paragraph">17+  |</p>
                             <p class="second-paragraph">Лет </br>на рынке</p>
                         </button>
-                        <button class="showroom">
+                        <a class="showroom">
                             <p class="go-to-showroom">Перейти <br> в шоурум</p>
                             <div class="showroom-svg">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
@@ -71,7 +71,7 @@ $cp_offer = get_permalink(39);
                                     <path d="M21.3244 9.38398C21.7525 9.80656 21.9945 10.3905 22 11.0001C21.9982 11.6032 21.7635 12.1881 21.3391 12.6189L17.7476 16.3598C17.6578 16.4533 17.5377 16.5001 17.4167 16.5001C17.3021 16.5001 17.1875 16.4579 17.0995 16.3717C16.9171 16.1976 16.9107 15.9061 17.0858 15.7236L20.6818 11.9781C20.8313 11.8269 20.9412 11.65 21.0072 11.4584H0.458333C0.205333 11.4584 0 11.2531 0 11.0001C0 10.7471 0.205333 10.5417 0.458333 10.5417H21.0017C20.933 10.3511 20.8221 10.1769 20.6736 10.0302L17.0482 6.31773C16.8713 6.13714 16.8749 5.84656 17.0564 5.66964C17.2379 5.49364 17.5276 5.49639 17.7045 5.67789L21.3235 9.38398H21.3244Z" fill="white"/>
                                 </svg>
                             </div>
-                        </button>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -181,8 +181,9 @@ $cp_offer = get_permalink(39);
                         </svg>
                     </div>
                     <div class="our-services-card-call-back-buttons header-left-container-buttons">
-                        <button class="request"><a class="commercial-link" href="<?=$cp_offer?>">Запросить КП</a></button>
-                        <button class="call"><a href="<?=get_theme_mod('telegram_link');?>">Связаться с проект менеджером</a></button>
+
+                        <a class="request commercial-link" href="<?=$cp_offer?>">Запросить КП</a>
+                        <a class="call" href="<?=get_theme_mod('telegram_link');?>">Связаться с проект менеджером</a>
                     </div>
                 </div>
             </div>

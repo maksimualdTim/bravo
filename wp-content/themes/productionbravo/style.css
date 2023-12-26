@@ -80,6 +80,10 @@ body {
 
 
 
+.mobile-navigation-logo .custom-logo-link {
+    margin-bottom: 0px;
+}
+
 .header-left-container-title span{
     color: rgba(211, 40, 12, 0.85);
 }
@@ -114,11 +118,12 @@ body {
     background: rgba(211, 40, 12, 0.85);
     color: #fff;
     padding: 12px 18px;
+    display: inline-block;
 }
 
 .nav-catalog-container {
     position: absolute;
-    top: 85px;
+    top: 107px;
     left: 0;
     z-index: 1000;
     background: #F6F6F6;
@@ -140,6 +145,7 @@ body {
     background: rgba(211, 40, 12, 0.00);
     color: #D6452D;
     margin-left: 14px;
+    display: inline-block;
 }
 
 .why-is-this-container-exists {
@@ -187,6 +193,7 @@ header-right-container-inner{
     margin-top: auto; /* Push the element to the bottom */
     margin-left: auto;
     margin-bottom: 53px;
+    align-items: center;
 }
 
 
@@ -228,6 +235,8 @@ header-right-container-inner{
     align-items: center;
     justify-content: center;
     border-radius: 30px;
+    margin-bottom: 0px;
+    margin-left: 18px;
 }
 .header-right-container-buttons .showroom .go-to-showroom{
     display: flex;
@@ -738,7 +747,53 @@ header-right-container-inner{
     list-style: none;
 }
 
+
+
+
+
+/*Footer*/
+
+.footer-nav-container-ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.footer-links-container .phone-number, .footer-links-container .email-address {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 16px;
+    font-weight: 400;
+    text-decoration: none;
+    margin-bottom: 11px;
+    display: block;
+}
+.contacts-section .phone-number, .contacts-section .email-address {
+
+    color: rgba(0, 0, 0, 0.60);
+    font-size: 23px;
+    font-weight: 500;
+    margin-left: 17px;
+    margin-bottom: 0;
+}
+
+.footer-nav-container-ul li a {
+    display: block;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 17px;
+    font-weight: 400;
+    text-decoration: none;
+    margin-bottom: 4px !important;
+}
+
 @media (max-width: 1199px) {
+
+
+    .header-right-container-buttons {
+        align-items: start;
+    }
+
+    .header-right-container-buttons .showroom {
+        margin-left: 0px;
+    }
 
     .header-left-container-buttons .request, .header-left-container-buttons .call {
         padding: 7px 12px;

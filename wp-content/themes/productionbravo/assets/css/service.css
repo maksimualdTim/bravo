@@ -127,12 +127,18 @@
 
 .service-header-button.first, .service-header-button.second{
     padding: 15px 0px;
+    text-align: center;
 }
 .service-header-button.first {
     border-radius: 100px;
     background: rgba(211, 40, 12, 0.85);
     border: 1px solid rgba(211, 40, 12, 0.85);
     width: 198px;
+    color: #fff;
+}
+
+.service-header-button.first:hover {
+    color: #fff;
 }
 
 .service-header-button.second {
@@ -141,6 +147,10 @@
     border: 1px solid rgba(211, 40, 12, 0.85);
     margin-left: 14px;
     width: 355px;
+    color: #D6452D;
+}
+.service-header-button.second:hover {
+    color: #D6452D;
 }
 .service-header-button.second a, .service-header-button.first a{
     text-align: center;
