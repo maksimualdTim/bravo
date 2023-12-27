@@ -17,7 +17,7 @@ $services = get_terms([
     </div>
 </div>
 <!--Our services-->
-<section class="our-services">
+<section class="our-services all-services-section">
     <div class="container">
         <!--Mobile services-->
         <div class="our-services-cards">

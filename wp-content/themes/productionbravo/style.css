@@ -117,8 +117,15 @@ body {
     border: none;
     background: rgba(211, 40, 12, 0.85);
     color: #fff;
-    padding: 12px 18px;
+    padding: 12px 30px;
     display: inline-block;
+    transition: 0.3s ease-in-out;
+}
+
+.header-left-container-buttons .request-top:hover {
+    border: 1px solid #D6452D;
+    background: rgba(211, 40, 12, 0.00);
+    color: #D6452D !important;
 }
 
 .nav-catalog-container {
@@ -140,7 +147,7 @@ body {
 
 .header-left-container-buttons .call {
     border-radius: 30px;
-    padding: 12px 18px;
+    padding: 12px 30px;
     border: 1px solid #fff;
     background: rgba(211, 40, 12, 0.00);
     color: #D6452D;
@@ -352,7 +359,7 @@ header-right-container-inner{
 /*Stages of work*/
 
 .stages-of-work {
-    margin-top: 100px;
+    margin-top: 30px;
 }
 .stages-under-title {
     display: flex;
@@ -430,7 +437,7 @@ header-right-container-inner{
 .stages-title-container{
     display: flex;
     align-items: center;
-    margin-bottom: 58px;
+    margin-bottom: 35px;
 }
 .stages-title{
     color: rgba(69, 69, 69, 0.70);
@@ -452,7 +459,10 @@ header-right-container-inner{
 /*Our services*/
 
 .our-services{
-    margin-top: 100px;
+    margin-top: 80px;
+}
+.productions-services-section {
+    margin-bottom: 50px !important;
 }
 .our-services-under-title {
     display: flex;
@@ -479,7 +489,7 @@ header-right-container-inner{
 .our-services-title-container{
     display: flex;
     align-items: center;
-    margin-bottom: 58px;
+    margin-bottom: 30px;
 }
 .our-services-title{
     color: rgba(69, 69, 69, 0.70);
@@ -499,7 +509,7 @@ header-right-container-inner{
 
 .our-services-cards {
     display: flex;
-    margin-top: 21px;
+    margin-top: 50px;
     flex-wrap: wrap;
     gap: 34px;
 }
@@ -575,11 +585,15 @@ header-right-container-inner{
     justify-content: start !important;
 }
 
+.all-services-link, .all-projects-link {
+    margin-top: 48px !important;
+}
+
 
 .header-left-container-buttons .request{
 
     border-radius: 30px;
-    padding: 12px 18px;
+    padding: 12px 30px;
     border: 1px solid #D6452D;
     background: #fff;
     color: #D6452D;
@@ -594,7 +608,7 @@ header-right-container-inner{
     border-radius: 30px;
     background: #DD4D4D;
     color: #fff;
-    padding: 12px 18px;
+    padding: 12px 30px;
     margin-left: 0;
     margin-top: 15px;
 
@@ -635,6 +649,9 @@ header-right-container-inner{
 /* OUR projects*/
 .our-projects {
     margin-top: 56px;
+}
+.production-our-projects {
+    margin-bottom: 0px!important;
 }
 
 .our-projects-paragraph-container {
@@ -698,6 +715,8 @@ header-right-container-inner{
     align-items: center;
 }
 .project-card {
+    position: relative;
+    overflow: hidden;
     height: 190px;
     flex-shrink: 0;
     background: #F4F4F4;
@@ -709,23 +728,76 @@ header-right-container-inner{
     justify-content: center;
     width: 22% !important;
     border-radius: 15px;
+
 }
-.project-card > a {
-	display: block;
-	width: 100%;
-	height: 100%;
-}
-.project-card > a > img {
-	width: 80%;
-	margin: auto;
-	display: block;
-	position: relative;
-	top: 50%;
-	transform: translateY(-50%);
-}
+
+
+
+/*.project-card > a > img {*/
+/*	width: 80%;*/
+/*	margin: auto;*/
+/*	display: block;*/
+/*	position: relative;*/
+/*	top: 50%;*/
+/*	transform: translateY(-50%);*/
+/*}*/
 .project-card:nth-child(1) {
     margin-left: 0;
 }
+
+
+
+
+.project-link {
+    position: relative;
+    overflow: hidden;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.main-thumbnail,
+.additional-thumbnail {
+    position: absolute;
+    top: 0;
+    left: 0;
+    object-fit: cover; /* Ensure the image covers the container */
+    transition: opacity 0.3s ease; /* Smooth transition for opacity change */
+}
+
+.additional-thumbnail {
+    opacity: 0;
+    z-index: 1; /* Place the additional thumbnail above the main thumbnail */
+    width: 100%;
+    height: 100%;
+}
+.additional-thumbnail::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8); /* Semi-transparent black */
+
+}
+
+
+
+.project-link:hover .main-thumbnail {
+    opacity: 0; /* Hide the main thumbnail on hover */
+}
+
+.project-link:hover .additional-thumbnail {
+    opacity: 1; /* Show the additional thumbnail on hover */
+}
+
+
+
+
+
+
+
 
 
 .our-services-card-call-back-mobile {

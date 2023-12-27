@@ -133,7 +133,7 @@ $cp_offer = get_permalink(39);
 
 
     <!--Our services-->
-    <section class="our-services">
+    <section class="our-services productions-services-section">
         <div class="container">
             <div class="our-services-title-container d-flex align-items-center">
                 <h3 class="our-services-title">Наши услуги</span></h3>
@@ -188,7 +188,7 @@ $cp_offer = get_permalink(39);
                 </div>
             </div>
 
-            <div class="infinity-carousel-link">
+            <div class="infinity-carousel-link all-services-link">
                 <a href="<?=$all_services_page_url?>">Все услуги →</a>
             </div>
         </div>
@@ -197,7 +197,7 @@ $cp_offer = get_permalink(39);
 
 
     <!--Our projects-->
-    <section class="our-projects">
+    <section class="our-projects production-our-projects">
         <div class="container">
             <div class="our-services-title-container d-flex align-items-center">
                 <h3 class="our-services-title">Наши проекты</h3>
@@ -234,18 +234,24 @@ $cp_offer = get_permalink(39);
             	       'meta_key' => 'show_on_main',
             	       'meta_value' => true,
             	   ]);
-            	   
+
             	   foreach ($projects as $project):
-        	       ?>
-                    <div class="col-3 project-card">
-                    	<a href="<?=get_permalink($project)?>">
-                    		<img src="<?=get_the_post_thumbnail_url($project)?>" alt="">
-                    	</a>
-                    </div>
+                       $additional_thumbnail_url = get_field('additional_project_thumbnail', $project->ID);
+
+                       ?>
+                       <div class="col-3 project-card">
+                           <a href="<?= get_permalink($project) ?>" class="project-link">
+                               <img src="<?= get_the_post_thumbnail_url($project) ?>" alt="" class="main-thumbnail">
+                               <?php if ($additional_thumbnail_url) : ?>
+                                   <img src="<?= $additional_thumbnail_url ?>" alt="" class="additional-thumbnail">
+                               <?php endif; ?>
+                           </a>
+                       </div>
+
         	       <?php endforeach;?>
             </div>
 
-            <div class="infinity-carousel-link">
+            <div class="infinity-carousel-link all-projects-link">
                 <a href="<?=$all_projects_page_url?>">Все проекты →</a>
             </div>
         </div>

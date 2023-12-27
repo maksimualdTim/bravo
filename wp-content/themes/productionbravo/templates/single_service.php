@@ -87,35 +87,38 @@ get_header();
 <!--Offers-->
 <section class="service-offers">
     <div class="container service-offers-container">
-        <h2 class="service-offers">Предложения</h2>
+
+        <div class="services-slider-title-container">
+            <h2 class="service-offers">Предложения</h2>
+            <div class="cards-carousel-btn-container">
+                <button class="cards-carousel-btn cards-carousel-btn-left">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none">
+                        <g clip-path="url(#clip0_169_151)">
+                            <path d="M22 -1.9233e-06C34.1312 -8.62761e-07 44 9.86883 44 22C44 34.1312 34.1312 44 22 44C9.86883 44 8.62761e-07 34.1312 1.9233e-06 22C2.98384e-06 9.86883 9.86884 -2.98384e-06 22 -1.9233e-06ZM22 42.1667C33.1192 42.1667 42.1667 33.1192 42.1667 22C42.1667 10.8808 33.1192 1.83333 22 1.83333C10.8808 1.83333 1.83333 10.8808 1.83333 22C1.83333 33.1192 10.8808 42.1667 22 42.1667ZM15.1617 19.998C14.058 21.1017 14.058 22.8947 15.1617 23.9983L24.101 32.9395L25.3972 31.6433L16.4578 22.7022C16.071 22.3135 16.071 21.6828 16.4578 21.2942L25.3917 12.3622L24.0955 11.066L15.1617 19.998Z" fill="#CBCBCB"/>
+                        </g>
+                        <defs>
+                            <clipPath id="clip0_169_151">
+                                <rect width="44" height="44" fill="white" transform="translate(44 44) rotate(-180)"/>
+                            </clipPath>
+                        </defs>
+                    </svg>
+                </button>
+                <button class="cards-carousel-btn  cards-carousel-btn-right">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none">
+                        <g clip-path="url(#clip0_169_149)">
+                            <path d="M22 44C9.86883 44 0 34.1312 0 22C0 9.86883 9.86883 0 22 0C34.1312 0 44 9.86883 44 22C44 34.1312 34.1312 44 22 44ZM22 1.83333C10.8808 1.83333 1.83333 10.8808 1.83333 22C1.83333 33.1192 10.8808 42.1667 22 42.1667C33.1192 42.1667 42.1667 33.1192 42.1667 22C42.1667 10.8808 33.1192 1.83333 22 1.83333ZM28.8383 24.002C29.942 22.8983 29.942 21.1053 28.8383 20.0017L19.899 11.0605L18.6028 12.3567L27.5422 21.2978C27.929 21.6865 27.929 22.3172 27.5422 22.7058L18.6083 31.6378L19.9045 32.934L28.8383 24.002Z" fill="#CBCBCB"/>
+                        </g>
+                        <defs>
+                            <clipPath id="clip0_169_149">
+                                <rect width="44" height="44" fill="white"/>
+                            </clipPath>
+                        </defs>
+                    </svg>
+                </button>
+            </div>
+        </div>
 
        <div>
-           <div class="cards-carousel-btn-container">
-               <button class="cards-carousel-btn cards-carousel-btn-left">
-                   <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none">
-                       <g clip-path="url(#clip0_169_151)">
-                           <path d="M22 -1.9233e-06C34.1312 -8.62761e-07 44 9.86883 44 22C44 34.1312 34.1312 44 22 44C9.86883 44 8.62761e-07 34.1312 1.9233e-06 22C2.98384e-06 9.86883 9.86884 -2.98384e-06 22 -1.9233e-06ZM22 42.1667C33.1192 42.1667 42.1667 33.1192 42.1667 22C42.1667 10.8808 33.1192 1.83333 22 1.83333C10.8808 1.83333 1.83333 10.8808 1.83333 22C1.83333 33.1192 10.8808 42.1667 22 42.1667ZM15.1617 19.998C14.058 21.1017 14.058 22.8947 15.1617 23.9983L24.101 32.9395L25.3972 31.6433L16.4578 22.7022C16.071 22.3135 16.071 21.6828 16.4578 21.2942L25.3917 12.3622L24.0955 11.066L15.1617 19.998Z" fill="#CBCBCB"/>
-                       </g>
-                       <defs>
-                           <clipPath id="clip0_169_151">
-                               <rect width="44" height="44" fill="white" transform="translate(44 44) rotate(-180)"/>
-                           </clipPath>
-                       </defs>
-                   </svg>
-               </button>
-               <button class="cards-carousel-btn  cards-carousel-btn-right">
-                   <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none">
-                       <g clip-path="url(#clip0_169_149)">
-                           <path d="M22 44C9.86883 44 0 34.1312 0 22C0 9.86883 9.86883 0 22 0C34.1312 0 44 9.86883 44 22C44 34.1312 34.1312 44 22 44ZM22 1.83333C10.8808 1.83333 1.83333 10.8808 1.83333 22C1.83333 33.1192 10.8808 42.1667 22 42.1667C33.1192 42.1667 42.1667 33.1192 42.1667 22C42.1667 10.8808 33.1192 1.83333 22 1.83333ZM28.8383 24.002C29.942 22.8983 29.942 21.1053 28.8383 20.0017L19.899 11.0605L18.6028 12.3567L27.5422 21.2978C27.929 21.6865 27.929 22.3172 27.5422 22.7058L18.6083 31.6378L19.9045 32.934L28.8383 24.002Z" fill="#CBCBCB"/>
-                       </g>
-                       <defs>
-                           <clipPath id="clip0_169_149">
-                               <rect width="44" height="44" fill="white"/>
-                           </clipPath>
-                       </defs>
-                   </svg>
-               </button>
-           </div>
 
            <!--Main slider-->
            <div class="slider-container">
@@ -361,11 +364,13 @@ get_header();
 <!--Projects-->
 <section class="projects-slider">
     <div class="container">
-        <p class="projects-slider-sub-title">Меблировка</p>
-        <h3 class="projects-section-title">Проекты</h3>
+        <div class="projects-slider-title-container">
+            <div>
+                <p class="projects-slider-sub-title">Меблировка</p>
+                <h3 class="projects-section-title">Проекты</h3>
+            </div>
 
 
-        <div>
             <div class="cards-carousel-btn-container">
                 <button class="cards-carousel-btn projects-slider-btn-left">
                     <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none">
@@ -392,35 +397,32 @@ get_header();
                     </svg>
                 </button>
             </div>
-
+        </div>
+        <div>
             <!--Main slider-->
             <div class="projects-slider-container">
                 <div class=" projects-slider-inner">
                     <div class=" projects-slider-items">
-                        <div class="projects-item offers-card" >
-                                <img src="img/chevrolet.png" alt="">
-                        </div>
-                        <div class="projects-item offers-card" >
-                            <img src="img/jetour.png" alt="">
-                        </div>
-                        <div class="projects-item offers-card" >
-                            <img src="img/holiday.png" alt="">
-                        </div>
-                        <div class="projects-item offers-card" >
-                            <img src="img/hikvision.png" alt="">
-                        </div>
-                        <div class="projects-item offers-card" >
-                            <img src="img/chevrolet.png" alt="">
-                        </div>
-                        <div class="projects-item offers-card" >
-                            <img src="img/jetour.png" alt="">
-                        </div>
-                        <div class="projects-item offers-card" >
-                            <img src="img/holiday.png" alt="">
-                        </div>
-                        <div class="projects-item offers-card" >
-                            <img src="img/hikvision.png" alt="">
-                        </div>
+                        <?php
+                        $projects = get_posts([
+                            'post_type' => 'projects',
+                            'tax_query' => array(
+                                array(
+                                    'taxonomy' => 'services',
+                                    'field' => 'id',
+                                    'terms' => $service->term_id,
+                                ),
+                            ),
+                        ]);
+
+                        foreach ($projects as $project):
+                            ?>
+                            <div class="projects-item offers-card">
+                                <a href="<?=get_permalink($project)?>">
+                                    <img src="<?=get_the_post_thumbnail_url($project)?>" alt="">
+                                </a>
+                            </div>
+                        <?php endforeach;?>
                     </div>
                 </div>
             </div>

@@ -19,8 +19,6 @@ get_header();
         	<?php
         	$projects = get_posts([
         	    'post_type' => 'projects',
-        	    'meta_key' => 'show_on_main',
-        	    'meta_value' => true,
         	]);
         	foreach ($projects as $project):
         	?>

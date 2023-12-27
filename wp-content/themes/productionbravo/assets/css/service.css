@@ -68,6 +68,9 @@
     border: none;
 }
 
+.carousel-btn .next-slide {
+    margin-left: 19px;
+}
 
 
 
@@ -135,11 +138,15 @@
     border: 1px solid rgba(211, 40, 12, 0.85);
     width: 198px;
     color: #fff;
+    transition: 0.3s ease-in-out;
 }
 
+
+
 .service-header-button.first:hover {
-    color: #fff;
-}
+    border: 1px solid #D6452D;
+    background: rgba(211, 40, 12, 0.00);
+    color: #D6452D !important;}
 
 .service-header-button.second {
     border-radius: 100px;
@@ -179,7 +186,6 @@
 .cards-carousel-btn-container {
     display: flex;
     justify-content: end;
-    margin-bottom: 24px;
     margin-top: 0;
 }
 .item {
@@ -198,7 +204,9 @@
 
 
 
-
+/*.cards-carousel-btn-right {*/
+/*    margin-left: 30px !important;*/
+/*}*/
 
 
 /*Projects Slider*/
@@ -207,6 +215,24 @@
     margin-bottom: 117px;
 
 }
+
+.services-slider-title-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 38px;
+}
+.projects-slider-title-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 38px;
+}
+
+.projects-slider-btn-left {
+    margin-right: 30px;
+}
+
 
 .projects-slider-sub-title {
     color: rgba(211, 40, 12, 0.85);
@@ -277,6 +303,20 @@
     }
     .numeric-indicators, .carousel-btn {
         display: none;
+    }
+}
+
+
+@media (max-width: 575px) {
+    .service-header-buttons {
+        flex-direction: column;
+    }
+
+    .service-header-button.first {
+        margin-bottom: 20px;
+    }
+    .service-header-button.second {
+        margin-left: 0;
     }
 }
 

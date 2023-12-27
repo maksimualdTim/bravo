@@ -93,8 +93,7 @@
 
 }
 
-
-.description-paragraph-title , .description-paragraph-points, .description-paragraph-button {
+.description-paragraph-container {
     color: rgba(0, 0, 0, 0.70);
     font-size: 16px;
     font-style: normal;
@@ -102,6 +101,12 @@
     line-height: 25px; /* 156.25% */
     margin-bottom: 24px;
 }
+.description-paragraph-container ol {
+    margin-top: 24px;
+    margin-bottom: 24px;
+}
+
+
 /*Description*/
 
 
@@ -115,8 +120,8 @@
     gap: 25px;
 }
 .offers {
-    margin-top: 50px;
-    margin-bottom: 145px;
+    margin-top: 86px;
+    margin-bottom: 160px;
 }
 
 .offers-title {
@@ -125,7 +130,7 @@
     font-style: normal;
     font-weight: 500;
     line-height: 50px; /* 217.391% */
-    margin-bottom: 24px;
+    margin-bottom: 36px;
 }
 .offers-card {
     border-radius: 15px;

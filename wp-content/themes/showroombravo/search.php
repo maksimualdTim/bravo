@@ -6,48 +6,42 @@
  *
  * @package Showroom
  */
-
+$s=mb_strtolower(get_search_query());
+$args = array(
+    'post_type' => 'product',
+    'post_status' => 'publish',
+    'posts_per_page' => -1,
+    's' => $s
+);
+$products = get_posts($args);
 get_header();
 ?>
+    <div class="gray-bg">
+        <div class="container">
 
-	<main id="primary" class="site-main">
+            <!--Title-->
+            <div class="row d-flex justify-content-around align-items-center">
+                <div class="catalog-title-container">
+                    <h1 style="font-size: 30px;">Результаты поиска: <?=$s?></h1>
+                </div>
+            </div>
 
-		<?php if ( have_posts() ) : ?>
-
-			<header class="page-header">
-				<h1 class="page-title">
+            <!-- -->
+            <div class="catalog-products-card-container">
+                <div class="card-group">
 					<?php
-					/* translators: %s: search query. */
-					printf( esc_html__( 'Search Results for: %s', 'showroom' ), '<span>' . get_search_query() . '</span>' );
+					if (!empty($products)) {
+					    foreach ($products as $product) {
+					        require 'templates/product_card.php';
+					    }
+					} else {
+					    echo 'Ничего не найдено';
+					}
+
 					?>
-				</h1>
-			</header><!-- .page-header -->
-
-			<?php
-			/* Start the Loop */
-			while ( have_posts() ) :
-				the_post();
-
-				/**
-				 * Run the loop for the search to output the results.
-				 * If you want to overload this in a child theme then include a file
-				 * called content-search.php and that will be used instead.
-				 */
-				get_template_part( 'template-parts/content', 'search' );
-
-			endwhile;
-
-			the_posts_navigation();
-
-		else :
-
-			get_template_part( 'template-parts/content', 'none' );
-
-		endif;
-		?>
-
-	</main><!-- #main -->
-
+                </div>
+            </div>
+        </div>
+    </div>
 <?php
-get_sidebar();
 get_footer();

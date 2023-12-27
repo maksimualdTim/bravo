@@ -30,7 +30,7 @@ $services = get_the_terms($project, 'services');
         <div class="header-container">
             <div class="header-left">
                 <div class="header-mobile-mobile-title">
-                    <img src="img/chevrolet-logo.png" alt="">
+                    <?=the_post_thumbnail()?>
                     <h2 class="header-left-title"><?=$project->post_title?></h2>
                     <p class="header-left-sub-title">Автосалон</p>
                 </div>
@@ -57,6 +57,7 @@ $services = get_the_terms($project, 'services');
 
                     <div class="container">
                         <div class="sliders">
+
                         	<?php $imgs = get_field('gallery', $project);?>
                         	<?php foreach ($imgs as $img):?>
                                 <div class="slider-block">

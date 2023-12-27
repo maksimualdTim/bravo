@@ -184,25 +184,24 @@ function countUp3(targetNumber) {
     }, 50); // Change the interval duration (in milliseconds) for the counter speed
 }
 
+$(document).ready(function() {
     // Intersection Observer to trigger count-up when section comes into view
-const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            // When section comes into view, start the count-up animation
-            countUp1(20); // Change this number to your desired value
-            countUp2(3500); // Change this number to your desired value
-            countUp3(38); // Change this number to your desired value
-            observer.unobserve(entry.target);
-        }
-    });
-});
+	const observer = new IntersectionObserver(entries => {
+	    entries.forEach(entry => {
+	        if (entry.isIntersecting) {
+	            // When section comes into view, start the count-up animation
+	            countUp1(20); // Change this number to your desired value
+	            countUp2(3500); // Change this number to your desired value
+	            countUp3(38); // Change this number to your desired value
+	            observer.unobserve(entry.target);
+	        }
+	    });
+	});
 
-    // Element to observe (change 'section' to the ID or class of your section)
-const section = document.getElementById('advantages-section');
-observer.observe(section);
-
-
-
+	    // Element to observe (change 'section' to the ID or class of your section)
+	const section = document.getElementById('advantages-section');
+	observer.observe(section);
+})
 
 
 //###### ROTATE CHARACTERISTICS

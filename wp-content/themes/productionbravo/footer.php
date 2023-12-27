@@ -177,7 +177,13 @@
                     © 2023 «OOO Bravo» Все права защищены
                 </p>
                 <p class="contacts-section-developed-by">
-                    <a href="#">⚡ Разработано iCORP </a>
+                    <?php if(pll_current_language() === 'ru'):?>
+                        <a href="https://icorp.uz/web">⚡ Разработано iCORP</a>
+                    <?php elseif (pll_current_language() === 'uz'):?>
+                        <a href="https://icorp.uz/web">⚡ iCORP tomonidan ishlab chiqilgan</a>
+                    <?php elseif (pll_current_language() === 'en'):?>
+                    	<a href="https://icorp.uz/web">⚡ Developed by iCORP</a>
+                    <?php endif;?>
                 </p>
             </div>
             <div class="col-md-6 contacts-section-info-r">

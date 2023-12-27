@@ -17,6 +17,7 @@ function load_bravo_production_scripts() {
     wp_enqueue_style('projects', get_template_directory_uri() . '/assets/css/projects.css');
     wp_enqueue_style('hotels', get_template_directory_uri() . '/assets/css/hotels.css');
     wp_enqueue_style('popup', get_template_directory_uri() . '/assets/css/popup.css');
+    wp_enqueue_style('slick', get_template_directory_uri() . '/assets/css/slickslider.css');
     wp_enqueue_style('commercialoffer', get_template_directory_uri() . '/assets/css/commercialoffer.css');
     wp_enqueue_style( 'style', get_stylesheet_uri());
     

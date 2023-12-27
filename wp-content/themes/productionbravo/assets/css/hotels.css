@@ -10,7 +10,7 @@
     line-height: 50px; /* 111.111% */
 }
 
-.hotel-paragraph {
+.hotel-paragraph-container p {
     color: rgba(69, 69, 69, 0.70);
     font-size: 16px;
     font-style: normal;
@@ -26,10 +26,12 @@
     margin-top: 41px;
 }
 
-.hotel-paragraph-container .second {
-    margin-top: 25px;
-    margin-bottom: 68px;
+
+.hotel-paragraph-container p:nth-child(2) {
+    margin-top: 25px; /* Apply styles to the second <p> tag */
 }
+
+
 
 .top-nav-container {
     margin-bottom: 0px !important;
@@ -45,17 +47,25 @@
     .top-nav-container {
         padding-bottom: 0px !important;
     }
+    .hotels-top-bj {
+        margin-top: 16px;
+    }
 }
 
 @media (max-width: 575px) {
+
     .hotel-title {
         font-size: 40px;
     }
 
-    .hotel-paragraph-container .second {
+
+
+    .hotel-paragraph-container p:nth-child(2) {
         margin-top: 25px;
-        margin-bottom: 68px;
     }
+
+
+
 
 
 }

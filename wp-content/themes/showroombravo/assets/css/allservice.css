@@ -1,0 +1,158 @@
+
+.services-title-container {
+    margin-top: 37px;
+    margin-bottom: 44px;
+}
+.services-title {
+    color: #454545;
+    font-size: 45px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 50px; /* 111.111% */
+}
+
+.our-services-cards {
+    margin-top: 0;
+}
+.our-services {
+    margin-bottom: 200px;
+    margin-top: 0;
+}
+.mobile-services-cards {
+    display: flex;
+    flex-wrap: wrap;
+}
+.mobile-services-cards .card{
+    margin-left: 0;
+    margin-right: 20px;
+    width: 31% !important;
+    margin-top: 20px;
+}
+
+
+.services-paths-container {
+    margin-top: 40px;
+}
+
+.services-paths-container div {
+    width: 400px;
+}
+.services-path-one p, .services-path-two p{
+    color: rgba(69, 69, 69, 0.70);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px; /* 125% */
+    width: 100%;
+}
+.services-path-two svg{
+    margin-right: 10px !important;
+}
+.services-path-one  {
+    margin-right: 10px !important;
+}
+
+
+
+
+@media (max-width: 1200px) {
+    .our-services-card .card-body h5 {
+        font-size: 15px;
+    }
+    .our-services-card .card-body p {
+        font-size: 11px;
+    }
+    .card-body {
+        padding: 0;
+        padding-left: 10px;
+    }
+}
+@media (max-width: 991px) {
+    .our-services {
+        margin-bottom: 100px;
+    }
+    .services-title-container {
+        margin-bottom: 20px;
+    }
+    .mobile-services-cards {
+        gap: 15px;
+    }
+    .mobile-services-cards .card {
+        width: 47% !important;
+        margin-right: 0;
+    }
+    .card-body {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 769px) {
+
+    .services-title {
+        font-size: 40px;
+    }
+    .projects-card-container{
+        margin-top: 20px;
+    }
+    .our-projects {
+        margin-top: 0;
+    }
+    .our-services {
+        margin-bottom: 70px;
+    }
+    .our-services-card .card-body h5 {
+        font-size: 12px;
+    }
+    .our-services-card .card-body p {
+        font-size: 9px;
+    }
+}
+
+
+
+@media (max-width: 575px) {
+    .project-card {
+        width: 77% !important;
+    }
+    .advantages-title, .cards-carousel-title, .contacts-section-title {
+        font-size: 34px;
+    }
+
+    .projects-card-container {
+        margin-top: 0;
+    }
+    .services-title {
+        margin-left: 35px;
+    }
+    .our-services {
+        margin-bottom: 50px;
+    }
+    .mobile-services-cards {
+        display: flex !important;
+    }
+
+    .mobile-services-cards .card {
+        width: 95% !important;
+    }
+    .our-services-card .card-body h5 {
+        font-size: 17px;
+    }
+    .our-services-card .card-body p {
+        font-size: 13px;
+    }
+}
+
+
+
+@media (max-width: 394px) {
+    .services-title {
+        font-size: 24px;
+    }
+
+    .our-services-card .card-body h5 {
+        font-size: 14px;
+    }
+    .our-services-card .card-body p {
+        font-size: 11px;
+    }
+}

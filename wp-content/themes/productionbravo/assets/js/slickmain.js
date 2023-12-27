@@ -6,8 +6,8 @@ $(document).ready(function () {
         autoplay: true,
         autoplaySpeed: 2000,
 
-        prevArrow: '<button type="button" class="btn slider-btn slider-prev"><img src="img/arrow-left-solid.svg" alt="arrow-left"></button>',
-        nextArrow: '<button type="button" class="btn slider-btn slider-next"><img src="img/arrow-right-solid.svg" alt="arrow-right"></button>',
+        prevArrow: '<button type="button" class="btn slider-btn slider-prev"><img src="<?=get_template_directory_uri()?>/assets/img/arrow-left-solid.svg" alt="arrow-left"></button>',
+        nextArrow: '<button type="button" class="btn slider-btn slider-next"><img src="<?=get_template_directory_uri()?>/assets/img/arrow-right-solid.svg" alt="arrow-right"></button>',
         asNavFor: '.sliders-two',
 
         responsive: [{
@@ -62,6 +62,7 @@ $(document).ready(function () {
                     slidesToShow: 5
                 }
             },
+
             {
                 breakpoint: 451,
                 settings: {

@@ -6,11 +6,11 @@
  *
  * @package Showroom
  */
-
+add_theme_support( 'woocommerce' );
 add_action('wp_enqueue_scripts', 'showroom_enqueue_style');
 add_action('wp_enqueue_scripts', 'showroom_enqueue_script');
 add_action('after_setup_theme', 'theme_register_nav_menu');
-
+add_action('init', 'custom_post_type_registration');
 
 
 add_theme_support('custom-logo');
@@ -45,6 +45,10 @@ class Custom_Walker_Nav_Menu extends Walker_Nav_Menu {
     private $current_item = 0;
 
     function start_el(&$output, $item, $depth = 0, $args = null, $id = 0) {
+        $current = '';
+        if ($item->current) {
+            $current = 'active';
+        }
         if ($depth === 0) {
             $this->current_item++;
 
@@ -76,7 +80,6 @@ class Custom_Catalog_Nav_Walker extends Walker_Nav_Menu {
 
     function start_el(&$output, $item, $depth = 0, $args = NULL, $id = 0) {
         $this->counter++;
-
         if ($this->counter === 2) {
             $output .= sprintf('<li id="nav-item-catalog" class="nav-item-catalog nav-item menu-item-%s">', esc_attr($item->ID));
             $output .= '<a href="' . $item->url . '" class="nav-link nav-link-catalog">' . $item->title  . '</a>';
@@ -95,6 +98,9 @@ class Custom_Catalog_Nav_Walker extends Walker_Nav_Menu {
 function showroom_enqueue_style()
 {
     wp_enqueue_style('bootstrap', get_template_directory_uri() . '/assets/css/bootstrap.css');
+    wp_enqueue_style('allservice', get_template_directory_uri() . '/assets/css/allservice.css');
+    wp_enqueue_style('catalog', get_template_directory_uri() . '/assets/css/catalog.css');
+    wp_enqueue_style('product', get_template_directory_uri() . '/assets/css/product.css');
     wp_enqueue_style('showroom-style', get_stylesheet_uri());
 
 }
@@ -108,6 +114,8 @@ function showroom_enqueue_script()
     wp_enqueue_script('jquery', get_template_directory_uri() . '/assets/js/jquery-3.6.1.min.js');
     wp_enqueue_script('slick.min', get_template_directory_uri() . '/assets/js/slick.min.js');
     wp_enqueue_script('slick', get_template_directory_uri() . '/assets/js/slickmain.js');
+    wp_enqueue_script('inputmask', get_template_directory_uri() . '/assets/js/inputmask.js');
+    wp_enqueue_script('main', get_template_directory_uri() . '/assets/js/main.js');
     wp_enqueue_script('popper', get_template_directory_uri() . '/assets/js/popper.min.js');
     wp_enqueue_script('bootstrap', get_template_directory_uri() . '/assets/js/bootstrap.min.js');
     wp_enqueue_script('showroom', get_template_directory_uri() . '/assets/js/showroom.js', ['jquery']);
@@ -121,7 +129,7 @@ function showroom_enqueue_script()
 function custom_theme_customize_register( $wp_customize ) {
     // Add a section for contact information
     $wp_customize->add_section( 'contact_section', array(
-        'title'    => __( 'Contact Information', 'text-domain' ),
+        'title'    => __( 'Контактная информация', 'text-domain' ),
         'priority' => 30,
     ) );
 
@@ -178,3 +186,136 @@ function custom_theme_customize_register( $wp_customize ) {
     ) );
 }
 add_action( 'customize_register', 'custom_theme_customize_register' );
+
+function custom_post_type_registration() {
+    $labels = array(
+        'name'               => _x('Наши клиенты', 'post type general name', 'your-text-domain'),
+        'singular_name'      => _x('Клиент', 'post type singular name', 'your-text-domain'),
+        'menu_name'          => _x('Наши клиенты', 'admin menu', 'your-text-domain'),
+        'name_admin_bar'     => _x('Наши клиенты', 'add new on admin bar', 'your-text-domain'),
+        'add_new'            => _x('Добавить клиента', 'custom post', 'your-text-domain'),
+        'add_new_item'       => __('Добавить нового клиента', 'your-text-domain'),
+        'new_item'           => __('Новый клиент', 'your-text-domain'),
+        'edit_item'          => __('Редактировать клиента', 'your-text-domain'),
+        'view_item'          => __('Просмотр клиента', 'your-text-domain'),
+        'all_items'          => __('Все клиенты', 'your-text-domain'),
+        'search_items'       => __('Поиск клиента', 'your-text-domain'),
+        'parent_item_colon'  => __('Родительские записи:', 'your-text-domain'),
+        'not_found'          => __('Клиенты не найдены.', 'your-text-domain'),
+        'not_found_in_trash' => __('Клиенты не найдены в Корзине.', 'your-text-domain')
+    );
+    
+    $args = array(
+        'labels'             => $labels,
+        'public'             => true,
+        'publicly_queryable' => true,
+        'show_ui'            => true,
+        'show_in_menu'       => true,
+        'query_var'          => true,
+        'rewrite'            => array('slug' => 'our-clients'),
+        'capability_type'    => 'post',
+        'has_archive'        => true,
+        'hierarchical'       => false,
+        'menu_position'      => null,
+        'supports'           => array('title', 'thumbnail'),
+        'taxonomies'         => array()
+    );
+    
+    register_post_type('our_clients', $args);
+    
+    
+    $labels = array(
+        'name'               => _x('Слайдер на главной', 'post type general name', 'your-text-domain'),
+        'singular_name'      => _x('Слайдер', 'post type singular name', 'your-text-domain'),
+        'menu_name'          => _x('Слайдер на главной', 'admin menu', 'your-text-domain'),
+        'name_admin_bar'     => _x('Слайдер на главной', 'add new on admin bar', 'your-text-domain'),
+        'add_new'            => _x('Добавить слайд', 'custom post', 'your-text-domain'),
+        'add_new_item'       => __('Добавить новый слайд', 'your-text-domain'),
+        'new_item'           => __('Новый слайд', 'your-text-domain'),
+        'edit_item'          => __('Редактировать слайд', 'your-text-domain'),
+        'view_item'          => __('Просмотр слайда', 'your-text-domain'),
+        'all_items'          => __('Слайдеры на главной', 'your-text-domain'),
+        'search_items'       => __('Поиск клиента', 'your-text-domain'),
+        'parent_item_colon'  => __('Родительские записи:', 'your-text-domain'),
+        'not_found'          => __('Клиенты не найдены.', 'your-text-domain'),
+        'not_found_in_trash' => __('Клиенты не найдены в Корзине.', 'your-text-domain')
+    );
+    
+    $args = array(
+        'labels'             => $labels,
+        'public'             => true,
+        'publicly_queryable' => true,
+        'show_ui'            => true,
+        'show_in_menu'       => true,
+        'query_var'          => true,
+        'rewrite'            => array('slug' => 'sliders'),
+        'capability_type'    => 'post',
+        'has_archive'        => true,
+        'hierarchical'       => false,
+        'menu_position'      => null,
+        'supports'           => array('title', 'thumbnail'),
+        'taxonomies'         => array()
+    );
+    
+    register_post_type('sliders', $args);
+    
+    
+    $labels = array(
+        'name'               => 'Проекты',
+        'singular_name'      => "Проект",
+        'menu_name'          => "Проекты",
+        'name_admin_bar'     => "Проект",
+        'add_new'            => "Добавить проект",
+        'add_new_item'       => "Добавить новый проект",
+        'new_item'           => "Новый проект",
+        'edit_item'          => "Редактировать проект",
+        'view_item'          => "Посмотреть проект",
+        'all_items'          => "Все проекты",
+        'search_items'       => "Искать проект",
+        'parent_item_colon'  => "Родительский проект",
+        'not_found'          => "Нет проектов",
+        'not_found_in_trash' => "Нет проектов",
+    );
+    
+    $args = array(
+        'labels'             => $labels,
+        'public'             => true,
+        'publicly_queryable' => true,
+        'show_ui'            => true,
+        'show_in_menu'       => true,
+        'query_var'          => true,
+        'rewrite'            => array('slug' => 'projects'), // Customize the slug for your custom post type
+        'capability_type'    => 'post',
+        'has_archive'        => true,
+        'hierarchical'       => false,
+        'menu_position'      => null,
+        'supports'           => array('title', 'editor', 'thumbnail', 'excerpt'),
+    );
+    
+    register_post_type('projects', $args);
+    
+    $labels = array(
+        'name'              => 'Услуги',
+        'singular_name'     => 'Услуга',
+        'search_items'      => 'Поиск услуг',
+        'all_items'         => 'Все услуги',
+        'parent_item'       => 'Родительская услуга',
+        'parent_item_colon' => 'Родительская услуга',
+        'edit_item'         => 'Редатировать услугу',
+        'update_item'       => 'Обновить услугу',
+        'add_new_item'      => 'Добавить услугу',
+        'new_item_name'     => 'Добавить услугу',
+        'menu_name'         => 'Услуги',
+    );
+    
+    $args = array(
+        'hierarchical'      => true, // If set to false, it acts like tags; if set to true, it acts like categories.
+        'labels'            => $labels,
+        'show_ui'           => true,
+        'show_admin_column' => true,
+        'query_var'         => true,
+        'rewrite'           => array('slug' => 'services'), // Customize the slug for your taxonomy
+    );
+    
+    register_taxonomy('services', array('projects'), $args);
+}
