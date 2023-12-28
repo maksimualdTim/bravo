@@ -20,14 +20,8 @@ get_header();
         	$projects = get_posts([
         	    'post_type' => 'projects',
         	]);
-        	foreach ($projects as $project):
-        	?>
-                <div class="col-3 project-card">
-                	<a href="<?=get_permalink($project)?>">
-                		<img src="<?=get_the_post_thumbnail_url($project)?>" alt="">
-                	</a>
-                </div>
-        	<?php endforeach;?>
+        	require 'project_card.php';
+            ?>
         </div>
     </div>
 </section>

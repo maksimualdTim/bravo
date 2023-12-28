@@ -418,14 +418,17 @@ header-right-container-inner{
 
 .stages-info-paragraph {
     color: #585858;
-
     font-size: 16px;
     font-style: normal;
     font-weight: 400;
     line-height: 25px; /* 156.25% */
+    width: 44%; /* Adjust the width as needed */
+    overflow-wrap: break-word; /* Standard property */
+    word-wrap: break-word; /* For older browser support */
+    padding-right: 30px;
 }
 
-.stages-info-paragraph span{
+.stages-info-paragraph strong{
     color: #585858;
     font-size: 16px;
     font-style: normal;
@@ -671,7 +674,12 @@ header-right-container-inner{
     margin-bottom: 40px;
 
 }
-
+.our-projects-paragraph-left-first > p {
+	margin-top: 20px;
+}
+.our-projects-paragraph-left-first > p:first-child {
+	margin-top: 0;
+}
 
 .our-projects-paragraph-left-first span{
     color: #F55B5B;
@@ -754,35 +762,45 @@ header-right-container-inner{
     display: block;
     width: 100%;
     height: 100%;
+    margin-bottom: 0px!important;
 }
 
 .main-thumbnail,
 .additional-thumbnail {
     position: absolute;
-    top: 0;
-    left: 0;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     object-fit: cover; /* Ensure the image covers the container */
     transition: opacity 0.3s ease; /* Smooth transition for opacity change */
 }
 
+.main-thumbnail{
+    max-width: 240px;
+}
+
 .additional-thumbnail {
+    filter: brightness(55%);
     opacity: 0;
     z-index: 1; /* Place the additional thumbnail above the main thumbnail */
     width: 100%;
     height: 100%;
 }
-.additional-thumbnail::before {
-    content: '';
+.details-text {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.8); /* Semi-transparent black */
-
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 100;
+    opacity: 0;
+    transition: opacity 0.3s ease; /* Smooth transition for opacity change */
+    color: rgba(255, 255, 255, 0.85);
+    text-align: center;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 25px; /* 125% */
 }
-
-
 
 .project-link:hover .main-thumbnail {
     opacity: 0; /* Hide the main thumbnail on hover */
@@ -792,9 +810,9 @@ header-right-container-inner{
     opacity: 1; /* Show the additional thumbnail on hover */
 }
 
-
-
-
+.project-link:hover .details-text {
+    opacity: 1; /* Show the details text on hover */
+}
 
 
 
@@ -1015,7 +1033,7 @@ header-right-container-inner{
         font-size: 24px !important;
 
     }
-    .stages-info-paragraph, .stages-info-paragraph span{
+    .stages-info-paragraph, .stages-info-paragraph strong{
         font-size: 12px;
     }
 
@@ -1179,7 +1197,7 @@ header-right-container-inner{
     .stages-info-num{
         margin-left: 30px;
     }
-    .stages-info-paragraph, .stages-info-paragraph span{
+    .stages-info-paragraph, .stages-info-paragraph strong{
         font-size: 9px;
         line-height: 15px  ;
     }
@@ -1272,7 +1290,7 @@ header-right-container-inner{
         font-size: 1.5rem !important;
     }
 
-    .stages-info-paragraph, .stages-info-paragraph span{
+    .stages-info-paragraph, .stages-info-paragraph strong{
         font-size: 13px;
     }
 

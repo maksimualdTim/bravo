@@ -273,6 +273,7 @@
 
 .projects-slider-items {
     display: flex;
+    width: 100%;
 }
 
 

@@ -1,13 +1,36 @@
 $(document).ready(function() {
 	$('.tel').inputmask("+\\9\\98-99-999-99-99");
-
+	
+	$('.offers-card-order-btn').click((e) => {
+		$('#popup2').find('input#id').val($(e.currentTarget).data('id'))
+		$('#popup2').find('.pop-up_content__subtitle').text($(e.currentTarget).data('category') + ", " + $(e.currentTarget).data('name'))
+	})
+	
 	$('#popup2 > form').submit(function(e){
 	    e.preventDefault()
 	    $('#popup2').fadeOut()
-	    initPopup("", "#popup_success")
+	    initPopup("", "#popup_success")	    
 	    $('#popup_success').fadeIn()
+	    
+	    const formData = $(".comment-form").serializeArray();
+        $.ajax({
+            url: ajax_object.ajax_url,
+            type: 'post',
+            data: {
+                action: 'lead_from_pilon',
+                security: ajax_object.ajax_nonce,
+                id: formData[0].value,
+                name: formData[1].value,
+                phone: formData[2].value,
+                comment: formData[3].value,
+                request_url: window.location.href
+            },
+            success: function(response) {
+                console.log(response);
+            }
+        });
 	})
-	//initPopup('.request', '#popup2')
+	initPopup('.offers-card-order-btn', '#popup2')
 })
 
 function initPopup(buttonSelector, popupSelector, callback = function (e) {}) {

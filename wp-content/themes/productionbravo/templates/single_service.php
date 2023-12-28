@@ -77,7 +77,7 @@ get_header();
                 </div>
             </div>
             <div class="service-header-buttons">
-                <a class="service-header-button first" href="">Запросить КП</a>
+                <a class="service-header-button first" href="<?=get_page_link(39)?>">Запросить КП</a>
                 <a class="service-header-button second" href="">Связаться с проект менеджером</a>
             </div>
         </div>
@@ -124,237 +124,14 @@ get_header();
            <div class="slider-container">
                <div class="slider">
                    <div class="slider-items">
-                       <div class="item offers-card" >
-
-                       <div class="offers-card-top">
-                                   <div class="offers-card-top-left">
-                                       <span>Chevrolet</span>
-                                       <h5 class="offers-card-top-title">
-                                           Рекламный пилон
-                                       </h5>
-                                       <div class="offers-card-top-left-img"></div>
-                                       <p class="offers-card-top-description">
-                                           Конструкция представляет собой рекламную стелу высотой 3 м, предназначена для размещения рекламной или навигационной информации.
-                                       </p>
-                                   </div>
-                                   <div class="offers-card-top-right">
-                                       <img src="img/projects-card.png" alt="">
-                                   </div>
-                               </div>
-                               <div class="offers-card-characteristics">
-                                   <p class="offers-card-characteristics-title">Характеристики</p>
-                                   <p class="offers-card-characteristics-paragraph">Размер: 6 × 2 м <br>
-                                       Толщина панели: 30/38 мм текст для описания характеристики
-                                       Вес системы: 29–35 кг/м2 (без покрытия) текст для очень длинного описания
-                                       Материал: Стекло, металл</p>
-                               </div>
-                               <div class="offers-card-order">
-                                   <button class="offers-card-order-btn"><a href=""></a>Заказать</button>
-                                   <div class="">
-                                       <p class="offers-card-order-amount">Минимальное количество: <span>3</span></p>
-                                       <p class="offers-card-order-price">Стоимость:  <span>от 15 000 000 сум</span></p>
-                                   </div>
-                               </div>
-                       </div>
-                       <div class="item offers-card" >
-
-                           <div class="offers-card-top">
-                               <div class="offers-card-top-left">
-                                   <span>Chevrolet</span>
-                                   <h5 class="offers-card-top-title">
-                                       Рекламный пилон
-                                   </h5>
-                                   <div class="offers-card-top-left-img"></div>
-                                   <p class="offers-card-top-description">
-                                       Конструкция представляет собой рекламную стелу высотой 3 м, предназначена для размещения рекламной или навигационной информации.
-                                   </p>
-                               </div>
-                               <div class="offers-card-top-right">
-                                   <img src="img/projects-card.png" alt="">
-                               </div>
-                           </div>
-                           <div class="offers-card-characteristics">
-                               <p class="offers-card-characteristics-title">Характеристики</p>
-                               <p class="offers-card-characteristics-paragraph">Размер: 6 × 2 м <br>
-                                   Толщина панели: 30/38 мм текст для описания характеристики
-                                   Вес системы: 29–35 кг/м2 (без покрытия) текст для очень длинного описания
-                                   Материал: Стекло, металл</p>
-                           </div>
-                           <div class="offers-card-order">
-                               <button class="offers-card-order-btn"><a href=""></a>Заказать</button>
-                               <div class="">
-                                   <p class="offers-card-order-amount">Минимальное количество: <span>3</span></p>
-                                   <p class="offers-card-order-price">Стоимость:  <span>от 15 000 000 сум</span></p>
-                               </div>
-                           </div>
-                       </div>
-                       <div class="item offers-card" >
-
-                           <div class="offers-card-top">
-                               <div class="offers-card-top-left">
-                                   <span>Chevrolet</span>
-                                   <h5 class="offers-card-top-title">
-                                       Рекламный пилон
-                                   </h5>
-                                   <div class="offers-card-top-left-img"></div>
-                                   <p class="offers-card-top-description">
-                                       Конструкция представляет собой рекламную стелу высотой 3 м, предназначена для размещения рекламной или навигационной информации.
-                                   </p>
-                               </div>
-                               <div class="offers-card-top-right">
-                                   <img src="img/projects-card.png" alt="">
-                               </div>
-                           </div>
-                           <div class="offers-card-characteristics">
-                               <p class="offers-card-characteristics-title">Характеристики</p>
-                               <p class="offers-card-characteristics-paragraph">Размер: 6 × 2 м <br>
-                                   Толщина панели: 30/38 мм текст для описания характеристики
-                                   Вес системы: 29–35 кг/м2 (без покрытия) текст для очень длинного описания
-                                   Материал: Стекло, металл</p>
-                           </div>
-                           <div class="offers-card-order">
-                               <button class="offers-card-order-btn"><a href=""></a>Заказать</button>
-                               <div class="">
-                                   <p class="offers-card-order-amount">Минимальное количество: <span>3</span></p>
-                                   <p class="offers-card-order-price">Стоимость:  <span>от 15 000 000 сум</span></p>
-                               </div>
-                           </div>
-                       </div>
-                       <div class="item offers-card" >
-
-                           <div class="offers-card-top">
-                               <div class="offers-card-top-left">
-                                   <span>Chevrolet</span>
-                                   <h5 class="offers-card-top-title">
-                                       Рекламный пилон
-                                   </h5>
-                                   <div class="offers-card-top-left-img"></div>
-                                   <p class="offers-card-top-description">
-                                       Конструкция представляет собой рекламную стелу высотой 3 м, предназначена для размещения рекламной или навигационной информации.
-                                   </p>
-                               </div>
-                               <div class="offers-card-top-right">
-                                   <img src="img/projects-card.png" alt="">
-                               </div>
-                           </div>
-                           <div class="offers-card-characteristics">
-                               <p class="offers-card-characteristics-title">Характеристики</p>
-                               <p class="offers-card-characteristics-paragraph">Размер: 6 × 2 м <br>
-                                   Толщина панели: 30/38 мм текст для описания характеристики
-                                   Вес системы: 29–35 кг/м2 (без покрытия) текст для очень длинного описания
-                                   Материал: Стекло, металл</p>
-                           </div>
-                           <div class="offers-card-order">
-                               <button class="offers-card-order-btn"><a href=""></a>Заказать</button>
-                               <div class="">
-                                   <p class="offers-card-order-amount">Минимальное количество: <span>3</span></p>
-                                   <p class="offers-card-order-price">Стоимость:  <span>от 15 000 000 сум</span></p>
-                               </div>
-                           </div>
-                       </div>
-                       <div class="item offers-card" >
-
-                           <div class="offers-card-top">
-                               <div class="offers-card-top-left">
-                                   <span>Chevrolet</span>
-                                   <h5 class="offers-card-top-title">
-                                       Рекламный пилон
-                                   </h5>
-                                   <div class="offers-card-top-left-img"></div>
-                                   <p class="offers-card-top-description">
-                                       Конструкция представляет собой рекламную стелу высотой 3 м, предназначена для размещения рекламной или навигационной информации.
-                                   </p>
-                               </div>
-                               <div class="offers-card-top-right">
-                                   <img src="img/projects-card.png" alt="">
-                               </div>
-                           </div>
-                           <div class="offers-card-characteristics">
-                               <p class="offers-card-characteristics-title">Характеристики</p>
-                               <p class="offers-card-characteristics-paragraph">Размер: 6 × 2 м <br>
-                                   Толщина панели: 30/38 мм текст для описания характеристики
-                                   Вес системы: 29–35 кг/м2 (без покрытия) текст для очень длинного описания
-                                   Материал: Стекло, металл</p>
-                           </div>
-                           <div class="offers-card-order">
-                               <button class="offers-card-order-btn"><a href=""></a>Заказать</button>
-                               <div class="">
-                                   <p class="offers-card-order-amount">Минимальное количество: <span>3</span></p>
-                                   <p class="offers-card-order-price">Стоимость:  <span>от 15 000 000 сум</span></p>
-                               </div>
-                           </div>
-                       </div>
-                       <div class="item offers-card" >
-
-                           <div class="offers-card-top">
-                               <div class="offers-card-top-left">
-                                   <span>Chevrolet</span>
-                                   <h5 class="offers-card-top-title">
-                                       Рекламный пилон
-                                   </h5>
-                                   <div class="offers-card-top-left-img"></div>
-                                   <p class="offers-card-top-description">
-                                       Конструкция представляет собой рекламную стелу высотой 3 м, предназначена для размещения рекламной или навигационной информации.
-                                   </p>
-                               </div>
-                               <div class="offers-card-top-right">
-                                   <img src="img/projects-card.png" alt="">
-                               </div>
-                           </div>
-                           <div class="offers-card-characteristics">
-                               <p class="offers-card-characteristics-title">Характеристики</p>
-                               <p class="offers-card-characteristics-paragraph">Размер: 6 × 2 м <br>
-                                   Толщина панели: 30/38 мм текст для описания характеристики
-                                   Вес системы: 29–35 кг/м2 (без покрытия) текст для очень длинного описания
-                                   Материал: Стекло, металл</p>
-                           </div>
-                           <div class="offers-card-order">
-                               <button class="offers-card-order-btn"><a href=""></a>Заказать</button>
-                               <div class="">
-                                   <p class="offers-card-order-amount">Минимальное количество: <span>3</span></p>
-                                   <p class="offers-card-order-price">Стоимость:  <span>от 15 000 000 сум</span></p>
-                               </div>
-                           </div>
-                       </div>
-                       <div class="item offers-card" >
-
-                           <div class="offers-card-top">
-                               <div class="offers-card-top-left">
-                                   <span>Chevrolet</span>
-                                   <h5 class="offers-card-top-title">
-                                       Рекламный пилон
-                                   </h5>
-                                   <div class="offers-card-top-left-img"></div>
-                                   <p class="offers-card-top-description">
-                                       Конструкция представляет собой рекламную стелу высотой 3 м, предназначена для размещения рекламной или навигационной информации.
-                                   </p>
-                               </div>
-                               <div class="offers-card-top-right">
-                                   <img src="img/projects-card.png" alt="">
-                               </div>
-                           </div>
-                           <div class="offers-card-characteristics">
-                               <p class="offers-card-characteristics-title">Характеристики</p>
-                               <p class="offers-card-characteristics-paragraph">Размер: 6 × 2 м <br>
-                                   Толщина панели: 30/38 мм текст для описания характеристики
-                                   Вес системы: 29–35 кг/м2 (без покрытия) текст для очень длинного описания
-                                   Материал: Стекло, металл</p>
-                           </div>
-                           <div class="offers-card-order">
-                               <button class="offers-card-order-btn"><a href=""></a>Заказать</button>
-                               <div class="">
-                                   <p class="offers-card-order-amount">Минимальное количество: <span>3</span></p>
-                                   <p class="offers-card-order-price">Стоимость:  <span>от 15 000 000 сум</span></p>
-                               </div>
-                           </div>
-                       </div>
+                   	<?php
+                   	    $pilons = get_field('pilons', $service);
+                   	    require 'pilon_card.php';
+                        ?>
                    </div>
                </div>
            </div>
        </div>
-
-
-
     </div>
 </section>
 
@@ -366,7 +143,7 @@ get_header();
     <div class="container">
         <div class="projects-slider-title-container">
             <div>
-                <p class="projects-slider-sub-title">Меблировка</p>
+                <p class="projects-slider-sub-title"><?=$service->name?></p>
                 <h3 class="projects-section-title">Проекты</h3>
             </div>
 
@@ -414,15 +191,8 @@ get_header();
                                 ),
                             ),
                         ]);
-
-                        foreach ($projects as $project):
+                        require 'project_card.php';
                             ?>
-                            <div class="projects-item offers-card">
-                                <a href="<?=get_permalink($project)?>">
-                                    <img src="<?=get_the_post_thumbnail_url($project)?>" alt="">
-                                </a>
-                            </div>
-                        <?php endforeach;?>
                     </div>
                 </div>
             </div>

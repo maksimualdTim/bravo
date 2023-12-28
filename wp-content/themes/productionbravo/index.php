@@ -11,12 +11,15 @@ $cp_offer = get_permalink(39);
         <div class="row">
             <div class="col-6 header-left-container">
                 <div>
+                	<?php
+                	   $main_screen_post = get_post(1);
+                	?>
                     <p class="header-left-container-paragraph">PRODUCTION</p>
                     <h1 class="header-left-container-title">Мебельное <span>производство</span></h1>
                     <hr class="header-left-container-hr">
-                    <p class="header-left-container-description">
-                        Производство <span class="red">Bravo</span> оснащено передовым оборудованием, что позволяет нам гарантировать надёжность и высокое качество нашей продукции, соответствующее <span class="dark">мировым стандартам.</span>
-                    </p>
+                    <div class="header-left-container-description">
+                    	<?=$main_screen_post->post_content?>
+                    </div>
                     <div class="header-left-container-buttons">
                         <a class="request request-top commercial-link" href="<?=$cp_offer?>" style="color: #fff;">Запросить КП</a>
                         <a class="call call-top" href="<?=get_theme_mod('telegram_link');?>">Связаться с проект менеджером</a>
@@ -26,7 +29,7 @@ $cp_offer = get_permalink(39);
             <div class="col-6 header-right-container">
                 <div class="header-right-container-inner">
                     <div class="header-right-container-img">
-                        <img src="<?=get_template_directory_uri()?>/assets/img/Rectangle.png">
+                        <img src="<?=get_the_post_thumbnail_url($main_screen_post->ID, 'full')?>">
                     </div>
                 </div>
                 <div class="header-right-container-buttons">
@@ -34,7 +37,7 @@ $cp_offer = get_permalink(39);
                         <p class="first-paragraph">17+  |</p>
                         <p class="second-paragraph">Лет </br>на рынке</p>
                     </button>
-                    <a class="showroom" href="#">
+                    <a class="showroom" href="<?=get_blog_option(2, 'siteurl')?>">
                         <p class="go-to-showroom">Перейти <br> в шоурум</p>
                         <div class="showroom-svg">
                             <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
@@ -89,46 +92,31 @@ $cp_offer = get_permalink(39);
                 </svg>
             </div>
             <div class="stages-under-title">
-                <p>Наш процесс сотрудничества состоит из нескольких ключевых этапов, каждый из которых является важным аспектом для проведения работ.</p>
-                <p>Наш комплексный подход позволяет нам учитывать желания и требования заказчика на каждом из этапов сотрудничества.</p>
+            	<?php
+            	   $stage_right_column = get_post(75);
+            	   $stage_left_column = get_post(73);
+            	?>
+                <div><?=$stage_left_column->post_content?></div>
+                <div><?=$stage_right_column->post_content?></div>
             </div>
             <div class="stages-info-blog">
-                <div class=" stages-info-blog-container">
+            	<?php
+            	   $stages = get_posts([
+            	       'post_type' => 'stages',
+            	       'numberposts' => -1,
+            	   ]);
+            	   foreach ($stages as $n => $stage):
+            	?>
+                <div class="stages-info-blog-container">
                     <div>
-                        <p class="stages-info-num">1.</p>
-                        <h5 class="stages-info-title">Обсуждение</h5>
+                        <p class="stages-info-num"><?=$n+1?>.</p>
+                        <h5 class="stages-info-title"><?=$stage->post_title?></h5>
                     </div>
-                    <p class="stages-info-paragraph"><span>Первый этап</span> — согласование деталей. Мы внимательно <br>выслушаем ваши требования, учтем предпочтения и пожелания.</p>
+                    <p class="stages-info-paragraph"><?=$stage->post_content?></p>
                 </div>
-                <div class=" stages-info-blog-container">
-                    <div>
-                        <p class="stages-info-num">2.</p>
-                        <h5 class="stages-info-title">Составление ТЗ</h5>
-                    </div>
-
-                    <p class="stages-info-paragraph"><span>Первый этап</span> — согласование деталей. Мы внимательно <br>выслушаем ваши требования, учтем предпочтения и пожелания.</p>
-                </div>
-
-                <div class=" stages-info-blog-container">
-                    <div>
-                        <p class="stages-info-num">3.</p>
-                        <h5 class="stages-info-title">Коммерческое</h5>
-                    </div>
-
-                    <p class="stages-info-paragraph"><span>Первый этап</span> — согласование деталей. Мы внимательно <br>выслушаем ваши требования, учтем предпочтения и пожелания.</p>
-                </div>
-
-                <div class=" stages-info-blog-container">
-                    <div>
-                        <p class="stages-info-num">4.</p>
-                        <h5 class="stages-info-title">Договор</h5>
-                    </div>
-                    <p class="stages-info-paragraph"><span>Первый этап</span> — согласование деталей. Мы внимательно <br>выслушаем ваши требования, учтем предпочтения и пожелания.</p>
-                </div>
+            	<?php endforeach;?>
             </div>
-
         </div>
-
     </section>
 
 
@@ -142,8 +130,12 @@ $cp_offer = get_permalink(39);
                 </svg>
             </div>
             <div class="our-services-under-title">
-                <p>Мы предлагаем комплексный подход, индивидуальный дизайн и высокое качество, обеспечивая <span> полный комплекс</span> услуг по производсвту мебели.</p>
-                <p><span>Bravo</span> — это профессионализм, большой опыт, собственная фабрика, а также специализированная дизайн студия.</p>
+            	<?php
+            	   $services_right_column = get_post(82);
+            	   $service_left_column = get_post(78);
+            	?>
+				<div><?=$service_left_column->post_content?></div>
+				<div><?=$services_right_column->post_content?></div>
             </div>
             <div class="our-services-cards">
                 <?php
@@ -207,8 +199,10 @@ $cp_offer = get_permalink(39);
             </div>
             <div class="our-projects-paragraph-container">
                 <div class="col-6 our-projects-paragraph-left">
-                    <p class="our-projects-paragraph-left-first"><span>Bravo </span>— это не только мебельный салон, это целая компания, которая занимается осуществлением проектов различных масштабов. </p>
-                    <p class="our-projects-paragraph-left-second">Помимо предоставления европейских строительных материалов, наша компания также занимается полным дизайном и отделкой интерьеров для наших корпоративных клиентов.</p>
+                	<?php
+                	$our_services_left = get_post(87);
+                	?>
+                    <div class="our-projects-paragraph-left-first"><?=$our_services_left->post_content?></div>
                 </div>
                 <div class="col-6 our-projects-paragraph-right">
                     <p class="our-projects-paragraph-right-paragraph"> Отделка интерьеров включает в себя различные услуги, такие как:</p>
@@ -234,21 +228,8 @@ $cp_offer = get_permalink(39);
             	       'meta_key' => 'show_on_main',
             	       'meta_value' => true,
             	   ]);
-
-            	   foreach ($projects as $project):
-                       $additional_thumbnail_url = get_field('additional_project_thumbnail', $project->ID);
-
-                       ?>
-                       <div class="col-3 project-card">
-                           <a href="<?= get_permalink($project) ?>" class="project-link">
-                               <img src="<?= get_the_post_thumbnail_url($project) ?>" alt="" class="main-thumbnail">
-                               <?php if ($additional_thumbnail_url) : ?>
-                                   <img src="<?= $additional_thumbnail_url ?>" alt="" class="additional-thumbnail">
-                               <?php endif; ?>
-                           </a>
-                       </div>
-
-        	       <?php endforeach;?>
+            	   require 'templates/project_card.php';
+                ?>
             </div>
 
             <div class="infinity-carousel-link all-projects-link">

@@ -1,4 +1,4 @@
-<!doctype html>
+    <!doctype html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -22,23 +22,28 @@
     <div class="main-container-logo-container">
         <img class="main-container-logo" src="<?=get_template_directory_uri()?>/assets/img/mainpagelogo.png" alt="logo">
     </div>
-    <div class="sections-container d-flex">
+    <div class="sections-container">
         <?php
         $production = get_post(1);
         $showroom = get_post(10);
         ?>
         <div class="production col-6" style="background-image: url('<?=get_the_post_thumbnail_url($production)?>');">
             <div>
-                <h1 class="production-title"><?=$production->post_title?></h1>
-                <p class="production-paragraph"><?=strip_tags($production->post_content)?></p>
-                <button class="production-button"><a href="<?=get_field('link', $showroom)?>">Перейти</a></button>
+                <h1 class="production-title"><?=$showroom->post_title?></h1>
+                <p class="showroom-paragraph"><?=strip_tags($showroom->post_content)?></p>
+                <a class="showroom-button" href="<?=get_field('link', $showroom)?>">Перейти</a>
+            </div>
+        </div>
+        <div class="logo-in-middle-container">
+            <div>
+                <img class="main-container-logo" src="<?=get_template_directory_uri()?>/assets/img/mainpagelogo.png" alt="logo">
             </div>
         </div>
         <div class="showroom col-6" style="background-image: url('<?=get_the_post_thumbnail_url($showroom)?>');">
             <div>
-                <h1 class="production-title"><?=$showroom->post_title?></h1>
-                <p class="showroom-paragraph"><?=strip_tags($showroom->post_content)?></p>
-                <button class="showroom-button"><a href="<?=get_field('link', $showroom)?>">Перейти</a></button>
+                <h1 class="production-title"><?=$production->post_title?></h1>
+                <p class="production-paragraph"><?=strip_tags($production->post_content)?></p>
+                <a class="production-button" href="<?=get_field('link', $production)?>">Перейти</a>
             </div>
         </div>
     </div>

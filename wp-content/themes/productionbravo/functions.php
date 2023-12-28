@@ -38,6 +38,13 @@ function load_bravo_production_scripts() {
     wp_enqueue_script('popularfornitureslider', get_template_directory_uri() . '/assets/js/popularfornitureslider.js');
     wp_enqueue_script('infinity', get_template_directory_uri() . '/assets/js/infinity.js');
     wp_enqueue_script('slickmain', get_template_directory_uri() . '/assets/js/slickmain.js');
+    wp_enqueue_script('main', get_template_directory_uri() . '/assets/js/main.js');
+    
+    
+    wp_localize_script('main', 'ajax_object', array(
+        'ajax_url' => admin_url('admin-ajax.php'),
+        'ajax_nonce' => wp_create_nonce('custom_ajax_nonce'),
+    ));
 }
 
 
@@ -208,6 +215,76 @@ function bravo_production_custom_post_type() {
     );
     
     register_post_type('projects', $args);
+    
+    $labels = array(
+        'name'               => 'Этапность работ',
+        'singular_name'      => "Этап",
+        'menu_name'          => "Этапы",
+        'name_admin_bar'     => "Этап",
+        'add_new'            => "Добавить этап",
+        'add_new_item'       => "Добавить новый этап",
+        'new_item'           => "Новый этап",
+        'edit_item'          => "Редактировать этап",
+        'view_item'          => "Посмотреть этап",
+        'all_items'          => "Все этапы",
+        'search_items'       => "Искать этап",
+        'parent_item_colon'  => "Родительский этап",
+        'not_found'          => "Нет этапов",
+        'not_found_in_trash' => "Нет этапов",
+    );
+    
+    $args = array(
+        'labels'             => $labels,
+        'public'             => true,
+        'publicly_queryable' => true,
+        'show_ui'            => true,
+        'show_in_menu'       => true,
+        'query_var'          => true,
+        'rewrite'            => array('slug' => 'stage'), // Customize the slug for your custom post type
+        'capability_type'    => 'post',
+        'has_archive'        => true,
+        'hierarchical'       => false,
+        'menu_position'      => null,
+        'supports'           => array('title', 'editor'),
+    );
+    
+    register_post_type('stages', $args);
+    
+    
+    
+    $labels = array(
+        'name'               => 'Рекламные пилоны',
+        'singular_name'      => "Рекламный пилон",
+        'menu_name'          => "Рекламные пилоны",
+        'name_admin_bar'     => "Рекламный пилон",
+        'add_new'            => "Добавить рекламный пилон",
+        'add_new_item'       => "Добавить новый рекламный пилон",
+        'new_item'           => "Новый рекламный пилон",
+        'edit_item'          => "Редактировать рекламный пилон",
+        'view_item'          => "Посмотреть рекламный пилон",
+        'all_items'          => "Все рекламные пилоны",
+        'search_items'       => "Искать рекламный пилон",
+        'parent_item_colon'  => "Родительский рекламный пилон",
+        'not_found'          => "Нет рекламных пилонов",
+        'not_found_in_trash' => "Нет рекламных пилонов",
+    );
+    
+    $args = array(
+        'labels'             => $labels,
+        'public'             => true,
+        'publicly_queryable' => true,
+        'show_ui'            => true,
+        'show_in_menu'       => true,
+        'query_var'          => true,
+        'rewrite'            => array('slug' => 'pilons'), // Customize the slug for your custom post type
+        'capability_type'    => 'post',
+        'has_archive'        => true,
+        'hierarchical'       => false,
+        'menu_position'      => null,
+        'supports'           => array('title', 'editor', 'thumbnail'),
+    );
+    
+    register_post_type('pilons', $args);
 }
 
 
@@ -238,6 +315,33 @@ function bravo_production_custom_taxonomy_services() {
     );
     
     register_taxonomy('services', array('projects'), $args);
+    
+    
+    
+    $labels = array(
+        'name'              => 'Категории',
+        'singular_name'     => 'Категория',
+        'search_items'      => 'Поиск категории',
+        'all_items'         => 'Все категории',
+        'parent_item'       => 'Родительская категория',
+        'parent_item_colon' => 'Родительская категория',
+        'edit_item'         => 'Редатировать категорию',
+        'update_item'       => 'Обновить категорию',
+        'add_new_item'      => 'Добавить категорию',
+        'new_item_name'     => 'Добавить категорию',
+        'menu_name'         => 'Категории',
+    );
+    
+    $args = array(
+        'hierarchical'      => true, // If set to false, it acts like tags; if set to true, it acts like categories.
+        'labels'            => $labels,
+        'show_ui'           => true,
+        'show_admin_column' => true,
+        'query_var'         => true,
+        'rewrite'           => array('slug' => 'categories'), // Customize the slug for your taxonomy
+    );
+    
+    register_taxonomy('categories', array('projects', 'pilons'), $args);
 }
 
 
@@ -326,3 +430,196 @@ function getTermPreview(WP_Term $term, string $field_name = 'card_pic'):string {
     return "<img src='$result' class='card-img-top'>";
 }
 
+// Hook for registered users
+add_action('wp_ajax_lead_from_footer', 'lead_from_footer');
+// Hook for non-registered users
+add_action('wp_ajax_nopriv_lead_from_footer', 'lead_from_footer');
+function lead_from_footer() {
+    if (!isset($_POST['security']) || !wp_verify_nonce($_POST['security'], 'custom_ajax_nonce')) {
+        wp_send_json_error(['error' => 'Nonce verification failed']);
+    }
+    require ABSPATH . 'amo/config.php';
+    $tokens = json_decode(file_get_contents(ABSPATH . 'amo/tokens.json'), true);
+    
+    $phone = $_POST['phone'];
+    $name = $_POST['name'];
+    $comment = $_POST['comment'];
+    
+    $target = 'Заявка с bravo.uz';
+    
+    $ip = '1.2.3.4';
+    $domain = 'bravo.uz';
+    
+    $utm_source   = '';
+    $utm_content  = '';
+    $utm_medium   = '';
+    $utm_campaign = '';
+    $utm_term     = '';
+    $utm_referrer = '';
+    
+    $data = [
+        [
+            "name" => $phone,
+            "_embedded" => [
+                "metadata" => [
+                    "category" => "forms",
+                    "form_id" => 1,
+                    "form_name" => "Форма контактов",
+                    "form_page" => $target,
+                    "form_sent_at" => strtotime(date("Y-m-d H:i:s")),
+                    "ip" => $ip,
+                    "referer" => $domain
+                ],
+                "tags" => [
+                    [
+                        'name' => 'production'
+                    ]
+                ],
+                "contacts" => [
+                    [
+                        "first_name" => $name,
+                        "custom_fields_values" => [
+                            [
+                                "field_code" => "PHONE",
+                                "values" => [
+                                    [
+                                        "enum_code" => "WORK",
+                                        "value" => $phone
+                                    ]
+                                ]
+                            ],
+                        ]
+                    ]
+                ],
+            ],
+            "custom_fields_values" => [
+                [
+                    "field_code" => 'UTM_SOURCE',
+                    "values" => [
+                        [
+                            "value" => $utm_source
+                        ]
+                    ]
+                ],
+                [
+                    "field_code" => 'UTM_CONTENT',
+                    "values" => [
+                        [
+                            "value" => $utm_content
+                        ]
+                    ]
+                ],
+                [
+                    "field_code" => 'UTM_MEDIUM',
+                    "values" => [
+                        [
+                            "value" => $utm_medium
+                        ]
+                    ]
+                ],
+                [
+                    "field_code" => 'UTM_CAMPAIGN',
+                    "values" => [
+                        [
+                            "value" => $utm_campaign
+                        ]
+                    ]
+                ],
+                [
+                    "field_code" => 'UTM_TERM',
+                    "values" => [
+                        [
+                            "value" => $utm_term
+                        ]
+                    ]
+                ],
+                [
+                    "field_code" => 'UTM_REFERRER',
+                    "values" => [
+                        [
+                            "value" => $utm_referrer
+                        ]
+                    ]
+                ],
+            ],
+        ]
+    ];
+    
+    $method = "/api/v4/leads/complex";
+    $headers = [
+        'Content-Type: application/json',
+        'Authorization: Bearer ' . $tokens['access_token'],
+    ];
+    
+    $curl = curl_init();
+    curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($curl, CURLOPT_USERAGENT, 'amoCRM-API-client/1.0');
+    curl_setopt($curl, CURLOPT_URL, "https://$subdomain.amocrm.ru".$method);
+    curl_setopt($curl, CURLOPT_CUSTOMREQUEST, 'POST');
+    curl_setopt($curl, CURLOPT_POSTFIELDS, json_encode($data));
+    curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
+    curl_setopt($curl, CURLOPT_HEADER, false);
+    curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, 0);
+    curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 0);
+    $out = curl_exec($curl);
+    $code = curl_getinfo($curl, CURLINFO_HTTP_CODE);
+    $code = (int) $code;
+    $errors = [
+        301 => 'Moved permanently.',
+        400 => 'Wrong structure of the array of transmitted data, or invalid identifiers of custom fields.',
+        401 => 'Not Authorized. There is no account information on the server. You need to make a request to another server on the transmitted IP.',
+        403 => 'The account is blocked, for repeatedly exceeding the number of requests per second.',
+        404 => 'Not found.',
+        500 => 'Internal server error.',
+        502 => 'Bad gateway.',
+        503 => 'Service unavailable.'
+    ];
+
+    if ($code < 200 || $code > 204) die( "Error $code. " . (isset($errors[$code]) ? $errors[$code] : 'Undefined error') );
+    
+    
+    $Response = json_decode($out, true);
+    $leadId = $Response[0]['id'];
+    
+    if(empty($comment)) {
+        wp_send_json_success();
+        exit();
+    }
+    
+    // send comment
+    $method = "/api/v4/leads/notes";
+    $data = [
+        [
+            'entity_id' => $leadId,
+            'note_type' => 'common',
+            'params' => [
+                'text' => $comment
+            ]
+        ]
+    ];
+    $curl = curl_init();
+    curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($curl, CURLOPT_USERAGENT, 'amoCRM-API-client/1.0');
+    curl_setopt($curl, CURLOPT_URL, "https://$subdomain.amocrm.ru".$method);
+    curl_setopt($curl, CURLOPT_CUSTOMREQUEST, 'POST');
+    curl_setopt($curl, CURLOPT_POSTFIELDS, json_encode($data));
+    curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
+    curl_setopt($curl, CURLOPT_HEADER, false);
+    curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, 0);
+    curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 0);
+    $out = curl_exec($curl);
+}
+
+// Hook for registered users
+add_action('wp_ajax_lead_from_pilon', 'lead_from_pilon');
+// Hook for non-registered users
+add_action('wp_ajax_nopriv_lead_from_pilon', 'lead_from_pilon');
+function lead_from_pilon() {
+    if (!isset($_POST['security']) || !wp_verify_nonce($_POST['security'], 'custom_ajax_nonce')) {
+        wp_send_json_error(['error' => 'Nonce verification failed']);
+    }
+    require ABSPATH . 'amo/config.php';
+    $tokens = json_decode(file_get_contents(ABSPATH . 'amo/tokens.json'), true);
+    
+    
+}

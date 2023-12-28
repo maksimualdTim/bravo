@@ -46,12 +46,12 @@
 }
 
 .pop-up_content__subtitle {
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 400;
-    color: #DD4D4D;
-    margin-bottom: 5px;
-    margin-left: 3px;
+	color: #8C8C8C;
+	font-size: 16px;
+	font-style: normal;
+	font-weight: 400;
+	line-height: normal;
+	margin-bottom: 44px;
 }
 
 .pop-up_content__title {
@@ -59,7 +59,7 @@
     font-style: normal;
     font-weight: 800;
     color: #DD4D4D;
-    margin-bottom: 35px;
+    margin-bottom: 10px;
 }
 
 .pop-up__content input {
@@ -101,14 +101,6 @@
     cursor: pointer;
 }
 
-.pop-up_content__subtitle {
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 400;
-    color: #DD4D4D;
-    margin-bottom: 5px;
-    margin-left: 3px;
-}
 .pop-up__comment {
     border-radius: 25px;
     border: 1px solid rgba(0, 0, 0, 0.20);

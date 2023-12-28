@@ -75,14 +75,56 @@ class Custom_Walker_Nav_Menu extends Walker_Nav_Menu {
 
 
 
+//Adding specific class to li tag on nav menu with location top
+
 class Custom_Catalog_Nav_Walker extends Walker_Nav_Menu {
     private $counter = 0;
 
     function start_el(&$output, $item, $depth = 0, $args = NULL, $id = 0) {
         $this->counter++;
         if ($this->counter === 2) {
+            ob_start();
+            ?>
+            <div id="nav-catalog-container" class="nav-catalog-container">
+                <div class="container  d-flex mt-5 ">
+                    <div class="col-4 left-section">
+                        <h5 class="nav-catalog-title">Каталог</h5>
+                        <ul class="nav-catalog-links">
+                            <?php
+                                $taxonomy = 'product_cat'; // WooCommerce product category taxonomy
+                                $terms = get_terms([
+                                    'taxonomy' => $taxonomy,
+                                ]);
+
+                                if (!empty($terms) && !is_wp_error($terms)) {
+                                    foreach ($terms as $count => $term) {
+                                        echo '<li class="nav-catalog-link" data-content="content-'.$count.'"><a href="' . get_term_link($term) . '">'.$term->name.'</a></li>';// Output the category name
+                                    }
+                                }
+                            ?>
+                        </ul>
+                    </div>
+                    <div class="right-section col-6">
+                        <?php
+                        if (!empty($terms) && !is_wp_error($terms)) {
+                            foreach ($terms as $count => $term) {
+                                $thumbnail_id = get_woocommerce_term_meta($term->term_id, 'thumbnail_id', true);
+                                $category_image = wp_get_attachment_url( $thumbnail_id );
+                                if ($category_image) {
+                                    echo '<div id="content-'.$count.'" class="services-right-content"><img src="' . $category_image . '" alt="' . $term->name . '"></div>';
+                                }
+                            }
+                        }
+                        ?>
+                    </div>
+                </div>
+            </div>
+            <?php
+            $accordionContent = ob_get_clean();
             $output .= sprintf('<li id="nav-item-catalog" class="nav-item-catalog nav-item menu-item-%s">', esc_attr($item->ID));
             $output .= '<a href="' . $item->url . '" class="nav-link nav-link-catalog">' . $item->title  . '</a>';
+            $output .= $accordionContent;
+
         } else {
             $output .= sprintf('<li class="nav-item-catalog nav-item menu-item-%s">', esc_attr($item->ID));
             $output .= '<a href="' . $item->url . '" class="nav-link nav-link-catalog">' . $item->title  . '</a>';
@@ -101,6 +143,7 @@ function showroom_enqueue_style()
     wp_enqueue_style('allservice', get_template_directory_uri() . '/assets/css/allservice.css');
     wp_enqueue_style('catalog', get_template_directory_uri() . '/assets/css/catalog.css');
     wp_enqueue_style('product', get_template_directory_uri() . '/assets/css/product.css');
+    wp_enqueue_style('slickslider', get_template_directory_uri() . '/assets/css/slickslider.css');
     wp_enqueue_style('showroom-style', get_stylesheet_uri());
 
 }
@@ -119,6 +162,12 @@ function showroom_enqueue_script()
     wp_enqueue_script('popper', get_template_directory_uri() . '/assets/js/popper.min.js');
     wp_enqueue_script('bootstrap', get_template_directory_uri() . '/assets/js/bootstrap.min.js');
     wp_enqueue_script('showroom', get_template_directory_uri() . '/assets/js/showroom.js', ['jquery']);
+    
+    
+    wp_localize_script('main', 'ajax_object', array(
+        'ajax_url' => admin_url('admin-ajax.php'),
+        'ajax_nonce' => wp_create_nonce('custom_ajax_nonce'),
+    ));
 }
 
 
@@ -318,4 +367,163 @@ function custom_post_type_registration() {
     );
     
     register_taxonomy('services', array('projects'), $args);
+}
+
+// Hook for registered users
+add_action('wp_ajax_lead_from_footer', 'lead_from_footer');
+// Hook for non-registered users
+add_action('wp_ajax_nopriv_lead_from_footer', 'lead_from_footer');
+function lead_from_footer() {
+    if (!isset($_POST['security']) || !wp_verify_nonce($_POST['security'], 'custom_ajax_nonce')) {
+        wp_send_json_error(['error' => 'Nonce verification failed']);
+    }
+    require ABSPATH . 'amo/config.php';
+    $tokens = json_decode(file_get_contents(ABSPATH . 'amo/tokens.json'), true);
+    
+    $phone = $_POST['phone'];
+    $name = $_POST['name'];
+    $comment = $_POST['comment'];
+    
+    $target = 'Цель';
+    
+    $ip = '1.2.3.4';
+    $domain = 'bravo.uz';
+    
+    $utm_source   = '';
+    $utm_content  = '';
+    $utm_medium   = '';
+    $utm_campaign = '';
+    $utm_term     = '';
+    $utm_referrer = '';
+    
+    $data = [
+        [
+            "name" => $phone,
+            "_embedded" => [
+                "metadata" => [
+                    "category" => "forms",
+                    "form_id" => 1,
+                    "form_name" => "Форма контактов",
+                    "form_page" => $target,
+                    "form_sent_at" => strtotime(date("Y-m-d H:i:s")),
+                    "ip" => $ip,
+                    "referer" => $domain
+                ],
+                "tags" => [
+                    [
+                        'name' => 'showroom'
+                    ]
+                ],
+                "contacts" => [
+                    [
+                        "first_name" => $name,
+                        "custom_fields_values" => [
+                            [
+                                "field_code" => "PHONE",
+                                "values" => [
+                                    [
+                                        "enum_code" => "WORK",
+                                        "value" => $phone
+                                    ]
+                                ]
+                            ],
+                        ]
+                    ]
+                ],
+            ],
+            "custom_fields_values" => [
+                [
+                    "field_code" => 'UTM_SOURCE',
+                    "values" => [
+                        [
+                            "value" => $utm_source
+                        ]
+                    ]
+                ],
+                [
+                    "field_code" => 'UTM_CONTENT',
+                    "values" => [
+                        [
+                            "value" => $utm_content
+                        ]
+                    ]
+                ],
+                [
+                    "field_code" => 'UTM_MEDIUM',
+                    "values" => [
+                        [
+                            "value" => $utm_medium
+                        ]
+                    ]
+                ],
+                [
+                    "field_code" => 'UTM_CAMPAIGN',
+                    "values" => [
+                        [
+                            "value" => $utm_campaign
+                        ]
+                    ]
+                ],
+                [
+                    "field_code" => 'UTM_TERM',
+                    "values" => [
+                        [
+                            "value" => $utm_term
+                        ]
+                    ]
+                ],
+                [
+                    "field_code" => 'UTM_REFERRER',
+                    "values" => [
+                        [
+                            "value" => $utm_referrer
+                        ]
+                    ]
+                ],
+            ],
+        ]
+    ];
+    
+    $method = "/api/v4/leads/complex";
+    $headers = [
+        'Content-Type: application/json',
+        'Authorization: Bearer ' . $tokens['access_token'],
+    ];
+    
+    $curl = curl_init();
+    curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($curl, CURLOPT_USERAGENT, 'amoCRM-API-client/1.0');
+    curl_setopt($curl, CURLOPT_URL, "https://$subdomain.amocrm.ru".$method);
+    curl_setopt($curl, CURLOPT_CUSTOMREQUEST, 'POST');
+    curl_setopt($curl, CURLOPT_POSTFIELDS, json_encode($data));
+    curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
+    curl_setopt($curl, CURLOPT_HEADER, false);
+    curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, 0);
+    curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 0);
+    $out = curl_exec($curl);
+    $code = curl_getinfo($curl, CURLINFO_HTTP_CODE);
+    $code = (int) $code;
+    $errors = [
+        301 => 'Moved permanently.',
+        400 => 'Wrong structure of the array of transmitted data, or invalid identifiers of custom fields.',
+        401 => 'Not Authorized. There is no account information on the server. You need to make a request to another server on the transmitted IP.',
+        403 => 'The account is blocked, for repeatedly exceeding the number of requests per second.',
+        404 => 'Not found.',
+        500 => 'Internal server error.',
+        502 => 'Bad gateway.',
+        503 => 'Service unavailable.'
+    ];
+    var_dump($out);
+    if ($code < 200 || $code > 204) die( "Error $code. " . (isset($errors[$code]) ? $errors[$code] : 'Undefined error') );
+    
+    
+    $Response = json_decode($out, true);
+    
+    if(empty($comment)) {
+        wp_send_json_success();
+        exit();
+    }
+    
+    
+    $leadId = $Response[0]['id'];
 }

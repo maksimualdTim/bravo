@@ -225,8 +225,12 @@ select {
 
 .nav-catalog-link a {
 	display: block;
+	transition: color 0.5s ease;
 }
 
+.nav-catalog-link a:hover {
+	color: rgba(211, 40, 12, 0.85);
+}
 
 .nav-catalog-title {
 	color: rgba(211, 40, 12, 0.85);
@@ -1207,30 +1211,31 @@ carousel-control-next{
 	margin-bottom: 29px;
 }
 
-.contacts-section-telegram-link-btn button{
-	background-color: #fff;
+
+.contacts-section-telegram-link-btn a, .contacts-section-telegram-link-btn-mobile a{
+	margin-top: 28px;
 	border: none;
 	border-radius: 30px;
-	padding: 14px 10px 14px 24px;
-	color: rgba(69, 69, 69, 0.60);
 	text-align: center;
 	font-size: 18px;
 	font-weight: 300;
 	line-height: 25px;
 }
+.contacts-section-telegram-link-btn a{
+	display: inline-block;
+	background-color: #fff;
+	padding: 14px 10px 14px 24px;
+	color: rgba(69, 69, 69, 0.60);
+	font-weight: 300;
+}
 
-.contacts-section-telegram-link-btn-mobile button{
-	margin-bottom: 45px;
+.contacts-section-telegram-link-btn-mobile a{
+	display: none;
 	background: rgba(211, 40, 12, 0.85);
-	border: none;
-	border-radius: 30px;
 	padding: 14px 24px 14px 24px;
 	color: #fff;
-	text-align: center;
-	font-size: 18px;
 	font-weight: 400;
-	line-height: 25px;
-	display: none;
+	margin-bottom: 45px;
 }
 .contacts-section-telegram-link-btn svg{
 	margin-left: 38px;
@@ -1715,7 +1720,7 @@ footer{
 		font-size: 13px;
 		margin-top: 32px;
 	}
-	.contacts-section-telegram-link-btn button {
+	.contacts-section-telegram-link-btn a {
 		padding: 14px 10px 14px 19px;
 		font-size: 15px;
 	}
@@ -1764,6 +1769,10 @@ footer{
 
 @media (max-width: 769px) {
 
+	.contacts-section-telegram-link-btn-mobile a svg{
+		margin-left: 20px;
+		filter: brightness(10);
+	}
 
 	.top-nav-container {
 		margin-top: 0px;
@@ -1918,8 +1927,8 @@ footer{
 	.contacts-section-telegram-link-btn{
 		display: none;
 	}
-	.contacts-section-telegram-link-btn-mobile button {
-		display: block;
+	.contacts-section-telegram-link-btn-mobile a {
+		display: inline-block;
 	}
 
 	.footer-links-container {
@@ -1956,11 +1965,11 @@ footer{
 	}.card-carousel-title-container svg {
 		 display: none;
 	 }
-	.contacts-section-telegram-link-btn-mobile button {
+	.contacts-section-telegram-link-btn-mobile a {
 		font-size: 14px;
 	}
 
-	.contacts-section-telegram-link-btn-mobile button svg{
+	.contacts-section-telegram-link-btn-mobile a svg{
 		width: 25px;
 		height: 25px;
 	}

@@ -5,15 +5,16 @@ $product_id = get_the_ID();
 
 // Get the WooCommerce product object
 $product = wc_get_product($product_id);
+$term = get_the_terms( $product->ID, 'product_cat' )[0];
 ?>
 <!--Path-->
 
 <div class="container">
     <div class="row paths-container">
-        <div class="col-7 ">
+        <div class="col-12 ">
             <ul class="paths-list">
                 <li class="d-flex">
-                    <p class="m-0">Каталог</p>
+                    <a href="<?=get_page_link(95)?>" class="m-0">Каталог</a>
                 </li>
                 <li class="d-flex align-items-center">
                     <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none">
@@ -21,7 +22,7 @@ $product = wc_get_product($product_id);
                             <path d="M7.69966 4.94003L5.40466 2.64503C5.31098 2.5519 5.18425 2.49963 5.05216 2.49963C4.92006 2.49963 4.79334 2.5519 4.69966 2.64503C4.65279 2.69151 4.6156 2.74681 4.59021 2.80774C4.56483 2.86867 4.55176 2.93402 4.55176 3.00003C4.55176 3.06604 4.56483 3.13139 4.59021 3.19232C4.6156 3.25325 4.65279 3.30855 4.69966 3.35503L6.99966 5.64503C7.04652 5.69151 7.08372 5.74681 7.1091 5.80774C7.13449 5.86867 7.14756 5.93402 7.14756 6.00003C7.14756 6.06604 7.13449 6.13139 7.1091 6.19232C7.08372 6.25325 7.04652 6.30855 6.99966 6.35503L4.69966 8.64503C4.60551 8.73852 4.55235 8.86558 4.55188 8.99826C4.55141 9.13094 4.60367 9.25838 4.69716 9.35253C4.79065 9.44668 4.91771 9.49984 5.05039 9.50031C5.18307 9.50078 5.31051 9.44852 5.40466 9.35503L7.69966 7.06003C7.98056 6.77878 8.13834 6.39753 8.13834 6.00003C8.13834 5.60253 7.98056 5.22128 7.69966 4.94003Z" fill="black"/>
                         </g>
                     </svg>
-                    <p class="m-0">Мягкая мебель </p>
+                    <a href="<?=get_term_link($term, 'product_cat')?>" class="m-0">Мягкая мебель </a>
 
                 </li>
                 <li class="d-flex align-items-center">
@@ -31,7 +32,6 @@ $product = wc_get_product($product_id);
                         </g>
                     </svg>
                     <p class="m-0"><?=$product->get_name()?></p>
-
                 </li>
             </ul>
         </div>
@@ -42,55 +42,47 @@ $product = wc_get_product($product_id);
     <div class="container ">
         <div class="product-container">
             <div class="col-7 product-left">
-                <div class="products-image-slider">
-                    <!-- main images -->
+                <div class="product-left-container">
+                    <div class="products-image-slider">
+                        <!-- main images -->
+                        <div class="container">
+                            <div class="sliders">
+                                <?php
 
-                    <div class="container">
-                        <div class="sliders">
-                            <div class="slider-block">
-                                <div class="slider-wrapper"><img class="slider-wrapper-img" src="img/product-card.png" alt=""></div>
+                                $gallery_image_ids = $product->get_gallery_image_ids();
+
+                                if (!empty($gallery_image_ids)) {
+                                    foreach ($gallery_image_ids as $image_id) {
+                                        $image_url = wp_get_attachment_url($image_id);
+                                        echo '<div class="slider-block">
+                                                <div class="slider-wrapper">
+                                                    <img class="slider-wrapper-img" src="' . esc_url($image_url) . '" alt="">
+                                                </div>
+                                              </div>';
+                                    }
+                                }
+
+                                ?>
                             </div>
-                            <div class="slider-block">
-                                <div class="slider-wrapper"><img class="slider-wrapper-img" src="img/product-card.png" alt=""></div>
-                            </div>
-                            <div class="slider-block">
-                                <div class="slider-wrapper"><img class="slider-wrapper-img" src="img/product-card.png" alt=""></div>
-                            </div>
-                            <div class="slider-block">
-                                <div class="slider-wrapper"><img class="slider-wrapper-img" src="img/product-card.png" alt=""></div>
-                            </div>
-                            <div class="slider-block">
-                                <div class="slider-wrapper"><img class="slider-wrapper-img" src="img/product-card.png" alt=""></div>
-                            </div>
-                            <div class="slider-block">
-                                <div class="slider-wrapper"><img class="slider-wrapper-img" src="img/product-card.png" alt=""></div>
-                            </div>
-                        </div>
-                        <!-- secondary slider -->
-                        <div class="sliders-two">
-                            <div class="slider-block">
-                                <div class="slider-wrapper"><img class="slider-wrapper-img " src="img/product-card.png" alt=""></div>
-                            </div>
-                            <div class="slider-block">
-                                <div class="slider-wrapper"><img class="slider-wrapper-img" src="img/product-card.png" alt=""></div>
-                            </div>
-                            <div class="slider-block">
-                                <div class="slider-wrapper"><img class="slider-wrapper-img" src="img/product-card.png" alt=""></div>
-                            </div>
-                            <div class="slider-block">
-                                <div class="slider-wrapper"><img class="slider-wrapper-img" src="img/product-card.png" alt=""></div>
-                            </div>
-                            <div class="slider-block">
-                                <div class="slider-wrapper"><img class="slider-wrapper-img" src="img/product-card.png" alt=""></div>
-                            </div>
-                            <div class="slider-block">
-                                <div class="slider-wrapper"><img class="slider-wrapper-img" src="img/product-card.png" alt=""></div>
-                            </div><div class="slider-block">
-                                <div class="slider-wrapper"><img class="slider-wrapper-img" src="img/product-card.png" alt=""></div>
-                            </div><div class="slider-block">
-                                <div class="slider-wrapper"><img class="slider-wrapper-img" src="img/product-card.png" alt=""></div>
+                            <!-- secondary slider -->
+                            <div class="sliders-two">
+                                <?php
+                                $gallery_image_ids = $product->get_gallery_image_ids();
+
+                                if (!empty($gallery_image_ids)) {
+                                    foreach ($gallery_image_ids as $image_id) {
+                                        $image_url = wp_get_attachment_url($image_id);
+                                        echo '<div class="slider-block">
+                                                <div class="slider-wrapper">
+                                                    <img class="slider-wrapper-img" src="' . esc_url($image_url) . '" alt="">
+                                                </div>
+                                              </div>';
+                                    }
+                                }
+                                ?>
                             </div>
                         </div>
+
                     </div>
                     <div class="is-available-p">
                         <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none">
@@ -102,9 +94,27 @@ $product = wc_get_product($product_id);
             </div>
             <div class="col-5 product-right">
                 <h2 class="product-title"><?php the_title()?></h2>
-                <p class="product-type">Мягкая мебель </p>
+                <p class="product-type">
+                    <?php
+
+                    $categories = get_the_terms($product->get_id(), 'product_cat');
+                    if ($categories && !is_wp_error($categories)) {
+                        foreach ($categories as $category) {
+                            echo  $category->name ;
+                        }
+                    }
+                    ?>
+                </p>
                 <p class="product-price"><?=str_replace('.00', '', number_format($product->get_price(), 2, '.', ' '));?> сум</p>
-                <p class="product-description">Модель мягкой мебели WeWorth S2052br </br> Исполнен в серых тонах</p>
+                <p class="product-description">
+                    <?php
+                        $short_description = get_post_field('post_excerpt', $product->get_id());
+
+                        if (!empty($short_description)) {
+                            echo   $short_description ;
+                        }
+                    ?>
+                </p>
                 <button class="product-button">
                     Добавить в корзину
                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -126,7 +136,7 @@ $product = wc_get_product($product_id);
 
                     <div class="">
                         <div class="accordion-header product-characteristics" onclick="rotateAndToggle(1)">
-                            <p>Характеристики</p>
+                            <p class="product-characteristics-p">Характеристики</p>
                             <svg class="characteristics-arr toggle-btn" id="characteristics-arr" xmlns="http://www.w3.org/2000/svg" width="22" height="23" viewBox="0 0 22 23" fill="none">
                                 <path d="M9.05707 7.91952L4.84957 12.127C4.67884 12.2988 4.58301 12.5311 4.58301 12.7733C4.58301 13.0154 4.67884 13.2478 4.84957 13.4195C4.93478 13.5054 5.03617 13.5736 5.14787 13.6202C5.25958 13.6667 5.37939 13.6907 5.5004 13.6907C5.62141 13.6907 5.74123 13.6667 5.85293 13.6202C5.96463 13.5736 6.06602 13.5054 6.15123 13.4195L10.3496 9.20286C10.4348 9.11694 10.5362 9.04875 10.6479 9.00221C10.7596 8.95567 10.8794 8.93171 11.0004 8.93171C11.1214 8.93171 11.2412 8.95567 11.3529 9.00221C11.4646 9.04875 11.566 9.11694 11.6512 9.20286L15.8496 13.4195C16.021 13.5921 16.2539 13.6896 16.4972 13.6905C16.7404 13.6913 16.974 13.5955 17.1467 13.4241C17.3193 13.2527 17.4167 13.0198 17.4176 12.7765C17.4184 12.5333 17.3226 12.2996 17.1512 12.127L12.9437 7.91952C12.4281 7.40454 11.7292 7.11528 11.0004 7.11528C10.2716 7.11528 9.57269 7.40454 9.05707 7.91952Z" fill="black" fill-opacity="0.5"/>
                             </svg>
@@ -190,204 +200,31 @@ $product = wc_get_product($product_id);
         <div class="slider-container">
             <div class="slider">
                 <div class="slider-items">
-                    <div class="item" >
-                        <a href="product.html">
-                            <div class="is-available">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none">
-                                    <circle cx="5" cy="5" r="5" fill="#0DB990"/>
-                                </svg>
-                                <p> Есть в наличии</p>
-                            </div>
-                            <img src="img/img_2.png" class="card-img-top card-product-image" alt="...">
-                            <div class="card-body">
-                                <h5 class="card-product-title">Мягкая мебель S147</h5>
-                                <p class="card-product-description">Мягкая офисная мебель</p>
-                                <p class="card-product-price">40 000 000 <span>сум</span></p>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="item" >
-                        <a href="product.html">
-                            <div class="is-available">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none">
-                                    <circle cx="5" cy="5" r="5" fill="#0DB990"/>
-                                </svg>
-                                <p> Есть в наличии</p>
-                            </div>
-                            <img src="img/img_2.png" class="card-img-top card-product-image" alt="...">
-                            <div class="card-body">
-                                <h5 class="card-product-title">Мягкая мебель S147</h5>
-                                <p class="card-product-description">Мягкая офисная мебель</p>
-                                <p class="card-product-price">40 000 000 <span>сум</span></p>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="item" >
-                        <a href="product.html">
-                            <div class="is-available">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none">
-                                    <circle cx="5" cy="5" r="5" fill="#0DB990"/>
-                                </svg>
-                                <p> Есть в наличии</p>
-                            </div>
-                            <img src="img/img_2.png" class="card-img-top card-product-image" alt="...">
-                            <div class="card-body">
-                                <h5 class="card-product-title">Мягкая мебель S147</h5>
-                                <p class="card-product-description">Мягкая офисная мебель</p>
-                                <p class="card-product-price">40 000 000 <span>сум</span></p>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="item" >
-                        <a href="product.html">
-                            <div class="is-available">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none">
-                                    <circle cx="5" cy="5" r="5" fill="#0DB990"/>
-                                </svg>
-                                <p> Есть в наличии</p>
-                            </div>
-                            <img src="img/img_2.png" class="card-img-top card-product-image" alt="...">
-                            <div class="card-body">
-                                <h5 class="card-product-title">Мягкая мебель S147</h5>
-                                <p class="card-product-description">Мягкая офисная мебель</p>
-                                <p class="card-product-price">40 000 000 <span>сум</span></p>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="item" >
-                        <a href="product.html">
-                            <div class="is-available">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none">
-                                    <circle cx="5" cy="5" r="5" fill="#0DB990"/>
-                                </svg>
-                                <p> Есть в наличии</p>
-                            </div>
-                            <img src="img/img_2.png" class="card-img-top card-product-image" alt="...">
-                            <div class="card-body">
-                                <h5 class="card-product-title">Мягкая мебель S147</h5>
-                                <p class="card-product-description">Мягкая офисная мебель</p>
-                                <p class="card-product-price">40 000 000 <span>сум</span></p>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="item" >
-                        <a href="product.html">
-                            <div class="is-available">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none">
-                                    <circle cx="5" cy="5" r="5" fill="#0DB990"/>
-                                </svg>
-                                <p> Есть в наличии</p>
-                            </div>
-                            <img src="img/img_2.png" class="card-img-top card-product-image" alt="...">
-                            <div class="card-body">
-                                <h5 class="card-product-title">Мягкая мебель S147</h5>
-                                <p class="card-product-description">Мягкая офисная мебель</p>
-                                <p class="card-product-price">40 000 000 <span>сум</span></p>
-                            </div>
-                        </a>
-                    </div>
+                	<?php
+                	$product_args = array(
+                	    'post_status' => 'publish',
+                	    'limit' => -1,
+                	    'category' => $term->slug,
+                	    'exclude' => [$product->get_id()],
+                	    'lang' => pll_current_language()
+                	    //more options according to wc_get_products() docs
+                	);
+                	   $recomendations = get_posts($product_args);
+                	   foreach ($recomendations as $product){
+                	       require 'templates/product_card.php';
+                	   }
+                	   ?>
                 </div>
             </div>
         </div>
 
         <!--Mobile slider-->
         <div class="carousel-card-container">
-            <div class="item" >
-                <a href="product.html">
-                    <div class="is-available">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none">
-                            <circle cx="5" cy="5" r="5" fill="#0DB990"/>
-                        </svg>
-                        <p> Есть в наличии</p>
-                    </div>
-                    <img src="img/img_2.png" class="card-img-top card-product-image" alt="...">
-                    <div class="card-body">
-                        <h5 class="card-product-title">Мягкая мебель S147</h5>
-                        <p class="card-product-description">Мягкая офисная мебель</p>
-                        <p class="card-product-price">40 000 000 <span>сум</span></p>
-                    </div>
-                </a>
-            </div>
-            <div class="item" >
-                <a href="product.html">
-                    <div class="is-available">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none">
-                            <circle cx="5" cy="5" r="5" fill="#0DB990"/>
-                        </svg>
-                        <p> Есть в наличии</p>
-                    </div>
-                    <img src="img/img_2.png" class="card-img-top card-product-image" alt="...">
-                    <div class="card-body">
-                        <h5 class="card-product-title">Мягкая мебель S147</h5>
-                        <p class="card-product-description">Мягкая офисная мебель</p>
-                        <p class="card-product-price">40 000 000 <span>сум</span></p>
-                    </div>
-                </a>
-            </div>
-            <div class="item" >
-                <a href="product.html">
-                    <div class="is-available">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none">
-                            <circle cx="5" cy="5" r="5" fill="#0DB990"/>
-                        </svg>
-                        <p> Есть в наличии</p>
-                    </div>
-                    <img src="img/img_2.png" class="card-img-top card-product-image" alt="...">
-                    <div class="card-body">
-                        <h5 class="card-product-title">Мягкая мебель S147</h5>
-                        <p class="card-product-description">Мягкая офисная мебель</p>
-                        <p class="card-product-price">40 000 000 <span>сум</span></p>
-                    </div>
-                </a>
-            </div>
-            <div class="item" >
-                <a href="product.html">
-                    <div class="is-available">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none">
-                            <circle cx="5" cy="5" r="5" fill="#0DB990"/>
-                        </svg>
-                        <p> Есть в наличии</p>
-                    </div>
-                    <img src="img/img_2.png" class="card-img-top card-product-image" alt="...">
-                    <div class="card-body">
-                        <h5 class="card-product-title">Мягкая мебель S147</h5>
-                        <p class="card-product-description">Мягкая офисная мебель</p>
-                        <p class="card-product-price">40 000 000 <span>сум</span></p>
-                    </div>
-                </a>
-            </div>
-            <div class="item" >
-                <a href="product.html">
-                    <div class="is-available">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none">
-                            <circle cx="5" cy="5" r="5" fill="#0DB990"/>
-                        </svg>
-                        <p> Есть в наличии</p>
-                    </div>
-                    <img src="img/img_2.png" class="card-img-top card-product-image" alt="...">
-                    <div class="card-body">
-                        <h5 class="card-product-title">Мягкая мебель S147</h5>
-                        <p class="card-product-description">Мягкая офисная мебель</p>
-                        <p class="card-product-price">40 000 000 <span>сум</span></p>
-                    </div>
-                </a>
-            </div>
-            <div class="item" >
-                <a href="product.html">
-                    <div class="is-available">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none">
-                            <circle cx="5" cy="5" r="5" fill="#0DB990"/>
-                        </svg>
-                        <p> Есть в наличии</p>
-                    </div>
-                    <img src="img/img_2.png" class="card-img-top card-product-image" alt="...">
-                    <div class="card-body">
-                        <h5 class="card-product-title">Мягкая мебель S147</h5>
-                        <p class="card-product-description">Мягкая офисная мебель</p>
-                        <p class="card-product-price">40 000 000 <span>сум</span></p>
-                    </div>
-                </a>
-            </div>
+        	<?php 
+        	foreach ($recomendations as $product){
+        	    require 'templates/product_card.php';
+        	}
+        	?>
         </div>
     </div>
 </section>

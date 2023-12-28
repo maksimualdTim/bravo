@@ -120,10 +120,12 @@
 
             <div class=" nav-interactive">
                 <div class="dropdown text-end">
-                    <select id="languageDropdown">
-
-                        <option value="en">EN</option>
-                        <option value="ru">RU</option>
+                    <?php
+                        $translations = pll_the_languages( array( 'raw' => 1 ) );
+                    ?>
+                    <select id="languageDropdown" style="text-transform: uppercase;">
+                    	<?php foreach ($translations as $lang)?>
+						<option value="<?=$lang['url']?>"><?=strtoupper($lang['slug'])?></option>
                     </select>
                 </div>
 
