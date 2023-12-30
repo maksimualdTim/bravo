@@ -32,7 +32,7 @@ get_header();
                             <p class="card-text"><?=$child->description?></p>
                         </div>
 					</a>
-                </div>   	
+                </div>
             <?php endforeach;?>
         </div>
     </div>

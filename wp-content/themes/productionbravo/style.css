@@ -32,12 +32,13 @@ p {
 /*}*/
 
 body {
-    /*!* For modern browsers *!*/
-    /*overflow-x: hidden;*/
-    /*!* For Safari *!*/
-    /*-webkit-overflow-x: hidden;*/
+	font-size: 16px;
 }
-
+@media (max-width: 767px) {
+	body {
+		font-size: 18px;
+	}
+}
 .production-header {
     margin-top: 20px;
 }
@@ -90,7 +91,6 @@ body {
 
 .header-left-container-description {
     color: rgba(69, 69, 69, 0.70);
-    font-size: 16px;
     font-style: normal;
     font-weight: 400;
     line-height: 25px; /* 156.25% */
@@ -106,10 +106,6 @@ body {
 .header-left-container-description .dark{
     font-weight: 600;
     color: rgba(69, 69, 69, 0.70);
-}
-
-.header-left-container-buttons {
-
 }
 
 .header-left-container-buttons .request{
@@ -394,10 +390,6 @@ header-right-container-inner{
     border: 1px solid #F55B5B;
 }
 
-.stages-info-blog-container div {
-
-}
-
 .stages-info-num {
     color: rgba(69, 69, 69, 0.50);
     font-size: 50px;
@@ -550,7 +542,7 @@ header-right-container-inner{
 
 .our-services-card-call-back {
     background: #DD4D4D;
-    padding: 34px 28px;
+    padding: 28px;
     border-radius: 15px;
     width: 31% !important;
     flex-shrink: 0;
@@ -567,12 +559,6 @@ header-right-container-inner{
     font-weight: 600;
     line-height: 35px;
 }
-/*.our-services-card-call-back-tittle div {*/
-/*    background: white;*/
-/*    box-sizing: content-box;*/
-/*    border-radius: 50%;*/
-/*}*/
-
 
 .our-services-card-call-back-buttons {
 
@@ -667,7 +653,6 @@ header-right-container-inner{
 
 .our-projects-paragraph-left-first {
     color: rgba(69, 69, 69, 0.70);
-    font-size: 16px;
     font-style: normal;
     font-weight: 400;
     line-height: 25px;
@@ -696,7 +681,6 @@ header-right-container-inner{
 
 .our-projects-paragraph-right-paragraph {
     color: rgba(69, 69, 69, 0.70);
-    font-size: 16px;
     font-style: normal;
     font-weight: 600;
     line-height: 25px; /* 156.25% */
@@ -823,7 +807,7 @@ header-right-container-inner{
 }
 
 
-.stages-info-blog-container div{
+.stages-info-blog-container div:first-child{
     display: flex;
 }
 
@@ -1012,7 +996,6 @@ header-right-container-inner{
     }
 
     .header-left-container-description {
-        font-size: 13px;
         margin-bottom: 30px;
     }
 
@@ -1025,16 +1008,14 @@ header-right-container-inner{
     .stages-title, .our-services-title, .our-services-title {
         font-size: 39px;
     }
-    .stages-info-blog-container div {
-        width: 50%;
-    }
     .stages-info-title, .stages-info-num{
         margin-left: 15px;
         font-size: 24px !important;
-
     }
     .stages-info-paragraph, .stages-info-paragraph strong{
-        font-size: 12px;
+        font-size: 14px;
+        width: 55%;
+        padding-right: 0;
     }
 
     .card-body {
@@ -1082,10 +1063,13 @@ header-right-container-inner{
 }
 
 @media (max-width: 769px) {
-
+	.header-left-container-buttons{
+		display: none;
+	}
     .our-services-card-call-back-buttons {
         justify-content: start;
         margin-top: 36px;
+        display: block;
     }
 
     .our-services-card-call-back-buttons .request a {
@@ -1111,7 +1095,6 @@ header-right-container-inner{
     }
 
     .mobile-header {
-        background: url("../img/mobilemainheadbg.png") center center no-repeat;
         background-size: cover;
         margin-top: 50px;
     }
@@ -1184,22 +1167,24 @@ header-right-container-inner{
         margin-bottom: 0px;
     }
     .stages-info-blog-container {
-        padding: 8px;
+        padding: 30px;
     }
-    /*.stages-info-blog-container div {*/
-    /*    width: 50%;*/
-    /*}*/
     .stages-info-title, .stages-info-num{
-        font-size: 17px !important;
+        font-size: 30px !important;
 
     }
-
-    .stages-info-num{
-        margin-left: 30px;
+    .stages-info-blog-container {
+    	flex-direction: column;
+    	align-items: flex-start;
     }
+
     .stages-info-paragraph, .stages-info-paragraph strong{
-        font-size: 9px;
-        line-height: 15px  ;
+        font-size: 18px;
+        line-height: 30px;
+        width: 100%;
+    }
+    .stages-info-paragraph {
+    	padding: 0 20px;
     }
 
 
@@ -1267,15 +1252,16 @@ header-right-container-inner{
         border-radius: 60px;
         align-items: start;
         padding: 30px;
-        padding-bottom: 40px;
         border-color: #F55B5B;
     }
 
-    .stages-info-blog-container div {
-        margin-bottom: 40px;
+    .stages-info-blog-container div:last-child {
         margin-top: 20px;
         width: 100%;
 
+    }
+    .stages-info-paragraph {
+    	padding: 0;
     }
     .stages-info-title {
         margin-left: 15px;

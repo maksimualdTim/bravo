@@ -23,7 +23,7 @@ $products = get_posts([
             <!--Title-->
             <div class="row d-flex justify-content-around align-items-center">
                 <div class="catalog-title-container">
-                    <h1>Мягкая мебель</h1>
+                    <h1><?=$term->name?></h1>
                 </div>
             </div>
 

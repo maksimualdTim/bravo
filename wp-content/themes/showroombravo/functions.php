@@ -144,6 +144,10 @@ function showroom_enqueue_style()
     wp_enqueue_style('catalog', get_template_directory_uri() . '/assets/css/catalog.css');
     wp_enqueue_style('product', get_template_directory_uri() . '/assets/css/product.css');
     wp_enqueue_style('slickslider', get_template_directory_uri() . '/assets/css/slickslider.css');
+    wp_enqueue_style('popup', get_template_directory_uri() . '/assets/css/popup.css');
+    wp_enqueue_style('mainpagecarousel', get_template_directory_uri() . '/assets/css/cart.css');
+    wp_enqueue_style('checkout', get_template_directory_uri() . '/assets/css/checkout.css');
+    wp_enqueue_style('cart', get_template_directory_uri() . '/assets/css/mainpagecarousel.css');
     wp_enqueue_style('showroom-style', get_stylesheet_uri());
 
 }
@@ -161,13 +165,65 @@ function showroom_enqueue_script()
     wp_enqueue_script('main', get_template_directory_uri() . '/assets/js/main.js');
     wp_enqueue_script('popper', get_template_directory_uri() . '/assets/js/popper.min.js');
     wp_enqueue_script('bootstrap', get_template_directory_uri() . '/assets/js/bootstrap.min.js');
+    wp_enqueue_script('mainpagecarousel', get_template_directory_uri() . '/assets/js/main-page-carousel.js');
+    wp_enqueue_script('popup', get_template_directory_uri() . '/assets/js/popup.js');
+    wp_enqueue_script('add-cart', get_template_directory_uri() . '/assets/js/add-product-cart.js');
     wp_enqueue_script('showroom', get_template_directory_uri() . '/assets/js/showroom.js', ['jquery']);
     
     
     wp_localize_script('main', 'ajax_object', array(
         'ajax_url' => admin_url('admin-ajax.php'),
-        'ajax_nonce' => wp_create_nonce('custom_ajax_nonce'),
+        'ajax_nonce_contact' => wp_create_nonce('ajax_nonce_contact'),
+        'ajax_nonce_cart' =>  wp_create_nonce('ajax_nonce_cart'),
     ));
+}
+
+
+add_action('wp_ajax_add_to_cart', 'add_to_cart_ajax');
+add_action('wp_ajax_nopriv_add_to_cart', 'add_to_cart_ajax');
+
+function add_to_cart_ajax() {
+    if (!isset($_POST['security']) || !wp_verify_nonce($_POST['security'], 'ajax_nonce_cart')) {
+        wp_send_json_error(['error' => 'Nonce verification failed']);
+    }
+    $product_id = isset($_POST['product_id']) ? intval($_POST['product_id']) : 0;
+
+    if ($product_id > 0) {
+        // Add the product to the cart
+        WC()->cart->add_to_cart($product_id);
+
+        // Return a JSON response
+        wp_send_json_success(array('status' => 'success'));
+    } else {
+        // Return a JSON response for failure
+        wp_send_json_error(array('status' => 'error'));
+    }
+
+    wp_die();
+}
+
+add_action('wp_ajax_remove_from_cart', 'remove_from_cart_ajax');
+add_action('wp_ajax_nopriv_remove_from_cart', 'remove_from_cart_ajax');
+
+function remove_from_cart_ajax() {
+    if (!isset($_POST['security']) || !wp_verify_nonce($_POST['security'], 'ajax_nonce_cart')) {
+        wp_send_json_error(['error' => 'Nonce verification failed']);
+    }
+
+    $cart_item_key = isset($_POST['cart_item_key']) ? sanitize_text_field($_POST['cart_item_key']) : '';
+
+    if ($cart_item_key !== '') {
+        // Remove the product from the cart
+        WC()->cart->remove_cart_item($cart_item_key);
+
+        // Return a JSON response
+        wp_send_json_success(array('status' => 'success'));
+    } else {
+        // Return a JSON response for failure
+        wp_send_json_error(array('status' => 'error'));
+    }
+
+    wp_die();
 }
 
 
@@ -235,6 +291,20 @@ function custom_theme_customize_register( $wp_customize ) {
     ) );
 }
 add_action( 'customize_register', 'custom_theme_customize_register' );
+
+
+
+
+
+
+function display_custom_placeholder_img($class = '') {
+    // Get the URL of the default placeholder image
+    $placeholder_img_url = wc_placeholder_img_src('woocommerce_thumbnail');
+
+    // Output the image HTML with the provided class
+    printf('<img src="%s" alt="Placeholder Image" class="%s">', esc_url($placeholder_img_url), esc_attr($class));
+}
+
 
 function custom_post_type_registration() {
     $labels = array(
@@ -374,7 +444,7 @@ add_action('wp_ajax_lead_from_footer', 'lead_from_footer');
 // Hook for non-registered users
 add_action('wp_ajax_nopriv_lead_from_footer', 'lead_from_footer');
 function lead_from_footer() {
-    if (!isset($_POST['security']) || !wp_verify_nonce($_POST['security'], 'custom_ajax_nonce')) {
+    if (!isset($_POST['security']) || !wp_verify_nonce($_POST['security'], 'ajax_nonce_contact')) {
         wp_send_json_error(['error' => 'Nonce verification failed']);
     }
     require ABSPATH . 'amo/config.php';
@@ -384,7 +454,7 @@ function lead_from_footer() {
     $name = $_POST['name'];
     $comment = $_POST['comment'];
     
-    $target = 'Цель';
+    $target = 'Заявка с bravo.uz';
     
     $ip = '1.2.3.4';
     $domain = 'bravo.uz';
@@ -513,17 +583,40 @@ function lead_from_footer() {
         502 => 'Bad gateway.',
         503 => 'Service unavailable.'
     ];
-    var_dump($out);
+    
     if ($code < 200 || $code > 204) die( "Error $code. " . (isset($errors[$code]) ? $errors[$code] : 'Undefined error') );
     
     
     $Response = json_decode($out, true);
+    $leadId = $Response[0]['id'];
     
     if(empty($comment)) {
         wp_send_json_success();
         exit();
     }
     
-    
-    $leadId = $Response[0]['id'];
+    // send comment
+    $method = "/api/v4/leads/notes";
+    $data = [
+        [
+            'entity_id' => $leadId,
+            'note_type' => 'common',
+            'params' => [
+                'text' => $comment
+            ]
+        ]
+    ];
+    $curl = curl_init();
+    curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($curl, CURLOPT_USERAGENT, 'amoCRM-API-client/1.0');
+    curl_setopt($curl, CURLOPT_URL, "https://$subdomain.amocrm.ru".$method);
+    curl_setopt($curl, CURLOPT_CUSTOMREQUEST, 'POST');
+    curl_setopt($curl, CURLOPT_POSTFIELDS, json_encode($data));
+    curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
+    curl_setopt($curl, CURLOPT_HEADER, false);
+    curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, 0);
+    curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 0);
+    $out = curl_exec($curl);
 }
+
+

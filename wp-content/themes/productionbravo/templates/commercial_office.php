@@ -33,19 +33,19 @@ get_header();
         <div class="row commercial-form-input">
             <div class="col-6">
                 <div class="mb-3">
-                    <input required type="text" class="form-control" id="exampleInputName" aria-describedby="emailHelp" placeholder="Ваше имя *">
+                    <input required type="text" class="form-control" id="exampleInputName" name="name" aria-describedby="emailHelp" placeholder="Ваше имя *">
                 </div>
                 <div class="mb-3">
-                    <input required type="text" class="form-control tel" id="exampleInputPhone" placeholder="Номер телефона *">
+                    <input required name="phone" type="text" class="form-control tel" id="exampleInputPhone" placeholder="Номер телефона *">
                 </div>
             </div>
 
             <div class="col-6">
                 <div class="mb-3">
-                    <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="E-mail">
+                    <input type="email" name="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="E-mail">
                 </div>
                 <div class="mb-3">
-                    <input type="text" class="form-control" id="exampleInputOrg" placeholder="Организация">
+                    <input type="text" name="company" class="form-control" id="exampleInputOrg" placeholder="Организация">
                 </div>
             </div>
         </div>
@@ -56,7 +56,7 @@ get_header();
         </div>
         <div class="row ">
                 <div class="">
-                    <textarea class="form-control " id="comment" placeholder="Оставьте ваш комментарий..." rows="3"></textarea>
+                    <textarea class="form-control " id="comment" name="comment" placeholder="Оставьте ваш комментарий..." rows="3"></textarea>
                 </div>
         </div>
 
@@ -79,5 +79,32 @@ get_header();
 
     </form>
 </div>
+<script>
+	$('.commercial-form').submit(function(e) {
+		e.preventDefault()
+		$('#overlay').fadeIn()
+		initPopup("", "#popup_success")	    
+	    $('#popup_success').fadeIn()
+	    
+	    const formData = $(".commercial-form").serializeArray();
+        $.ajax({
+            url: ajax_object.ajax_url,
+            type: 'post',
+            data: {
+                action: 'lead_from_commercial',
+                security: ajax_object.ajax_nonce_commercial,
+                name: formData[0].value,
+                phone: formData[1].value,
+                email: formData[2].value,
+                company: formData[3].value,
+                comment: formData[4].value,
+                request_url: window.location.href
+            },
+            success: function(response) {
+                console.log(response);
+            }
+        });
+	})
+</script>
 <?php
 get_footer();

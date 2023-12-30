@@ -57,7 +57,7 @@
             <p class="pop-up_content__subtitle"></p>
             <input type="hidden" name="id" id="id"/>
             <input placeholder="<?=pll__('Ваше имя')?>" type="text" id="comment_name" name="name" required><br><br>
-            <input placeholder="<?=pll__('Номер телефона')?>" type="text" id="comment_email" name="email" required class="tel"><br><br>
+            <input placeholder="<?=pll__('Номер телефона')?>" type="text" id="comment_email" name="phone" required class="tel"><br><br>
             <style>
                 #comment_standart {
                     background: url("data:image/svg+xml,<svg height='10px' width='10px' viewBox='0 0 16 16' fill='%23000000' xmlns='http://www.w3.org/2000/svg'><path d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/></svg>") no-repeat;
@@ -76,6 +76,7 @@
     </form>
 </div>
 <!--Contacts section-->
+<a id="contacts" name="contacts"></a>
 <section class="contacts-section">
     <div class="container">
         <div class="contacts-section-title-container">
@@ -358,7 +359,8 @@
 	$(document).ready(function() {
 		$('.form-horizontal').submit(function(e) {
 			e.preventDefault();
-    	    initPopup("", "#popup_success")	    
+    	    initPopup("", "#popup_success")
+    	    $('#overlay').fadeIn()
     	    $('#popup_success').fadeIn()
 			const formData = $(".form-horizontal").serializeArray();
             $.ajax({
@@ -366,7 +368,7 @@
                 type: 'post',
                 data: {
                     action: 'lead_from_footer',
-                    security: ajax_object.ajax_nonce,
+                    security: ajax_object.ajax_nonce_contact,
                     name: formData[0].value,
                     phone: formData[1].value,
                     comment: formData[2].value

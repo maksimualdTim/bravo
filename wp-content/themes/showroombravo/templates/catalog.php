@@ -24,7 +24,13 @@ $categories = get_terms([
         	?>
             <div class="our-services-card card" style="width: 18rem;">
                 <a href="<?=get_term_link($category, 'product_cat')?>">
-                    <img src="<?=$preview?>" class="card-img-top" alt="...">
+                    <?php if ($preview && $preview[0]): ?>
+                        <img src="<?=$preview?>" class="card-img-top" alt="...">
+                    <?php else: ?>
+                        <!-- Output default placeholder image -->
+                        <?php display_custom_placeholder_img('card-img-top'); ?>
+                    <?php endif; ?>
+
                     <div class="card-body">
                         <h5 class="card-title"><?=$category->name?></h5>
                         <p class="card-text"><?=$category->description?></p>

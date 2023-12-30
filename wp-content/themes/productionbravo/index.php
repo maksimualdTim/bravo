@@ -3,17 +3,19 @@ get_header();
 $all_services_page_url = get_permalink(2);
 $all_projects_page_url = get_permalink(37);
 $cp_offer = get_permalink(39);
+$main_screen_post = get_post(1);
 ?>
-
+<style>
+    .mobile-header {
+        background: url("<?=get_the_post_thumbnail_url($main_screen_post->ID, 'full')?>") center center no-repeat;
+    }
+</style>
 <div class="why-is-this-container-exists">
     <!--Header-->
     <div class="container production-header" >
         <div class="row">
             <div class="col-6 header-left-container">
                 <div>
-                	<?php
-                	   $main_screen_post = get_post(1);
-                	?>
                     <p class="header-left-container-paragraph">PRODUCTION</p>
                     <h1 class="header-left-container-title">Мебельное <span>производство</span></h1>
                     <hr class="header-left-container-hr">
@@ -112,7 +114,7 @@ $cp_offer = get_permalink(39);
                         <p class="stages-info-num"><?=$n+1?>.</p>
                         <h5 class="stages-info-title"><?=$stage->post_title?></h5>
                     </div>
-                    <p class="stages-info-paragraph"><?=$stage->post_content?></p>
+                    <div class="stages-info-paragraph"><?=$stage->post_content?></div>
                 </div>
             	<?php endforeach;?>
             </div>

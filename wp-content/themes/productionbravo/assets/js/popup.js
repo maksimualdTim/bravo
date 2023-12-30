@@ -18,7 +18,7 @@ $(document).ready(function() {
             type: 'post',
             data: {
                 action: 'lead_from_pilon',
-                security: ajax_object.ajax_nonce,
+                security: ajax_object.ajax_nonce_pilon,
                 id: formData[0].value,
                 name: formData[1].value,
                 phone: formData[2].value,

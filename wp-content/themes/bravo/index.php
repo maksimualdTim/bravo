@@ -27,6 +27,7 @@
         $production = get_post(1);
         $showroom = get_post(10);
         ?>
+
         <div class="production col-6" style="background-image: url('<?=get_the_post_thumbnail_url($production)?>');">
             <div>
                 <h1 class="production-title"><?=$showroom->post_title?></h1>

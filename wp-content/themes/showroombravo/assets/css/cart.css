@@ -1,0 +1,132 @@
+
+article {
+    margin-bottom: 70px !important;
+    min-height: 100vh;
+}
+.shopping-cart-title {
+    color: rgba(69, 69, 69, 0.70);
+    font-size: 50px;
+    font-weight: 600;
+    margin: 43px 0;
+}
+.shopping-cart-table {
+    width: 100%;
+}
+
+
+.table-head {
+    border-bottom: 1px solid #dddedf;
+    line-height: 60px;
+}
+
+.th-invisible {
+    clip: rect(1px,1px,1px,1px);
+    height: 1px;
+    overflow: hidden;
+    position: absolute!important;
+    white-space: nowrap;
+    width: 1px;
+}
+
+.table-body-row {
+    border-bottom: 1px solid #dddedf;
+    display: table-row;
+    position: relative;
+}
+
+.table-body-row td {
+    padding: 15px 0;
+}
+
+.table-body-button-row td {
+    text-align: right;
+    padding: 15px 0;
+}
+.table-body-button-row td button {
+    background-color: #eee;
+    color: #000;
+    cursor: not-allowed;
+    font-weight: 500;
+    font-size: .875rem;
+    border: none;
+    padding: 7px 15px;
+}
+
+
+.cart-collaterals .cart_totals h2 {
+    line-height: 62px;
+    margin: 0;
+    font-weight: 400;
+    font-size: 1.125rem;
+    color: #000000;
+}
+
+.cart-collaterals table {
+    border-bottom: 1px solid #dddedf;
+    border-top: 1px solid #dddedf;
+    line-height: 30px;
+    margin: 0 0 30px;
+    padding: 15px 0;
+}
+
+.cart_totals th{
+    padding: 15px 0;
+}
+
+.checkout-button {
+    background: rgba(211, 40, 12, 0.85);
+    color: #FFF;
+    font-weight: 500;
+    font-size: .875rem;
+    padding: 15px 30px;
+    height: 40px;
+    text-decoration: none;
+    border-radius: 100px;
+}
+
+.checkout-button:hover {
+    color: #ffffff;
+}
+.product-name {
+    font-weight: 700;
+}
+
+
+.quantity {
+    display: flex;
+    margin-bottom: 10px;
+    width: 200px;
+}
+
+.quantity-num {
+    border-left: none!important;
+    border-right: none!important;
+    width: 30px;
+    border-width: 1px;
+    border-color: #dddedf;
+    background-color: transparent;
+    flex: 1;
+    line-height: 40px;
+    padding: 0;
+    text-align: center;
+}
+
+.quantity .minus, .quantity .plus{
+    align-items: center;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    opacity: .75;
+    width: 40px;
+    border-style: solid;
+    border-width: 1px;
+    border-color: #dddedf;
+}
+
+.cart-collaterals {
+    width: 50%;
+}
+
+.cart-collaterals table {
+    width: 100%;
+}

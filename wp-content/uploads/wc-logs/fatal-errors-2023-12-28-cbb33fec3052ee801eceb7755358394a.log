@@ -1,0 +1,36 @@
+2023-12-28T14:13:51+00:00 CRITICAL Uncaught Error: Call to undefined function pll_the_languages() in /var/www/bravo.uz/wp-content/themes/productionbravo/header.php:124
+Stack trace:
+#0 /var/www/bravo.uz/wp-includes/template.php(790): require_once()
+#1 /var/www/bravo.uz/wp-includes/template.php(725): load_template()
+#2 /var/www/bravo.uz/wp-includes/general-template.php(48): locate_template()
+#3 /var/www/bravo.uz/wp-content/themes/productionbravo/index.php(2): get_header()
+#4 /var/www/bravo.uz/wp-includes/template-loader.php(106): include('...')
+#5 /var/www/bravo.uz/wp-blog-header.php(19): require_once('...')
+#6 /var/www/bravo.uz/index.php(17): require('...')
+#7 {main}
+  thrown in /var/www/bravo.uz/wp-content/themes/productionbravo/header.php on line 124
+
+2023-12-28T14:15:04+00:00 CRITICAL Uncaught Error: Call to undefined function pll_the_languages() in /var/www/bravo.uz/wp-content/themes/showroombravo/header.php:187
+Stack trace:
+#0 /var/www/bravo.uz/wp-includes/template.php(790): require_once()
+#1 /var/www/bravo.uz/wp-includes/template.php(725): load_template()
+#2 /var/www/bravo.uz/wp-includes/general-template.php(48): locate_template()
+#3 /var/www/bravo.uz/wp-content/themes/showroombravo/404.php(10): get_header()
+#4 /var/www/bravo.uz/wp-includes/template-loader.php(106): include('...')
+#5 /var/www/bravo.uz/wp-blog-header.php(19): require_once('...')
+#6 /var/www/bravo.uz/index.php(17): require('...')
+#7 {main}
+  thrown in /var/www/bravo.uz/wp-content/themes/showroombravo/header.php on line 187
+
+2023-12-28T14:15:09+00:00 CRITICAL Uncaught Error: Call to undefined function pll_the_languages() in /var/www/bravo.uz/wp-content/themes/showroombravo/header.php:187
+Stack trace:
+#0 /var/www/bravo.uz/wp-includes/template.php(790): require_once()
+#1 /var/www/bravo.uz/wp-includes/template.php(725): load_template()
+#2 /var/www/bravo.uz/wp-includes/general-template.php(48): locate_template()
+#3 /var/www/bravo.uz/wp-content/themes/showroombravo/404.php(10): get_header()
+#4 /var/www/bravo.uz/wp-includes/template-loader.php(106): include('...')
+#5 /var/www/bravo.uz/wp-blog-header.php(19): require_once('...')
+#6 /var/www/bravo.uz/index.php(17): require('...')
+#7 {main}
+  thrown in /var/www/bravo.uz/wp-content/themes/showroombravo/header.php on line 187
+

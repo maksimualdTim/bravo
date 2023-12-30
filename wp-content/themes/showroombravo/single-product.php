@@ -22,7 +22,18 @@ $term = get_the_terms( $product->ID, 'product_cat' )[0];
                             <path d="M7.69966 4.94003L5.40466 2.64503C5.31098 2.5519 5.18425 2.49963 5.05216 2.49963C4.92006 2.49963 4.79334 2.5519 4.69966 2.64503C4.65279 2.69151 4.6156 2.74681 4.59021 2.80774C4.56483 2.86867 4.55176 2.93402 4.55176 3.00003C4.55176 3.06604 4.56483 3.13139 4.59021 3.19232C4.6156 3.25325 4.65279 3.30855 4.69966 3.35503L6.99966 5.64503C7.04652 5.69151 7.08372 5.74681 7.1091 5.80774C7.13449 5.86867 7.14756 5.93402 7.14756 6.00003C7.14756 6.06604 7.13449 6.13139 7.1091 6.19232C7.08372 6.25325 7.04652 6.30855 6.99966 6.35503L4.69966 8.64503C4.60551 8.73852 4.55235 8.86558 4.55188 8.99826C4.55141 9.13094 4.60367 9.25838 4.69716 9.35253C4.79065 9.44668 4.91771 9.49984 5.05039 9.50031C5.18307 9.50078 5.31051 9.44852 5.40466 9.35503L7.69966 7.06003C7.98056 6.77878 8.13834 6.39753 8.13834 6.00003C8.13834 5.60253 7.98056 5.22128 7.69966 4.94003Z" fill="black"/>
                         </g>
                     </svg>
-                    <a href="<?=get_term_link($term, 'product_cat')?>" class="m-0">Мягкая мебель </a>
+
+                    <a href="<?=get_term_link($term, 'product_cat')?>" class="m-0">
+                        <?php
+
+                        $categories = get_the_terms($product->get_id(), 'product_cat');
+                        if ($categories && !is_wp_error($categories)) {
+                            foreach ($categories as $category) {
+                                echo  $category->name ;
+                            }
+                        }
+                        ?>
+                    </a>
 
                 </li>
                 <li class="d-flex align-items-center">
@@ -50,16 +61,23 @@ $term = get_the_terms( $product->ID, 'product_cat' )[0];
                                 <?php
 
                                 $gallery_image_ids = $product->get_gallery_image_ids();
-
+                            
                                 if (!empty($gallery_image_ids)) {
                                     foreach ($gallery_image_ids as $image_id) {
                                         $image_url = wp_get_attachment_url($image_id);
                                         echo '<div class="slider-block">
-                                                <div class="slider-wrapper">
+                                                <div class="slider-wrapper slider-wrapper-top">
                                                     <img class="slider-wrapper-img" src="' . esc_url($image_url) . '" alt="">
                                                 </div>
                                               </div>';
                                     }
+                                } else {
+                                    $image_url = wc_placeholder_img_src('thumbnail');
+                                    echo '<div class="slider-block">
+                                                <div class="slider-wrapper slider-wrapper-top">
+                                                    <img class="slider-wrapper-img" src="' . esc_url($image_url) . '" alt="">
+                                                </div>
+                                              </div>';
                                 }
 
                                 ?>
@@ -73,38 +91,45 @@ $term = get_the_terms( $product->ID, 'product_cat' )[0];
                                     foreach ($gallery_image_ids as $image_id) {
                                         $image_url = wp_get_attachment_url($image_id);
                                         echo '<div class="slider-block">
-                                                <div class="slider-wrapper">
+                                                <div class="slider-wrapper slider-wrapper-bottom">
                                                     <img class="slider-wrapper-img" src="' . esc_url($image_url) . '" alt="">
                                                 </div>
                                               </div>';
                                     }
+                                } else {
+                                    $image_url = wc_placeholder_img_src('thumbnail');
+                                    echo '<div class="slider-block">
+                                                <div class="slider-wrapper slider-wrapper-bottom">
+                                                    <img class="slider-wrapper-img" src="' . esc_url($image_url) . '" alt="">
+                                                </div>
+                                              </div>';
                                 }
                                 ?>
                             </div>
                         </div>
 
                     </div>
-                    <div class="is-available-p">
+                    <div class="is-available-p <?php if(!$product->is_in_stock()) echo 'not-available';?>">
                         <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none">
-                            <circle cx="5" cy="5" r="5" fill="#0DB990"/>
+                            <circle cx="5" cy="5" r="5" fill="<?php if($product->is_in_stock()) echo '#0DB990'; else echo '#D3280C';?>"/>
                         </svg>
-                        <p> Есть в наличии</p>
+                        <p> <?php if($product->is_in_stock()) echo 'Есть в наличии'; else echo 'Нет в наличии';?></p>
                     </div>
                 </div>
             </div>
             <div class="col-5 product-right">
                 <h2 class="product-title"><?php the_title()?></h2>
-                <p class="product-type">
-                    <?php
+                    <a href="<?=get_term_link($term, 'product_cat')?>" class="product-type">
+                        <?php
 
-                    $categories = get_the_terms($product->get_id(), 'product_cat');
-                    if ($categories && !is_wp_error($categories)) {
-                        foreach ($categories as $category) {
-                            echo  $category->name ;
+                        $categories = get_the_terms($product->get_id(), 'product_cat');
+                        if ($categories && !is_wp_error($categories)) {
+                            foreach ($categories as $category) {
+                                echo  $category->name ;
+                            }
                         }
-                    }
-                    ?>
-                </p>
+                        ?>
+                    </a>
                 <p class="product-price"><?=str_replace('.00', '', number_format($product->get_price(), 2, '.', ' '));?> сум</p>
                 <p class="product-description">
                     <?php
@@ -115,7 +140,15 @@ $term = get_the_terms( $product->ID, 'product_cat' )[0];
                         }
                     ?>
                 </p>
-                <button class="product-button">
+
+				<style>
+				    .out_of_stock {
+				        opacity: .5;
+                        cursor: not-allowed !important;
+				    }
+				</style>
+                <button class="product-button add-to-cart-btn <?php if(!$product->is_in_stock()) echo 'out_of_stock';?>" data-product-id="<?=$product->get_id()?>">
+					<?php if($product->is_in_stock()):?>
                     Добавить в корзину
                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
                         <g clip-path="url(#clip0_640_237)">
@@ -129,6 +162,9 @@ $term = get_the_terms( $product->ID, 'product_cat' )[0];
                             </clipPath>
                         </defs>
                     </svg>
+                    <?php else:?>
+                    Нет в наличии
+                    <?php endif;?>
                 </button>
                 <a class="product-politics" href="<?=get_page_link(9)?>">Политика возврата</a>
 <!--                Characteristics-->
@@ -143,10 +179,25 @@ $term = get_the_terms( $product->ID, 'product_cat' )[0];
                         </div>
                         <div class="accordion-content product-characteristics-atr" id="content1">
                             <ul class="product-characteristics-atr-list">
-                                <li class="product-characteristics-item">Производство:</li>
-                                <li class="product-characteristics-item">Материал:</li>
-                                <li class="product-characteristics-item">Размер дивана:</li>
-                                <li class="product-characteristics-item">Размер кресла:</li>
+                                <?php
+                                // Get the product's attributes
+                                $attributes = $product->get_attributes();
+
+                                // Loop through each attribute
+                                foreach ($attributes as $attribute) {
+                                    // Get the attribute label (name)
+                                    $attribute_label = wc_attribute_label($attribute->get_name());
+
+                                    // Get the attribute value(s)
+                                    $attribute_value = $product->get_attribute($attribute->get_name());
+
+                                    // Output the attribute label and value(s)
+                                    echo '<li class="product-characteristics-item">';
+                                    echo  '<span>'.esc_html($attribute_label).'</span>';
+                                    echo '<span>' . wp_kses_post($attribute_value) . '</span>';
+                                    echo '</li>';
+                                }
+                                ?>
                             </ul>
                         </div>
                     </div>
@@ -201,16 +252,20 @@ $term = get_the_terms( $product->ID, 'product_cat' )[0];
             <div class="slider">
                 <div class="slider-items">
                 	<?php
-                	$product_args = array(
-                	    'post_status' => 'publish',
-                	    'limit' => -1,
-                	    'category' => $term->slug,
+                	$products = get_posts([
+                	    'post_type' => 'product',
+                	    'numberposts' => -1,
+                	    'tax_query' => array(
+                	        array(
+                	            'taxonomy' => 'product_cat',
+                	            'field' => 'id',
+                	            'terms' => $term->term_id,
+                	        ),
+                	    ),
                 	    'exclude' => [$product->get_id()],
-                	    'lang' => pll_current_language()
-                	    //more options according to wc_get_products() docs
-                	);
-                	   $recomendations = get_posts($product_args);
-                	   foreach ($recomendations as $product){
+                	    'post_status' => 'publish'
+                	]);
+                	foreach ($products as $product){
                 	       require 'templates/product_card.php';
                 	   }
                 	   ?>

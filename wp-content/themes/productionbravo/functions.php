@@ -41,9 +41,11 @@ function load_bravo_production_scripts() {
     wp_enqueue_script('main', get_template_directory_uri() . '/assets/js/main.js');
     
     
-    wp_localize_script('main', 'ajax_object', array(
+    wp_localize_script('popup', 'ajax_object', array(
         'ajax_url' => admin_url('admin-ajax.php'),
-        'ajax_nonce' => wp_create_nonce('custom_ajax_nonce'),
+        'ajax_nonce_contact' => wp_create_nonce('ajax_nonce_contact'),
+        'ajax_nonce_pilon' => wp_create_nonce('ajax_nonce_pilon'),
+        'ajax_nonce_commercial' => wp_create_nonce('ajax_nonce_commercial'),
     ));
 }
 
@@ -154,9 +156,9 @@ class Custom_Walker_Nav_Menu extends Walker_Nav_Menu {
                 <?php
                 $accordionContent = ob_get_clean();
                 $output .= '<li class="mobile-navigation-nav-list-item mobile-nav-nested-parent">';
-                $output .= '<a href="' . $item->url . '" class="mobile-navigation-nav-list-link" onclick="rotateAndToggleNavMobile(2)">' . $item->title . '<svg class="mobile-nav-svg" id="mobile-nav-svg" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                $output .= '<span style="display: block;" href="' . $item->url . '" class="mobile-navigation-nav-list-link" onclick="rotateAndToggleNavMobile(2)">' . $item->title . '<svg class="mobile-nav-svg" id="mobile-nav-svg" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                                 <path d="M4.1665 7.5L15.8332 7.5L10.589 12.7442C10.4327 12.9004 10.2208 12.9882 9.99984 12.9882C9.77887 12.9882 9.56695 12.9004 9.41067 12.7442L4.1665 7.5Z" fill="white" fill-opacity="0.8"/>
-                            </svg>' . '</a>';
+                            </svg>' . '</span>';
                 $output .= $accordionContent;
             } else {
                 $output .= '<li class="mobile-navigation-nav-list-item">';
@@ -430,12 +432,13 @@ function getTermPreview(WP_Term $term, string $field_name = 'card_pic'):string {
     return "<img src='$result' class='card-img-top'>";
 }
 
+
 // Hook for registered users
 add_action('wp_ajax_lead_from_footer', 'lead_from_footer');
 // Hook for non-registered users
 add_action('wp_ajax_nopriv_lead_from_footer', 'lead_from_footer');
 function lead_from_footer() {
-    if (!isset($_POST['security']) || !wp_verify_nonce($_POST['security'], 'custom_ajax_nonce')) {
+    if (!isset($_POST['security']) || !wp_verify_nonce($_POST['security'], 'ajax_nonce_contact')) {
         wp_send_json_error(['error' => 'Nonce verification failed']);
     }
     require ABSPATH . 'amo/config.php';
@@ -610,16 +613,388 @@ function lead_from_footer() {
     $out = curl_exec($curl);
 }
 
+
+
 // Hook for registered users
 add_action('wp_ajax_lead_from_pilon', 'lead_from_pilon');
 // Hook for non-registered users
 add_action('wp_ajax_nopriv_lead_from_pilon', 'lead_from_pilon');
 function lead_from_pilon() {
-    if (!isset($_POST['security']) || !wp_verify_nonce($_POST['security'], 'custom_ajax_nonce')) {
+    if (!isset($_POST['security']) || !wp_verify_nonce($_POST['security'], 'ajax_nonce_pilon')) {
         wp_send_json_error(['error' => 'Nonce verification failed']);
     }
     require ABSPATH . 'amo/config.php';
     $tokens = json_decode(file_get_contents(ABSPATH . 'amo/tokens.json'), true);
+
+    $phone = $_POST['phone'];
+    $name = $_POST['name'];
+    $comment = $_POST['comment'];
+    $id = $_POST['id'];
+    
+    $pilon = get_post($id);
+    
+    $target = $pilon->post_title;
+    
+    $ip = '1.2.3.4';
+    $domain = 'bravo.uz';
+    
+    $utm_source   = '';
+    $utm_content  = '';
+    $utm_medium   = '';
+    $utm_campaign = '';
+    $utm_term     = '';
+    $utm_referrer = '';
+    
+    $data = [
+        [
+            "name" => $phone,
+            "_embedded" => [
+                "metadata" => [
+                    "category" => "forms",
+                    "form_id" => 1,
+                    "form_name" => "Форма контактов",
+                    "form_page" => $target,
+                    "form_sent_at" => strtotime(date("Y-m-d H:i:s")),
+                    "ip" => $ip,
+                    "referer" => $domain
+                ],
+                "tags" => [
+                    [
+                        'name' => 'production'
+                    ]
+                ],
+                "contacts" => [
+                    [
+                        "first_name" => $name,
+                        "custom_fields_values" => [
+                            [
+                                "field_code" => "PHONE",
+                                "values" => [
+                                    [
+                                        "enum_code" => "WORK",
+                                        "value" => $phone
+                                    ]
+                                ]
+                            ],
+                        ]
+                    ]
+                ],
+            ],
+            "custom_fields_values" => [
+                [
+                    "field_code" => 'UTM_SOURCE',
+                    "values" => [
+                        [
+                            "value" => $utm_source
+                        ]
+                    ]
+                ],
+                [
+                    "field_code" => 'UTM_CONTENT',
+                    "values" => [
+                        [
+                            "value" => $utm_content
+                        ]
+                    ]
+                ],
+                [
+                    "field_code" => 'UTM_MEDIUM',
+                    "values" => [
+                        [
+                            "value" => $utm_medium
+                        ]
+                    ]
+                ],
+                [
+                    "field_code" => 'UTM_CAMPAIGN',
+                    "values" => [
+                        [
+                            "value" => $utm_campaign
+                        ]
+                    ]
+                ],
+                [
+                    "field_code" => 'UTM_TERM',
+                    "values" => [
+                        [
+                            "value" => $utm_term
+                        ]
+                    ]
+                ],
+                [
+                    "field_code" => 'UTM_REFERRER',
+                    "values" => [
+                        [
+                            "value" => $utm_referrer
+                        ]
+                    ]
+                ],
+            ],
+        ]
+    ];
+    
+    $method = "/api/v4/leads/complex";
+    $headers = [
+        'Content-Type: application/json',
+        'Authorization: Bearer ' . $tokens['access_token'],
+    ];
+    
+    $curl = curl_init();
+    curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($curl, CURLOPT_USERAGENT, 'amoCRM-API-client/1.0');
+    curl_setopt($curl, CURLOPT_URL, "https://$subdomain.amocrm.ru".$method);
+    curl_setopt($curl, CURLOPT_CUSTOMREQUEST, 'POST');
+    curl_setopt($curl, CURLOPT_POSTFIELDS, json_encode($data));
+    curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
+    curl_setopt($curl, CURLOPT_HEADER, false);
+    curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, 0);
+    curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 0);
+    $out = curl_exec($curl);
+    $code = curl_getinfo($curl, CURLINFO_HTTP_CODE);
+    $code = (int) $code;
+    $errors = [
+        301 => 'Moved permanently.',
+        400 => 'Wrong structure of the array of transmitted data, or invalid identifiers of custom fields.',
+        401 => 'Not Authorized. There is no account information on the server. You need to make a request to another server on the transmitted IP.',
+        403 => 'The account is blocked, for repeatedly exceeding the number of requests per second.',
+        404 => 'Not found.',
+        500 => 'Internal server error.',
+        502 => 'Bad gateway.',
+        503 => 'Service unavailable.'
+    ];
+    
+    if ($code < 200 || $code > 204) die( "Error $code. " . (isset($errors[$code]) ? $errors[$code] : 'Undefined error') );
     
     
+    $Response = json_decode($out, true);
+    $leadId = $Response[0]['id'];
+ 
+    
+    
+    if(empty($comment)) {
+        wp_send_json_success();
+        exit();
+    }
+    
+    // send comment
+    $method = "/api/v4/leads/notes";
+    $data = [
+        [
+            'entity_id' => $leadId,
+            'note_type' => 'common',
+            'params' => [
+                'text' => $comment
+            ]
+        ]
+    ];
+    $curl = curl_init();
+    curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($curl, CURLOPT_USERAGENT, 'amoCRM-API-client/1.0');
+    curl_setopt($curl, CURLOPT_URL, "https://$subdomain.amocrm.ru".$method);
+    curl_setopt($curl, CURLOPT_CUSTOMREQUEST, 'POST');
+    curl_setopt($curl, CURLOPT_POSTFIELDS, json_encode($data));
+    curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
+    curl_setopt($curl, CURLOPT_HEADER, false);
+    curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, 0);
+    curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 0);
+    $out = curl_exec($curl);
+}
+
+
+// Hook for registered users
+add_action('wp_ajax_lead_from_commercial', 'lead_from_commercial');
+// Hook for non-registered users
+add_action('wp_ajax_nopriv_lead_from_commercial', 'lead_from_commercial');
+function lead_from_commercial() {
+    if (!isset($_POST['security']) || !wp_verify_nonce($_POST['security'], 'ajax_nonce_commercial')) {
+        wp_send_json_error(['error' => 'Nonce verification failed']);
+    }
+    require ABSPATH . 'amo/config.php';
+    $tokens = json_decode(file_get_contents(ABSPATH . 'amo/tokens.json'), true);
+
+    $phone = $_POST['phone'];
+    $name = $_POST['name'];
+    $company = $_POST['company'];
+    $email = $_POST['email'];
+    $comment = $_POST['comment'];
+    
+    $target = "Заявка на коммерческое bravo.uz";
+    
+    $ip = '1.2.3.4';
+    $domain = 'bravo.uz';
+    
+    $utm_source   = '';
+    $utm_content  = '';
+    $utm_medium   = '';
+    $utm_campaign = '';
+    $utm_term     = '';
+    $utm_referrer = '';
+    
+    $data = [
+        [
+            "name" => $phone,
+            "_embedded" => [
+                "metadata" => [
+                    "category" => "forms",
+                    "form_id" => 1,
+                    "form_name" => "Форма контактов",
+                    "form_page" => $target,
+                    "form_sent_at" => strtotime(date("Y-m-d H:i:s")),
+                    "ip" => $ip,
+                    "referer" => $domain
+                ],
+                "tags" => [
+                    [
+                        'name' => 'production'
+                    ]
+                ],
+                "contacts" => [
+                    [
+                        "first_name" => $name,
+                        "custom_fields_values" => [
+                            [
+                                "field_code" => "EMAIL",
+                                "values" => [
+                                    [
+                                        "enum_code" => "WORK",
+                                        "value" => $email
+                                    ]
+                                ]
+                            ],
+                            [
+                                "field_code" => "PHONE",
+                                "values" => [
+                                    [
+                                        "enum_code" => "WORK",
+                                        "value" => $phone
+                                    ]
+                                ]
+                            ],
+                        ]
+                    ]
+                ],
+                "companies" => [
+                    [
+                        "name" => $company
+                    ]
+                ]
+            ],
+            "custom_fields_values" => [
+                [
+                    "field_code" => 'UTM_SOURCE',
+                    "values" => [
+                        [
+                            "value" => $utm_source
+                        ]
+                    ]
+                ],
+                [
+                    "field_code" => 'UTM_CONTENT',
+                    "values" => [
+                        [
+                            "value" => $utm_content
+                        ]
+                    ]
+                ],
+                [
+                    "field_code" => 'UTM_MEDIUM',
+                    "values" => [
+                        [
+                            "value" => $utm_medium
+                        ]
+                    ]
+                ],
+                [
+                    "field_code" => 'UTM_CAMPAIGN',
+                    "values" => [
+                        [
+                            "value" => $utm_campaign
+                        ]
+                    ]
+                ],
+                [
+                    "field_code" => 'UTM_TERM',
+                    "values" => [
+                        [
+                            "value" => $utm_term
+                        ]
+                    ]
+                ],
+                [
+                    "field_code" => 'UTM_REFERRER',
+                    "values" => [
+                        [
+                            "value" => $utm_referrer
+                        ]
+                    ]
+                ],
+            ],
+        ]
+    ];
+    
+    $method = "/api/v4/leads/complex";
+    $headers = [
+        'Content-Type: application/json',
+        'Authorization: Bearer ' . $tokens['access_token'],
+    ];
+    
+    $curl = curl_init();
+    curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($curl, CURLOPT_USERAGENT, 'amoCRM-API-client/1.0');
+    curl_setopt($curl, CURLOPT_URL, "https://$subdomain.amocrm.ru".$method);
+    curl_setopt($curl, CURLOPT_CUSTOMREQUEST, 'POST');
+    curl_setopt($curl, CURLOPT_POSTFIELDS, json_encode($data));
+    curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
+    curl_setopt($curl, CURLOPT_HEADER, false);
+    curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, 0);
+    curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 0);
+    $out = curl_exec($curl);
+    $code = curl_getinfo($curl, CURLINFO_HTTP_CODE);
+    $code = (int) $code;
+    $errors = [
+        301 => 'Moved permanently.',
+        400 => 'Wrong structure of the array of transmitted data, or invalid identifiers of custom fields.',
+        401 => 'Not Authorized. There is no account information on the server. You need to make a request to another server on the transmitted IP.',
+        403 => 'The account is blocked, for repeatedly exceeding the number of requests per second.',
+        404 => 'Not found.',
+        500 => 'Internal server error.',
+        502 => 'Bad gateway.',
+        503 => 'Service unavailable.'
+    ];
+    
+    if ($code < 200 || $code > 204) die( "Error $code. " . (isset($errors[$code]) ? $errors[$code] : 'Undefined error') );
+    
+    
+    $Response = json_decode($out, true);
+    $leadId = $Response[0]['id'];
+    
+    
+    
+    if(empty($comment)) {
+        wp_send_json_success();
+        exit();
+    }
+    
+    // send comment
+    $method = "/api/v4/leads/notes";
+    $data = [
+        [
+            'entity_id' => $leadId,
+            'note_type' => 'common',
+            'params' => [
+                'text' => $comment
+            ]
+        ]
+    ];
+    $curl = curl_init();
+    curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($curl, CURLOPT_USERAGENT, 'amoCRM-API-client/1.0');
+    curl_setopt($curl, CURLOPT_URL, "https://$subdomain.amocrm.ru".$method);
+    curl_setopt($curl, CURLOPT_CUSTOMREQUEST, 'POST');
+    curl_setopt($curl, CURLOPT_POSTFIELDS, json_encode($data));
+    curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
+    curl_setopt($curl, CURLOPT_HEADER, false);
+    curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, 0);
+    curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 0);
+    $out = curl_exec($curl);
 }
