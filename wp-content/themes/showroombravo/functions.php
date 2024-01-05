@@ -39,7 +39,6 @@ function custom_nav_menu_classes($classes, $item, $args, $depth) {
 }
 add_filter('nav_menu_css_class', 'custom_nav_menu_classes', 10, 4);
 
-
 //Adding specific class to li tag on mobile nav menu with location mobile
 class Custom_Walker_Nav_Menu extends Walker_Nav_Menu {
     private $current_item = 0;
@@ -53,10 +52,30 @@ class Custom_Walker_Nav_Menu extends Walker_Nav_Menu {
             $this->current_item++;
 
             if ($this->current_item === 2) {
+                ob_start();
+                ?>
+                        <div class="accordion-content" id="content2">
+                            <ul class="mobile-nav-nested-child" >
+                                <?php
+                                $taxonomy = 'product_cat'; // WooCommerce product category taxonomy
+                                $terms = get_terms([
+                                    'taxonomy' => $taxonomy,
+                                ]);
+                                if (!empty($terms) && !is_wp_error($terms)) {
+                                    foreach ($terms as $count => $term) {
+                                        echo '<li><a href="' . get_term_link($term) . '">'.$term->name.'</a></li>';// Output the category name
+                                    }
+                                }
+                                ?>
+                            </ul>
+                        </div>
+                <?php
+                $accordionContent = ob_get_clean();
                 $output .= '<li class="mobile-navigation-nav-list-item mobile-nav-nested-parent">';
                 $output .= '<a href="' . $item->url . '" class="mobile-navigation-nav-list-link" onclick="rotateAndToggleNavMobile(2)">' . $item->title . '<svg class="mobile-nav-svg" id="mobile-nav-svg" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                                 <path d="M4.1665 7.5L15.8332 7.5L10.589 12.7442C10.4327 12.9004 10.2208 12.9882 9.99984 12.9882C9.77887 12.9882 9.56695 12.9004 9.41067 12.7442L4.1665 7.5Z" fill="white" fill-opacity="0.8"/>
                             </svg>' . '</a>';
+                $output .= $accordionContent;
             } else {
                 $output .= '<li class="mobile-navigation-nav-list-item">';
                 $output .= '<a href="' . $item->url . '" class="mobile-navigation-nav-list-link">' . $item->title . '</a>';
@@ -72,7 +91,6 @@ class Custom_Walker_Nav_Menu extends Walker_Nav_Menu {
         $output .= '</li>';
     }
 }
-
 
 
 //Adding specific class to li tag on nav menu with location top
@@ -175,6 +193,7 @@ function showroom_enqueue_script()
         'ajax_url' => admin_url('admin-ajax.php'),
         'ajax_nonce_contact' => wp_create_nonce('ajax_nonce_contact'),
         'ajax_nonce_cart' =>  wp_create_nonce('ajax_nonce_cart'),
+        'ajax_nonce_cart_delete' =>  wp_create_nonce('ajax_nonce_cart_delete'),
     ));
 }
 
@@ -189,27 +208,35 @@ function add_to_cart_ajax() {
     $product_id = isset($_POST['product_id']) ? intval($_POST['product_id']) : 0;
 
     if ($product_id > 0) {
-        // Add the product to the cart
-        WC()->cart->add_to_cart($product_id);
+        // Check if the product exists in the cart
+        $product_exists_key = WC()->cart->find_product_in_cart($product_id);
 
-        // Return a JSON response
-        wp_send_json_success(array('status' => 'success'));
+        if ($product_exists_key !== '') {
+            // Product exists in the cart
+            wp_send_json_success(['exists' => true]);
+        } else {
+            // Product doesn't exist in the cart, add it
+            WC()->cart->add_to_cart($product_id);
+
+            // Return the cart count in the response
+            wp_send_json_success(['exists' => false, 'cart_count' => WC()->cart->get_cart_contents_count()]);
+        }
     } else {
-        // Return a JSON response for failure
-        wp_send_json_error(array('status' => 'error'));
+        // Invalid product ID
+        wp_send_json_error();
     }
 
     wp_die();
 }
 
+// AJAX handler to remove a product from the cart
 add_action('wp_ajax_remove_from_cart', 'remove_from_cart_ajax');
 add_action('wp_ajax_nopriv_remove_from_cart', 'remove_from_cart_ajax');
 
 function remove_from_cart_ajax() {
-    if (!isset($_POST['security']) || !wp_verify_nonce($_POST['security'], 'ajax_nonce_cart')) {
+    if (!isset($_POST['security']) || !wp_verify_nonce($_POST['security'], 'ajax_nonce_cart_delete')) {
         wp_send_json_error(['error' => 'Nonce verification failed']);
     }
-
     $cart_item_key = isset($_POST['cart_item_key']) ? sanitize_text_field($_POST['cart_item_key']) : '';
 
     if ($cart_item_key !== '') {
@@ -217,12 +244,11 @@ function remove_from_cart_ajax() {
         WC()->cart->remove_cart_item($cart_item_key);
 
         // Return a JSON response
-        wp_send_json_success(array('status' => 'success'));
+        wp_send_json_success();
     } else {
         // Return a JSON response for failure
-        wp_send_json_error(array('status' => 'error'));
+        wp_send_json_error();
     }
-
     wp_die();
 }
 

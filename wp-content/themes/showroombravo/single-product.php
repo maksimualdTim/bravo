@@ -255,6 +255,9 @@ $term = get_the_terms( $product->ID, 'product_cat' )[0];
                 	$products = get_posts([
                 	    'post_type' => 'product',
                 	    'numberposts' => -1,
+                	    'orderby'        => 'meta_value',
+                	    'meta_key'       => '_stock_status',
+                	    'order'          => 'ASC',
                 	    'tax_query' => array(
                 	        array(
                 	            'taxonomy' => 'product_cat',

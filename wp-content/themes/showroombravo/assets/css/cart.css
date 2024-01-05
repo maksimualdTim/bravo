@@ -3,6 +3,29 @@ article {
     margin-bottom: 70px !important;
     min-height: 100vh;
 }
+
+.empty-cart-container {
+    min-height: 70vh;
+}
+.empty-cart-container a{
+    color: #fff;
+    text-decoration: none;
+    margin-bottom: 45px;
+    background: rgba(211, 40, 12, 0.85);
+    border: none;
+    border-radius: 30px;
+    padding: 14px 24px 14px 24px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 25px;
+    margin-top: 30px;
+    display: inline-block;
+}
+
+.empty-cart-container a:hover{
+    color: #fff;
+}
 .shopping-cart-title {
     color: rgba(69, 69, 69, 0.70);
     font-size: 50px;
@@ -52,6 +75,9 @@ article {
     padding: 7px 15px;
 }
 
+.cart-collaterals {
+    margin-top: 50px;
+}
 
 .cart-collaterals .cart_totals h2 {
     line-height: 62px;
@@ -72,7 +98,10 @@ article {
 .cart_totals th{
     padding: 15px 0;
 }
-
+.remove-from-cart {
+    border: none;
+    background: none;
+}
 .checkout-button {
     background: rgba(211, 40, 12, 0.85);
     color: #FFF;
@@ -87,10 +116,26 @@ article {
 .checkout-button:hover {
     color: #ffffff;
 }
-.product-name {
-    font-weight: 700;
+.product-name-container {
 }
 
+.product-name {
+    text-decoration: none;
+    font-weight: 500;
+    color: black;
+
+}
+.product-name:hover {
+    color: black;
+}
+.product-thumbnail-container {
+    text-align: center;
+}
+.product-thumbnail {
+    max-width: 220px;
+    object-fit: contain;
+    height: auto;
+}
 
 .quantity {
     display: flex;
@@ -130,3 +175,42 @@ article {
 .cart-collaterals table {
     width: 100%;
 }
+
+
+
+
+@media (max-width: 769px) {
+
+    .cart-collaterals {
+        width: 100%;
+    }
+
+    .product-name {
+        padding-left: 10px;
+        font-size: 14px;
+    }
+
+    .table-head {
+        display: none;
+    }
+    .table-body-row {
+        display: flex;
+        border-bottom: 1px solid #dddedf;
+        position: relative;
+        flex-direction: column;
+    }
+
+    .table-body-row td {
+        display: flex;
+        justify-content: space-between;
+    }
+    .table-body-row td.--with-before::before{
+        content: attr(data-title);
+        display: block;
+        float: none;
+        font-size: 14px;
+        line-height: 2;
+    }
+
+}
+

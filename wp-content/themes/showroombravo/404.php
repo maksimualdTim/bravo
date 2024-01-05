@@ -9,52 +9,68 @@
 
 get_header();
 ?>
-
-	<main id="primary" class="site-main">
-
-		<section class="error-404 not-found">
-			<header class="page-header">
-				<h1 class="page-title"><?php esc_html_e( 'Oops! That page can&rsquo;t be found.', 'showroom' ); ?></h1>
-			</header><!-- .page-header -->
-
-			<div class="page-content">
-				<p><?php esc_html_e( 'It looks like nothing was found at this location. Maybe try one of the links below or a search?', 'showroom' ); ?></p>
-
-					<?php
-					get_search_form();
-
-					the_widget( 'WP_Widget_Recent_Posts' );
-					?>
-
-					<div class="widget widget_categories">
-						<h2 class="widget-title"><?php esc_html_e( 'Most Used Categories', 'showroom' ); ?></h2>
-						<ul>
-							<?php
-							wp_list_categories(
-								array(
-									'orderby'    => 'count',
-									'order'      => 'DESC',
-									'show_count' => 1,
-									'title_li'   => '',
-									'number'     => 10,
-								)
-							);
-							?>
-						</ul>
-					</div><!-- .widget -->
-
-					<?php
-					/* translators: %1$s: smiley */
-					$showroom_archive_content = '<p>' . sprintf( esc_html__( 'Try looking in the monthly archives. %1$s', 'showroom' ), convert_smilies( ':)' ) ) . '</p>';
-					the_widget( 'WP_Widget_Archives', 'dropdown=1', "after_title=</h2>$showroom_archive_content" );
-
-					the_widget( 'WP_Widget_Tag_Cloud' );
-					?>
-
-			</div><!-- .page-content -->
-		</section><!-- .error-404 -->
-
-	</main><!-- #main -->
-
+	<main class="container">
+		<div class="notfound_wrapper">
+    		<div class="notfound_title">
+    			Страница <span>не найдена</span>
+    		</div>
+    		<div class="notfound_text">
+Возможно, вы ввели неверный адрес. Попробуйте воспользоваться поиском или перейдите на главную страницу
+    		</div>
+    		<div class="notfound_btn">
+    			<a href="<?=home_url()?>">
+    				Вернуться на главную
+    			</a>
+    		</div>
+		</div>
+	</main>
+	<style>
+	.notfound_wrapper {
+	width: 600px;
+	margin: 0 auto;
+	margin-top: 166px;
+	min-height: 75vh;
+	}
+	   .notfound_text {
+        color: #414141;
+        text-align: center;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 26px; /* 162.5% */
+        margin-bottom: 54px;
+	   }
+	   .notfound_title {
+	       margin-bottom: 30px;
+           color: rgba(69, 69, 69, 0.70);
+           text-align: center;
+           font-size: 38px;
+           font-style: normal;
+           font-weight: 600;
+           line-height: 80px; /* 210.526% */
+	   }
+	   .notfound_title > span {
+            color: #E16551;
+	   }
+	   .notfound_btn {
+	   text-align: center;
+	   }
+	   .notfound_btn > a{
+            color: #FFF;
+            text-align: center;
+            font-size: 18px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 25px; /* 138.889% */
+            border-radius: 100px;
+            background: rgba(211, 40, 12, 0.85);
+            padding: 16px 30px;
+	   }
+	   	@media (max-width: 620px) {
+	   .notfound_wrapper {
+	       width: 100%;
+	   }
+	}
+	</style>
 <?php
-get_footer();
+get_footer('catalog');

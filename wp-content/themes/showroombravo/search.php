@@ -11,6 +11,9 @@ $args = array(
     'post_type' => 'product',
     'post_status' => 'publish',
     'posts_per_page' => -1,
+    'orderby'        => 'meta_value',
+    'meta_key'       => '_stock_status',
+    'order'          => 'ASC',
     's' => $s
 );
 $products = get_posts($args);

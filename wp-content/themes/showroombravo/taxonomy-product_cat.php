@@ -4,6 +4,9 @@ $term = get_queried_object();
 $products = get_posts([
     'post_type' => 'product',
     'numberposts' => -1,
+    'orderby'        => 'meta_value',
+    'meta_key'       => '_stock_status',
+    'order'          => 'ASC',
     'tax_query' => array(
         array(
             'taxonomy' => 'product_cat',

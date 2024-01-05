@@ -27,10 +27,21 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <?php wp_head(); ?>
+
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+                new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-MBH8QBF6');</script>
+    <!-- End Google Tag Manager -->
 </head>
 <body>
 
-
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MBH8QBF6"
+                  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <?=get_search_form();?>
 
@@ -63,13 +74,6 @@
     </div>
     <nav class="mobile-navigation-nav">
 
-<!--        --><?php //wp_nav_menu(array(
-//            'theme_location' => 'mobile',
-//            'container' => false, // Disable the container
-//            'items_wrap' => '<ul id="%1$s" class="%2$s mobile-navigation-nav-list">%3$s</ul>',
-//        )); ?>
-
-
         <?php
         wp_nav_menu(array(
             'theme_location' => 'mobile',
@@ -80,36 +84,6 @@
         ?>
 
 
-<!--        <ul class="mobile-navigation-nav-list">-->
-<!--            <li class="mobile-navigation-nav-list-item"><a href="#" class="mobile-navigation-nav-list-link">Главная</a></li>-->
-<!--            <li class="mobile-navigation-nav-list-item mobile-nav-nested-parent">-->
-<!--                <a href="#" class="mobile-navigation-nav-list-link" onclick="rotateAndToggleNavMobile(2)">-->
-<!--                    Каталог-->
-<!--                    <svg class="mobile-nav-svg" id="mobile-nav-svg" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">-->
-<!--                        <path d="M4.1665 7.5L15.8332 7.5L10.589 12.7442C10.4327 12.9004 10.2208 12.9882 9.99984 12.9882C9.77887 12.9882 9.56695 12.9004 9.41067 12.7442L4.1665 7.5Z" fill="white" fill-opacity="0.8"/>-->
-<!--                    </svg>-->
-<!--                </a>-->
-<!--                <div class="accordion-content" id="content2">-->
-<!--                    <ul class="mobile-nav-nested-child" >-->
-<!--                        <li>Столы для руководителей</li>-->
-<!--                        <li>Столы для менеджеров</li>-->
-<!--                        <li>Столы для сотрудников</li>-->
-<!--                        <li>Столы для переговоров</li>-->
-<!--                        <li>Мебель для учебных центров</li>-->
-<!--                        <li>Шкафы</li>-->
-<!--                        <li>Мягкая мебель</li>-->
-<!--                        <li>Кресла</li>-->
-<!--                        <li>Предметы интерьера</li>-->
-<!--                        <li>Прочая мебель</li>-->
-<!--                    </ul>-->
-<!--                </div>-->
-<!---->
-<!--            </li>-->
-<!--            <li class="mobile-navigation-nav-list-item"><a href="#" class="mobile-navigation-nav-list-link">О нас</a></li>-->
-<!--            <li class="mobile-navigation-nav-list-item"><a href="#" class="mobile-navigation-nav-list-link">Проекты</a></li>-->
-<!--            <li class="mobile-navigation-nav-list-item"><a href="newbravo/index.html" class="mobile-navigation-nav-list-link">Производство</a></li>-->
-<!--            <li class="mobile-navigation-nav-list-item"><a href="#" class="mobile-navigation-nav-list-link">Контакты</a></li>-->
-<!--        </ul>-->
 
     </nav>
     <div class="mobile-navigation-contacts">
@@ -159,7 +133,6 @@
     <div class="container">
         <header class=" top-nav-container  justify-content-md-between">
 
-<!--            <a href="--><?php //echo home_url()?><!--" class="top-nav-logo   mb-md-0 ">-->
 
             <?php if (has_custom_logo()) : ?>
                 <div class="site-logo top-nav-logo ">
@@ -191,6 +164,7 @@
 						<option value="<?=$lang['url']?>"><?=strtoupper($lang['slug'])?></option>
                     </select>
                 </div>
+
                 <a class="icon-link search-btn" href="#">
                     <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
                         <g clip-path="url(#clip0_252_234)">
@@ -204,7 +178,8 @@
                     </svg>
                 </a>
 
-                <a class="icon-link shopping-cart" href="<?=wc_get_cart_url()?>">
+
+                <a class="icon-link shopping-cart" data-count="<?=WC()->cart->get_cart_contents_count()?>" href="<?=wc_get_cart_url()?>" >
                     <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <g clip-path="url(#clip0_219_88)">
                             <path d="M20.8202 3.73725C20.5624 3.42782 20.2396 3.17895 19.8747 3.00833C19.5099 2.83771 19.1119 2.74951 18.7092 2.75H3.8885L3.85 2.42825C3.77121 1.75947 3.44977 1.14284 2.94662 0.695271C2.44346 0.247705 1.79358 0.000313311 1.12017 0L0.916667 0C0.673552 0 0.440394 0.0965771 0.268485 0.268485C0.0965771 0.440394 0 0.673552 0 0.916667C0 1.15978 0.0965771 1.39294 0.268485 1.56485C0.440394 1.73676 0.673552 1.83333 0.916667 1.83333H1.12017C1.34469 1.83336 1.56139 1.91579 1.72917 2.06499C1.89696 2.21419 2.00415 2.41977 2.03042 2.64275L3.29175 13.3678C3.4227 14.4831 3.9586 15.5116 4.79775 16.258C5.63689 17.0044 6.72087 17.4167 7.84392 17.4167H17.4167C17.6598 17.4167 17.8929 17.3201 18.0648 17.1482C18.2368 16.9763 18.3333 16.7431 18.3333 16.5C18.3333 16.2569 18.2368 16.0237 18.0648 15.8518C17.8929 15.6799 17.6598 15.5833 17.4167 15.5833H7.84392C7.27655 15.5817 6.72357 15.4047 6.26077 15.0765C5.79798 14.7483 5.44804 14.2849 5.25892 13.75H16.1856C17.2602 13.7501 18.3006 13.3725 19.1252 12.6834C19.9497 11.9943 20.5059 11.0373 20.6965 9.97975L21.4161 5.98858C21.4879 5.59259 21.4718 5.18565 21.3688 4.79658C21.2658 4.40752 21.0786 4.04587 20.8202 3.73725ZM19.6167 5.66317L18.8962 9.65433C18.7817 10.2896 18.4474 10.8643 17.9519 11.2779C17.4563 11.6915 16.8311 11.9176 16.1856 11.9167H4.96742L4.10483 4.58333H18.7092C18.8438 4.58253 18.977 4.6114 19.0992 4.6679C19.2215 4.7244 19.3298 4.80713 19.4164 4.91022C19.503 5.01331 19.5659 5.13422 19.6005 5.26436C19.6351 5.3945 19.6406 5.53066 19.6167 5.66317Z" fill="#454545"/>
@@ -218,6 +193,9 @@
                         </defs>
                     </svg>
                 </a>
+
+
+
                 <button class="open-mobile-nav">
                     <svg xmlns="http://www.w3.org/2000/svg" width="27" height="26" viewBox="0 0 27 26" fill="none">
                         <g clip-path="url(#clip0_208_942)">
@@ -238,4 +216,20 @@
         </header>
     </div>
 </div>
+
+
+<?php
+//// Get cart items
+//$cart_items = WC()->cart->get_cart();
+//$total_price = 0;
+//// Count the number of products in the cart
+//$products_count = count($cart_items);
+//$content = $products_count === 0 ? '' : $products_count;
+//?>
+
+<style>
+    .shopping-cart::after {
+        content: attr(data-count);
+    }
+</style>
 

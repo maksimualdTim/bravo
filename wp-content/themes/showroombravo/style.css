@@ -167,6 +167,28 @@ a[tabindex]:focus {
 }
 .shopping-cart{
 	margin-left: 22px;
+	position: relative;
+}
+
+
+.shopping-cart::after {
+	position: absolute;
+	left: -14px;
+	top: -13px;
+	display: inline-block;
+	background: #E16551;
+	border-radius: 100%;
+	color: #fff;
+	width: 21px;
+	height: 21px;
+	text-align: center;
+	font-size: 13px;
+	padding: 2px;
+	box-sizing: content-box;
+}
+
+.shopping-cart[data-count="0"]::after {
+	display: none;
 }
 
 .search-btn{
@@ -184,8 +206,6 @@ a[tabindex]:focus {
 select {
 
 }
-
-
 
 
 
@@ -346,7 +366,7 @@ select {
 	display: none;
 	position: fixed;
 	overflow: hidden;
-	left: -920px;
+	left: -1018px;
 	top: 0;
 	z-index: 1000;
 	width: 100%;
@@ -598,14 +618,13 @@ carousel-control-next{
 	display: none;
 	border: 0;
 	border-radius: 35px;
-	padding: 25px;
+	padding: 15px 25px;
 	font-size: 15px;
 }
 .description-mobile-button-t {
 	background: rgba(211, 40, 12, 0.85);
 	color: #fff;
 	text-align: center;
-	margin-top: 50px;
 }
 .description-mobile-button-b {
 	color: rgba(69, 69, 69, 0.60);
@@ -1171,7 +1190,7 @@ carousel-control-next{
 	font-style: normal;
 	line-height: 20px;
 }
-.contacts-section-paragraph span{
+.contacts-section-paragraph strong{
 	font-weight: 600;
 }
 
@@ -1613,7 +1632,9 @@ footer{
 	/*.nav-pills{*/
 	/*    display: none;*/
 	/*}*/
-
+	.mobile-navigation {
+		display: block;
+	}
 
 
 
@@ -1813,9 +1834,7 @@ footer{
 		justify-content: center;
 	}
 
-	.mobile-navigation {
-		display: block;
-	}
+
 
 	.search-form-btn {
 		display: none;
@@ -1967,15 +1986,26 @@ footer{
 
 
 }
-
+.our-services-card {
+	border-radius: 15px;
+	background: #F4F4F4;
+	width: 31% !important;
+	flex-shrink: 0;
+}
 
 @media (max-width: 575px) {
+
+	.card-product-title {
+		font-size: 18px;
+	}
 
 	.footer-links-container:nth-child(3) {
 		width: 100%;
 	}
 
-
+	.our-services-card {
+		width: 100% !important;
+	}
 	.advantages-title-container svg {
 		display: none;
 	}.card-carousel-title-container svg {
@@ -2120,12 +2150,7 @@ footer{
     display: none;
 }
 
-.our-services-card {
-    border-radius: 15px;
-    background: #F4F4F4;
-    width: 31% !important;
-    flex-shrink: 0;
-}
+
 .card-title {
  	color: #585858;
 	font-size: 18px;
