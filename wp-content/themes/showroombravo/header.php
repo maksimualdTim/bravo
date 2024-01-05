@@ -133,7 +133,6 @@
     <div class="container">
         <header class=" top-nav-container  justify-content-md-between">
 
-
             <?php if (has_custom_logo()) : ?>
                 <div class="site-logo top-nav-logo ">
                     <?php the_custom_logo(); ?>
@@ -143,7 +142,6 @@
                     <a href="<?php echo esc_url(home_url('/')); ?>"><?php bloginfo('name'); ?></a>
                 </div>
             <?php endif; ?>
-
 
             <?php
             wp_nav_menu(array(
@@ -178,6 +176,11 @@
                     </svg>
                 </a>
 
+
+                <?php
+
+
+                ?>
 
                 <a class="icon-link shopping-cart" data-count="<?=WC()->cart->get_cart_contents_count()?>" href="<?=wc_get_cart_url()?>" >
                     <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -217,15 +220,6 @@
     </div>
 </div>
 
-
-<?php
-//// Get cart items
-//$cart_items = WC()->cart->get_cart();
-//$total_price = 0;
-//// Count the number of products in the cart
-//$products_count = count($cart_items);
-//$content = $products_count === 0 ? '' : $products_count;
-//?>
 
 <style>
     .shopping-cart::after {

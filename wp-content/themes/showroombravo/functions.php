@@ -198,36 +198,98 @@ function showroom_enqueue_script()
 }
 
 
+
+
+
+
+
+
+// Inside your functions.php or a custom plugin
+
+// Hook for logged-in users
 add_action('wp_ajax_add_to_cart', 'add_to_cart_ajax');
+// Hook for non-logged-in users
 add_action('wp_ajax_nopriv_add_to_cart', 'add_to_cart_ajax');
 
 function add_to_cart_ajax() {
     if (!isset($_POST['security']) || !wp_verify_nonce($_POST['security'], 'ajax_nonce_cart')) {
         wp_send_json_error(['error' => 'Nonce verification failed']);
     }
+
     $product_id = isset($_POST['product_id']) ? intval($_POST['product_id']) : 0;
 
-    if ($product_id > 0) {
-        // Check if the product exists in the cart
-        $product_exists_key = WC()->cart->find_product_in_cart($product_id);
-
-        if ($product_exists_key !== '') {
-            // Product exists in the cart
-            wp_send_json_success(['exists' => true]);
-        } else {
-            // Product doesn't exist in the cart, add it
-            WC()->cart->add_to_cart($product_id);
-
-            // Return the cart count in the response
-            wp_send_json_success(['exists' => false, 'cart_count' => WC()->cart->get_cart_contents_count()]);
+    // Check if the product exists in the cart
+    $product_exists = false;
+    $cart = WC()->cart->get_cart();
+    foreach ($cart as $cart_item) {
+        if ($cart_item['product_id'] === $product_id) {
+            $product_exists = true;
+            break;
         }
+    }
+
+    if ($product_exists) {
+        // Product exists in the cart
+        wp_send_json_success(['exists' => true]);
     } else {
-        // Invalid product ID
-        wp_send_json_error();
+        // Product doesn't exist in the cart, add it
+        WC()->cart->add_to_cart($product_id);
+
+        // Return success message with the cart count in the response
+        wp_send_json_success(['exists' => false, 'cart_count' => WC()->cart->get_cart_contents_count()]);
     }
 
     wp_die();
 }
+
+//######### WORKING CODE FOR ADD PRODUCT TO CART
+//
+//add_action('wp_ajax_add_to_cart', 'add_to_cart_ajax');
+//add_action('wp_ajax_nopriv_add_to_cart', 'add_to_cart_ajax');
+//
+//function add_to_cart_ajax() {
+//    if (!isset($_POST['security']) || !wp_verify_nonce($_POST['security'], 'ajax_nonce_cart')) {
+//        wp_send_json_error(['error' => 'Nonce verification failed']);
+//    }
+//
+//    $product_id = isset($_POST['product_id']) ? intval($_POST['product_id']) : 0;
+//
+//    if ($product_id > 0) {
+//        // Get cart contents to check if the product exists
+//        $cart = WC()->cart->get_cart();
+//
+//        // Check if the product exists in the cart
+//        $product_exists = false;
+//        foreach ($cart as $cart_item_key => $cart_item) {
+//            if ($cart_item['product_id'] === $product_id) {
+//                $product_exists = true;
+//                break;
+//            }
+//        }
+//
+//        if ($product_exists) {
+//            // Product exists in the cart
+//            wp_send_json_success(['exists' => true]);
+//        } else {
+//            // Product doesn't exist in the cart, add it
+//            WC()->cart->add_to_cart($product_id);
+//
+//            // Return the cart count in the response
+//            wp_send_json_success(['exists' => false, 'cart_count' => WC()->cart->get_cart_contents_count()]);
+//        }
+//    } else {
+//        // Invalid product ID
+//        wp_send_json_error();
+//    }
+//
+//    wp_die();
+//}
+
+
+
+
+
+
 
 // AJAX handler to remove a product from the cart
 add_action('wp_ajax_remove_from_cart', 'remove_from_cart_ajax');
