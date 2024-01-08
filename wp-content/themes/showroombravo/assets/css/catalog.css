@@ -171,6 +171,10 @@ footer {
         margin-right: 20px;
     }
 
+    .catalog-title-container h1{
+        line-height: 55px;
+    }
+
 
 
 }
@@ -183,9 +187,19 @@ footer {
     /*    margin-left: auto;*/
     /*    margin-right: auto;*/
     /*}*/
+
+    .paths-list li a, .paths-list li p {
+        font-size: 14px !important;
+    }
     .card-group {
         display: flex;
         flex-flow: row wrap;
+    }
+
+    .catalog-title-container h1{
+        font-size: 26px;
+        margin-top: 31px;
+        margin-bottom: 0;
     }
 
 }
@@ -196,8 +210,7 @@ footer {
 
 
     .catalog-title-container h1 {
-        font-size: 40px;
-        margin-bottom: 10px;
+
     }
     .card-group .item {
         width: 100%;

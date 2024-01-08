@@ -225,7 +225,7 @@ select {
 }
 .nav-catalog-container {
 	position: absolute;
-	top: 107px;
+	top: 100px;
 	left: 0;
 	z-index: 1000;
 	background: #F6F6F6;
@@ -287,6 +287,11 @@ select {
 	height: 407px;
 	border-radius: 15px;
 	flex-shrink: 0;
+}
+
+.services-right-content img {
+	max-width: 100%;
+	border-radius: 20px;
 }
 
 .services-right-content.active {

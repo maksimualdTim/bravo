@@ -94,18 +94,36 @@
     margin-bottom: 29px;
 }
 
+.product-sku {
+    opacity: 70%;
+}
+
 .product-type:hover {
     color: rgba(69, 69, 69, 0.40);
 }
 
 .product-price {
-    color: #454545;
+    color: #454545 !important;
     font-size: 16px;
     font-style: normal;
     font-weight: 600;
     line-height: 20px; /* 125% */
     margin-bottom: 29px;
 
+}
+
+#product-price a {
+    color: #454545 !important;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 20px; /* 125% */
+    margin-bottom: 29px;
+    cursor: default;
+    text-decoration: none;
+}
+#product-price a:hover {
+    color: #454545 !important;
 }
 
 .product-description {
@@ -136,6 +154,10 @@
 
 .product-button svg {
     margin-left: 30px;
+}
+
+.in-cart {
+    cursor: auto;
 }
 
 .add-to-cart-btn svg {

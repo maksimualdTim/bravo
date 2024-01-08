@@ -30,7 +30,16 @@ $placeholder_img = wc_placeholder_img('thumbnail');
                                 <?php display_custom_placeholder_img('card-img-top card-product-image'); ?>
                             <?php endif; ?>
                         <div class="card-body">
-                            <h5 class="card-product-title"><?=$product->get_name()?></h5>
+                            <h5 class="card-product-title">
+                                <?=$product->get_name()?>
+                                <?php
+                                $sku = $product->get_sku();
+                                if ( $sku ) {
+                                    echo $sku;
+                                }
+                                ?>
+                            </h5>
+
                             <p class="card-product-description"><?=$category->name?></p>
                             <p class="card-product-price"><?=str_replace('.00', '', number_format($product->get_price(), 2, '.', ' '));?> <span>сум</span></p>
                         </div>

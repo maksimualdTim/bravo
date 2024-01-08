@@ -42,6 +42,7 @@ jQuery(document).ready(function($) {
 
                     // Update the cart count after successful addition
                     $('.shopping-cart').attr('data-count', response.data.cart_count);
+                    $(e.target).addClass('in-cart');
                     // $button.addClass('in-cart').html(createSVG());
                 } else {
                     // Failed to add product to cart

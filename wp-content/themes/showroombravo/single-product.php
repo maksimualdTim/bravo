@@ -119,7 +119,7 @@ $term = get_the_terms( $product->ID, 'product_cat' )[0];
             </div>
             <div class="col-5 product-right">
                 <h2 class="product-title"><?php the_title()?></h2>
-                    <a href="<?=get_term_link($term, 'product_cat')?>" class="product-type">
+                <a href="<?=get_term_link($term, 'product_cat')?>" class="product-type">
                         <?php
 
                         $categories = get_the_terms($product->get_id(), 'product_cat');
@@ -130,7 +130,15 @@ $term = get_the_terms( $product->ID, 'product_cat' )[0];
                         }
                         ?>
                     </a>
-                <p class="product-price"><?=str_replace('.00', '', number_format($product->get_price(), 2, '.', ' '));?> сум</p>
+                <p class="product-sku">
+                    <?php
+                    $sku = $product->get_sku();
+                    if ( $sku ) {
+                        echo 'АРТ. : ' . $sku;
+                    }
+                    ?>
+                </p>
+                <p class="product-price" id="product-price"><?=str_replace('.00', '', number_format($product->get_price(), 2, '.', ' '));?> сум</p>
                 <p class="product-description">
                     <?php
                         $short_description = get_post_field('post_excerpt', $product->get_id());
@@ -169,16 +177,7 @@ $term = get_the_terms( $product->ID, 'product_cat' )[0];
                 <button class="product-button add-to-cart-btn <?php echo $product_exists_in_cart ? 'in-cart' : ''; ?> <?php if(!$product->is_in_stock()) echo 'out_of_stock';?>" data-product-id="<?=$product->get_id()?>">
 					<?php if($product->is_in_stock()):?>
                         <?php if ($product_exists_in_cart) : ?>
-                            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <g clip-path="url(#clip0_205_1592)">
-                                    <path d="M15 0C6.72875 0 0 6.72875 0 15C0 23.2712 6.72875 30 15 30C23.2712 30 30 23.2712 30 15C30 6.72875 23.2712 0 15 0ZM14.8863 19.2738C14.4025 19.7575 13.7663 19.9988 13.1275 19.9988C12.4888 19.9988 11.8463 19.755 11.3575 19.2675L7.88 15.8975L9.62125 14.1013L13.1125 17.485L20.3738 10.3587L22.1287 12.14L14.8863 19.2738Z" fill="white"/>
-                                </g>
-                                <defs>
-                                    <clipPath id="clip0_205_1592">
-                                        <rect width="30" height="30" fill="white"/>
-                                    </clipPath>
-                                </defs>
-                            </svg>
+                            Добавлен в корзину ✓
                         <?php else:?>
                             Добавить в корзину
                             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -197,8 +196,6 @@ $term = get_the_terms( $product->ID, 'product_cat' )[0];
                     <?php else:?>
                     Нет в наличии
                     <?php endif;?>
-
-
                 </button>
                 <a class="product-politics" href="<?=get_page_link(9)?>">Политика возврата</a>
 <!--                Characteristics-->
@@ -232,6 +229,32 @@ $term = get_the_terms( $product->ID, 'product_cat' )[0];
                                     echo '</li>';
                                 }
                                 ?>
+
+
+
+                                <?php
+
+
+                                // Check if the product exists and is variable (has options)
+                                if ($product && $product->is_type('variable')) {
+                                    // Get the product variations/options
+                                    $product_variations = $product->get_available_variations();
+
+                                    // Display options
+                                    if (!empty($product_variations)) {
+                                        echo '<div class="product-options">';
+
+                                        foreach ($product_variations as $variation) {
+                                            // Display variation attributes/options
+                                            echo '<p>' . wc_attribute_label($variation['attributes']['attribute_pa_your_attribute']) . ': ' . esc_html($variation['attributes']['attribute_pa_your_attribute']) . '</p>';
+                                            // Replace 'your_attribute' with your actual attribute slug
+                                        }
+
+                                        echo '</div>';
+                                    }
+                                }
+                                ?>
+
                             </ul>
                         </div>
                     </div>

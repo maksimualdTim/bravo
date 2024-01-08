@@ -152,7 +152,7 @@
                 'walker' => new Custom_Catalog_Nav_Walker()
             ));
             ?>
-            <div class=" nav-interactive">
+            <div class=" nav-interactive ">
                 <div class="dropdown text-end">
                     <?php
                         $translations = pll_the_languages( array( 'raw' => 1 ) );

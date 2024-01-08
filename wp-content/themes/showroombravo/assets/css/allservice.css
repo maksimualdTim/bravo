@@ -52,7 +52,16 @@
     margin-right: 10px !important;
 }
 
+#product-sku-card {
+    color: #000;
+    font-size: 13px;
+    margin-top: 8px;
+    opacity: 0.35;
+}
 
+#product-sku-card:hover {
+    color: #000;
+}
 
 
 @media (max-width: 1200px) {
