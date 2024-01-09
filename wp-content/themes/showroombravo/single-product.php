@@ -210,51 +210,52 @@ $term = get_the_terms( $product->ID, 'product_cat' )[0];
                         </div>
                         <div class="accordion-content product-characteristics-atr" id="content1">
                             <ul class="product-characteristics-atr-list">
+<!--                                --><?php
+//                                // Get the product's attributes
+//                                $attributes = $product->get_attributes();
+//
+//                                // Loop through each attribute
+//                                foreach ($attributes as $attribute) {
+//                                    // Get the attribute label (name)
+//                                    $attribute_label = wc_attribute_label($attribute->get_name());
+//
+//                                    // Get the attribute value(s)
+//                                    $attribute_value = $product->get_attribute($attribute->get_name());
+//
+//                                    // Output the attribute label and value(s)
+//                                    echo '<li class="product-characteristics-item">';
+//                                    echo  '<span>'.esc_html($attribute_label).'</span>';
+//                                    echo '<span>' . wp_kses_post($attribute_value) . '</span>';
+//                                    echo '</li>';
+//                                }
+//                                ?>
+
+
+
                                 <?php
-                                // Get the product's attributes
-                                $attributes = $product->get_attributes();
+                                // Get the value of the ACF textarea field 'product_characteristics'
+                                $product_characteristics = get_field('product_characteristics');
 
-                                // Loop through each attribute
-                                foreach ($attributes as $attribute) {
-                                    // Get the attribute label (name)
-                                    $attribute_label = wc_attribute_label($attribute->get_name());
+                                // Check if the field has a value
+                                if ($product_characteristics) {
+                                    // Split the textarea content by PHP_EOL (line breaks)
+                                    $characteristic_lines = explode(PHP_EOL, $product_characteristics);
 
-                                    // Get the attribute value(s)
-                                    $attribute_value = $product->get_attribute($attribute->get_name());
+                                    // Loop through each line and output
+                                    foreach ($characteristic_lines as $line) {
+                                        // Split each line by the pipe '|' delimiter
+                                        $splited = explode('|', $line);
+                                        $label = isset($splited[0]) ? trim($splited[0]) : '';
+                                        $value = isset($splited[1]) ? trim($splited[1]) : '';
 
-                                    // Output the attribute label and value(s)
-                                    echo '<li class="product-characteristics-item">';
-                                    echo  '<span>'.esc_html($attribute_label).'</span>';
-                                    echo '<span>' . wp_kses_post($attribute_value) . '</span>';
-                                    echo '</li>';
-                                }
-                                ?>
-
-
-
-                                <?php
-
-
-                                // Check if the product exists and is variable (has options)
-                                if ($product && $product->is_type('variable')) {
-                                    // Get the product variations/options
-                                    $product_variations = $product->get_available_variations();
-
-                                    // Display options
-                                    if (!empty($product_variations)) {
-                                        echo '<div class="product-options">';
-
-                                        foreach ($product_variations as $variation) {
-                                            // Display variation attributes/options
-                                            echo '<p>' . wc_attribute_label($variation['attributes']['attribute_pa_your_attribute']) . ': ' . esc_html($variation['attributes']['attribute_pa_your_attribute']) . '</p>';
-                                            // Replace 'your_attribute' with your actual attribute slug
-                                        }
-
-                                        echo '</div>';
+                                        // Output the attribute label and value(s)
+                                        echo '<li class="product-characteristics-item">';
+                                        echo '<span>' . $label . '</span>';
+                                        echo '<span>' . $value . '</span>';
+                                        echo '</li>';
                                     }
                                 }
                                 ?>
-
                             </ul>
                         </div>
                     </div>

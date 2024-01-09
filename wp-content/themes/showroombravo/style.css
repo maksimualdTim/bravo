@@ -1547,8 +1547,17 @@ footer{
 	width: 100%;
 }
 
+.our-services-card {
+	border-radius: 15px;
+	background: #F4F4F4;
+	width: 31% !important;
+	flex-shrink: 0;
+}
 
-
+.catalog-cat-card .card-img-top{
+	height: 200px;
+	object-fit: cover;
+}
 
 
 @media (max-width: 1399px) {
@@ -1641,6 +1650,9 @@ footer{
 		display: block;
 	}
 
+	.our-services-card {
+		width: 29% !important;
+	}
 
 
 	.open-mobile-nav {
@@ -1809,6 +1821,10 @@ footer{
 
 
 @media (max-width: 769px) {
+
+	.our-services-card {
+		width: 46% !important;
+	}
 	.card-product-title {
 		max-width: 240px;
 	}
@@ -1991,12 +2007,7 @@ footer{
 
 
 }
-.our-services-card {
-	border-radius: 15px;
-	background: #F4F4F4;
-	width: 31% !important;
-	flex-shrink: 0;
-}
+
 
 @media (max-width: 575px) {
 

@@ -79,6 +79,10 @@ article {
     margin-top: 50px;
 }
 
+.cart-collaterals h2 {
+    margin-bottom: 17px;
+}
+
 .cart-collaterals .cart_totals h2 {
     line-height: 62px;
     margin: 0;
@@ -94,6 +98,11 @@ article {
     margin: 0 0 30px;
     padding: 15px 0;
 }
+
+.cart-collaterals table tbody tr {
+    height: 50px;
+}
+
 
 .cart_totals th{
     padding: 15px 0;

@@ -36,17 +36,18 @@ jQuery(document).ready(function($) {
             success: function(response) {
                 if (response.exists) {
                     // Product already exists in the cart
+                    $(this).html('Добавлен в корзину ✓');
 
                 } else if (response.success) {
                     // Product successfully added to cart
 
                     // Update the cart count after successful addition
                     $('.shopping-cart').attr('data-count', response.data.cart_count);
-                    $(e.target).addClass('in-cart');
+                    $(this).html('Добавлен в корзину ✓');
                     // $button.addClass('in-cart').html(createSVG());
                 } else {
                     // Failed to add product to cart
-
+                    $(this).html('Добавить в корзину');
                 }
             },
         });

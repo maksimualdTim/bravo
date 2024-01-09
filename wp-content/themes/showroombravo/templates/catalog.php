@@ -22,7 +22,7 @@ $categories = get_terms([
         	<?php foreach ($categories as $category):
         	$preview = wp_get_attachment_image_url(get_term_meta($category->term_id, 'thumbnail_id', true));
         	?>
-            <div class="our-services-card card" style="width: 18rem;">
+            <div class="our-services-card card catalog-cat-card" style="width: 18rem;">
                 <a href="<?=get_term_link($category, 'product_cat')?>">
                     <?php if ($preview && $preview[0]): ?>
                         <img src="<?=$preview?>" class="card-img-top" alt="...">
